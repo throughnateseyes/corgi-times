@@ -60,7 +60,6 @@ async function show() {
   main.style.setProperty('--cw', sel.zoom.value + 'px');
   const mode = sel.mode.value;
   const ed = issue.id.split('-')[0];
-  document.body.style.setProperty('--paper', ed === 'london' ? '#fbe9dd' : '#fafaf5');
   const mk = (cls, label) => { const d = document.createElement('div'); d.className = 'cmp-pane ' + cls; d.innerHTML = `<span class="lbl">${label}</span>`; main.append(d); return d; };
   const scanImg = () => `<img class="scanimg" src="${p.scan}" alt="">`;
   const clone = () => { const c = document.importNode(pg, true); c.insertAdjacentHTML('beforeend', '<div class="sheet-skin grain"></div>'); return c; };

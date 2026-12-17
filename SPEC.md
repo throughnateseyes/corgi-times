@@ -62,7 +62,7 @@ solvable, word-search rows equal length and every listed word findable (else a n
   supplies Geist and one orange, #ff5c00. Printed pages stay black and white.
 - **Type.** The paper's own fonts appear only on the paper. Buttons, labels and captions use Geist,
   upright. The one-column views use Noto Serif for the paper's words.
-- **Paper.** San Francisco #fafaf5, London #fbe9dd, set per city in `site.config.json`. Each sheet
+- **Paper.** both cities #fafaf5, set per city in `site.config.json`. Each sheet
   has its own creases. Nothing shows through from the page behind. Texture never covers a photo.
 - **Quality first.** Zooming enlarges live type and the original photo, never a picture of the page.
 
