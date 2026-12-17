@@ -58,12 +58,14 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- the reader's controls: plain words in the margins, no bar ---------- */
+:root { --edge: 20px; }
 .folio-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 14px 18px; font: 500 14px/1.35 var(--f-ui); color: var(--ink); }
 .folio-bar a { text-decoration: none; }
 .folio-bar p { margin: 0; }
 .fo-home { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .fo-mark { width: 26px; height: 27px; transform: scaleX(-1); }
 .fo-line { font-variant-numeric: tabular-nums; }
+.fo-line > * + * { margin-left: 10px; }
 .fo-line b { font-weight: 600; }
 .fo-ed, .fo-page { color: #4a4a46; font-weight: 400; }
 .fo-link { white-space: nowrap; display: inline-block; padding: 3px 0; }
@@ -86,10 +88,10 @@ html:not(.js) .fo-tools { display: none; }
   .fo-views .fo-btn { border: 1.5px solid var(--ink); padding: 7px 11px; min-height: 36px; background: var(--paper); font-weight: 600; }
   .fo-views .fo-btn:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
   /* squarer windows: one line under the paper */
-  .js .fo-home { left: 18px; bottom: 9px; }
+  .js .fo-home { left: var(--edge); bottom: 9px; }
   .js .fo-line { left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; }
   .js .fo-sibs { display: none; }
-  .js .fo-tools { right: 18px; bottom: 6px; display: flex; flex-direction: row-reverse; align-items: center; gap: 18px; }
+  .js .fo-tools { right: var(--edge); bottom: 6px; display: flex; flex-direction: row-reverse; align-items: center; gap: 18px; }
   .flow .folio-bar { display: block; position: fixed; z-index: 39; left: 0; right: 0; bottom: 0; height: 48px; padding: 0; background: var(--desk); }
   .closeup :is(.fo-home, .fo-line, .fo-sibs) { opacity: 0; pointer-events: none; }
   .closeup .fo-tools .fo-zoom { background: var(--paper); border: 1.5px solid var(--ink); padding: 7px 11px; min-height: 36px; font-weight: 600; }
@@ -97,12 +99,15 @@ html:not(.js) .fo-tools { display: none; }
 }
 /* wide windows: beside the paper. Matches beside() in sheet.js. */
 @media (min-width: 1000px) and (min-aspect-ratio: 3/2) {
-  .js .fo-home { left: 18px; top: 16px; bottom: auto; flex-direction: column; align-items: flex-start; gap: 6px; }
+  /* top and bottom lines sit level with the paper's own top and bottom edges */
+  .js .fo-home { left: var(--edge); top: max(var(--edge), var(--st, 0px)); bottom: auto; flex-direction: column; align-items: flex-start; gap: 8px; }
   .fo-mark { width: 38px; height: 40px; }
-  .js .fo-tools { right: 18px; top: 16px; bottom: auto; flex-direction: column; align-items: flex-end; gap: 6px; }
-  .js .fo-line { left: 18px; bottom: 16px; transform: none; max-width: 92px; white-space: normal; }
-  .fo-line :is(b, .fo-ed, .fo-page) { display: block; }
-  .js .fo-sibs { right: 18px; bottom: 13px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .js .fo-tools { right: var(--edge); top: max(var(--edge), var(--st, 0px)); bottom: auto; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .fo-views { margin-bottom: 4px; }
+  .js .fo-line { left: var(--edge); bottom: max(var(--edge), var(--st, 0px)); transform: none; line-height: 1.5; }
+  .fo-line :is(b, .fo-ed, .fo-page) { display: block; margin: 0; }
+  .js .fo-sibs { right: var(--edge); bottom: max(var(--edge), var(--st, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: 0; line-height: 1.5; }
+  .fo-link { padding: 0; }
   .flow .folio-bar { display: contents; }
 }
 

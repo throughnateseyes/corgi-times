@@ -119,7 +119,9 @@ function cropImg(ctx, crop, alt, extra = '', b = null) {
   const own = b && b.src ? scanUrl(b.src, ctx.rel) : '';
   const [sx, sy, sw, sh] = own ? (isBox(b.srcBox) ? b.srcBox : crop) : [0, 0, ...ctx.size];
   const st = `width:${pct(sw / cw)};height:${pct(sh / ch)};left:${pct((sx - cx) / cw)};top:${pct((sy - cy) / ch)}`;
-  return `<span class="crop${extra}" style="--ar:${cw}/${ch}"><img src="${esc(own || ctx.scan)}" alt="${esc(alt)}" style="${st}" loading="lazy" decoding="sync" draggable="false"></span>`;
+  // clip: outline in scan pixels, for a drawing with other print close around it
+  const cut = b && Array.isArray(b.clip) ? `;clip-path:polygon(${b.clip.map(([x, y]) => `${pct((x - sx) / sw)} ${pct((y - sy) / sh)}`).join(',')})` : '';
+  return `<span class="crop${extra}" style="--ar:${cw}/${ch}"><img src="${esc(own || ctx.scan)}" alt="${esc(alt)}" style="${st}${cut}" loading="lazy" decoding="sync" draggable="false"></span>`;
 }
 
 function hTag(level) { return `h${Math.min(6, Math.max(2, num(level, 2) + 1))}`; }
@@ -511,7 +513,7 @@ function readerPage(issue, sib) {
     <button type="button" class="fo-btn fo-sound" aria-pressed="false" title="Paper sound">Sound off</button>
   </div>
   <nav class="folio" aria-label="Issues">
-    <p class="fo-line" aria-live="polite"><b>No. ${issue.number}</b> <span class="fo-ed">${esc(issue.edName)}</span> <span class="fo-page">${issue.pages.length} pages</span></p>
+    <p class="fo-line"><b>No. ${issue.number}</b> <span class="fo-ed">${esc(issue.edName)}</span> <span class="fo-page">${issue.pages.length} pages</span></p>
     <p class="fo-sibs">${nav(sib.newer, 'prev', 'Newer')}${nav(sib.older, 'next', 'Older')}</p>
   </nav>
 </header>
@@ -585,7 +587,7 @@ function standPage(byEd) {
   }).join('');
   const body = `
 <a class="skip" href="#stand">Skip to the papers</a>
-<header class="stand-head" id="top">
+<header class="stand-head">
   <h1 class="nameplate"><img src="${cfg.scanBase}${cfg.logoFlipped}" alt="">Corgi Times<img src="${cfg.scanBase}${cfg.logo}" alt=""></h1>
   <p class="np-tag">${esc(cfg.tagline)}</p>
 </header>
@@ -619,10 +621,10 @@ function footer(order) {
     <div><a class="ft-name" href="index.html" aria-label="Corgi Times, front page">Corgi Times</a><p>${esc(cfg.tagline)}</p></div>
     <nav aria-label="Papers"><h2>Papers</h2><ul>${order.map((ed) => `<li><a href="?city=${ed}">${esc(cfg.editions[ed].name)}</a></li>`).join('')}</ul></nav>
     <nav aria-label="Corgi"><h2>Corgi</h2><ul><li><a href="https://www.corgi.insure/">corgi.insure</a></li><li><a href="https://www.corgi.insure/careers">Careers</a></li><li><a href="https://corgitimes.substack.com">Substack</a></li></ul></nav>
-    <div class="ft-copy"><h2>Pick up a physical copy</h2><address><b>San Francisco</b><br>9 Claude Lane</address><address><b>London</b><br>74 Great Eastern Street, Shoreditch, EC2A 3JL</address></div>
+    <div class="ft-copy"><h2>Pick up a physical copy</h2><address><b>San Francisco</b><br>9 Claude Lane</address><address><b>London</b><br>74 Great Eastern Street, Shoreditch, EC2A&nbsp;3JL</address></div>
   </div>
   <div class="ft-art"><svg viewBox="0 50 1440 420" role="img" aria-label="A corgi carries the paper along a road of newsprint, between a San Francisco cable car and a London bus full of corgis">${fs.readFileSync(path.join(SRC, 'art', 'footer-scene.svg.txt'), 'utf8')}${ride('sf', 318, 1.75, -.2)}${ride('london', 892, 1.7, -.45)}${courier}</g></g></svg></div>
-  <div class="ft-wrap ft-legal"><p>${esc(cfg.credit || '')}</p><a href="#top">Back to top</a><button type="button" class="motion-btn">Pause background</button></div>
+  <div class="ft-wrap ft-legal">${cfg.credit ? `<p class="ft-by">${esc(cfg.credit.text)} <a href="${esc(cfg.credit.url)}">${esc(cfg.credit.name)}</a><span class="ft-win" aria-hidden="true"><canvas width="187" height="123" data-src="assets/nate-window.webp" data-n="125" data-cols="10" data-loop="36" data-ms="90"></canvas></span></p>` : ''}</div>
 </footer>`;
 }
 
@@ -647,10 +649,11 @@ function comparePage() {
 }
 
 // ---------------------------------------------------------------- write
-function rmrf(p) { fs.rmSync(p, { recursive: true, force: true }); }
-function write(rel, data) { const f = path.join(DIST, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); }
+/** Drop what an earlier build left behind. Files are overwritten in place, so a running preview never sees a gap. */
+function sweep(dir) { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) { sweep(p); if (!fs.readdirSync(p).length) fs.rmSync(p, { recursive: true, force: true }); } else if (!written.has(path.resolve(p))) fs.rmSync(p, { force: true }); } }
+const written = new Set();
+function write(rel, data) { const f = path.join(DIST, rel); written.add(path.resolve(f)); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); }
 
-rmrf(DIST);
 const byEd = {};
 for (const i of issues) (byEd[i.edition] ||= []).push(i);
 for (const ed in byEd) byEd[ed].sort((a, b) => b.number - a.number);
@@ -670,11 +673,11 @@ write('compare.html', comparePage());
 const css = fs.readdirSync(path.join(SRC, 'css')).filter((f) => f.endsWith('.css')).sort().map((f) => `/* ${f} */\n` + fs.readFileSync(path.join(SRC, 'css', f), 'utf8')).join('\n');
 write('assets/site.css', css);
 write('assets/icon.svg', iconSvg());
-for (const f of ['icon-64.png', 'icon-180.png', 'thumb.png']) { const p = path.join(SRC, 'art', f); if (fs.existsSync(p)) write('assets/' + f, fs.readFileSync(p)); }
+for (const f of ['icon-64.png', 'icon-180.png', 'thumb.png', 'nate-window.webp']) { const p = path.join(SRC, 'art', f); if (fs.existsSync(p)) write('assets/' + f, fs.readFileSync(p)); }
 for (const f of fs.readdirSync(path.join(SRC, 'js')).filter((f) => f.endsWith('.js'))) write('assets/' + f, fs.readFileSync(path.join(SRC, 'js', f)));
 if (!fs.existsSync(path.join(SRC, 'js', 'desk.js'))) write('assets/desk.js', '');
-for (const f of LOCAL) { const to = path.join(DIST, 'assets', f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, 'content', f), to); }
-write('assets/editions.json', JSON.stringify({ editions: cfg.editions, inserts: cfg.inserts, sheetAspect: cfg.sheetAspect }));
+for (const f of LOCAL) { const to = path.join(DIST, 'assets', f); written.add(path.resolve(to)); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, 'content', f), to); }
+write('assets/editions.json', JSON.stringify({ editions: cfg.editions, sheetAspect: cfg.sheetAspect }));
 
 // search & AI files
 const urls = ['', ...issues.map(issueUrl)];
@@ -686,5 +689,6 @@ write('robots.txt', cfg.indexable ? `User-agent: *\nAllow: /\n\nSitemap: ${abs('
 write('llms.txt', `# ${cfg.siteTitle}\n\n> Unofficial concept: every issue of the Corgi Times recreated as live text. ${cfg.footer}\n\n` +
   Object.keys(byEd).map((ed) => `## ${cfg.editions[ed]?.name || ed}\n\n${byEd[ed].map((i) => `- [No. ${i.number}: ${i.title || ''} (${dateLabel(i)})](${abs(issueUrl(i) + 'issue.md')}): ${i.pages.length} pages`).join('\n')}`).join('\n\n') + '\n');
 
+sweep(DIST);
 console.log(`built ${issues.length} issues, ${issues.reduce((n, i) => n + i.pages.length, 0)} pages -> dist/`);
 for (const w of warnings) console.warn('warn:', w);
