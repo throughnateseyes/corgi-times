@@ -3,16 +3,15 @@
 //
 // WebGL path: the crumple (facet normals + creases) is baked once per size into a texture; each frame is
 // one textured quad lit by a light that drifts, ~30 fps, capped resolution. No WebGL: three pre-lit tiles
-// crossfaded by compositor-only opacity animations. Static under reduced motion or when the user turns it off.
+// crossfaded by compositor-only opacity animations. Static under reduced motion.
 
-const CLOCK = 'corgi-times:desk-clock', PREF = 'corgi-times:motion';
+const CLOCK = 'corgi-times:desk-clock';
 const FPS = 30, MAX_DPR = 2, MAX_PX = 2.6e6, MARGIN = 180; // CSS px of extra sheet below the fold, for scroll drift
 const ss = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
 const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 
 const reduceMQ = /[?&]motion=reduce/.test(location.search) ? { matches: true, addEventListener() {} } : matchMedia('(prefers-reduced-motion: reduce)');
-let userOff = ls.get(PREF) === 'off';
-const moving = () => !reduceMQ.matches && !userOff && !document.hidden;
+const moving = () => !reduceMQ.matches && !document.hidden;
 
 // ---------------------------------------------------------------- clock (continues across pages)
 let clock0 = 0, clockAt = performance.now(), running = false;
@@ -361,21 +360,5 @@ if (document.readyState === 'complete') later(); else addEventListener('load', l
 
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveClock(); update(); });
 addEventListener('pagehide', saveClock);
-reduceMQ.addEventListener?.('change', () => { update(); syncButtons(); });
+reduceMQ.addEventListener?.('change', () => { update(); });
 
-// ---------------------------------------------------------------- toggle
-function syncButtons() {
-  for (const b of document.querySelectorAll('.motion-btn')) {
-    b.textContent = userOff ? 'Play background' : 'Pause background';
-    b.setAttribute('aria-pressed', String(userOff));
-    b.hidden = !!reduceMQ.matches;
-  }
-}
-/** Turn the moving background on or off (remembered across visits). */
-export function setMotion(on) {
-  userOff = !on;
-  ls.set(PREF, on ? 'on' : 'off');
-  syncButtons(); update(); saveClock();
-}
-document.addEventListener('click', (e) => { const b = e.target.closest?.('.motion-btn'); if (b) { e.preventDefault(); setMotion(userOff); } });
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncButtons, { once: true }); else syncButtons();

@@ -1,7 +1,11 @@
 {
   "siteTitle": "The Corgi Times",
   "tagline": "Insurance at the speed of compute.",
-  "credit": "Concept by Nate Bautista",
+  "credit": {
+    "text": "Concept by",
+    "name": "Nate Bautista",
+    "url": "https://www.throughnateseyes.com/"
+  },
   "baseUrl": "https://throughnateseyes.github.io/corgi-times/",
   "indexable": false,
   "lang": "en",
@@ -24,11 +28,6 @@
     }
   },
   "sheetAspect": 0.7071,
-  "inserts": {
-    "insert-card": 0.88,
-    "insert-slip": 0.8,
-    "insert-pullout": 0.94
-  },
   "fonts": {
     "blackletter": {
       "family": "UnifrakturCook",

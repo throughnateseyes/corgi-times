@@ -4,20 +4,23 @@
 .foot a:hover { text-decoration-thickness: 3px; }
 .foot :focus-visible { outline-color: var(--ink); outline-offset: 3px; }
 .ft-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-.ft-top { display: grid; grid-template-columns: 1.7fr .8fr .8fr 1.5fr; gap: 40px; padding-top: 64px; }
+.ft-top { display: grid; grid-template-columns: 1.7fr .8fr .8fr 1.5fr; gap: 48px; padding-top: 80px; }
 .ft-top p, .foot address { margin: 0; font-style: normal; }
 .foot .ft-name { display: inline-block; font: 700 68px/1 var(--f-black); text-decoration: none; white-space: nowrap; margin: -8px 0 10px; }
-.foot h2 { margin: 0 0 8px; font: 600 17px/1.5 var(--f-ui); }
+.foot h2 { margin: 0 0 12px; font: 600 17px/1.5 var(--f-ui); }
 .foot ul { list-style: none; margin: 0; padding: 0; }
 .foot li a { display: inline-flex; align-items: center; min-height: 34px; }
-.foot address + address { margin-top: 12px; }
+.foot address + address { margin-top: 16px; }
 .foot b { font-weight: 600; }
-.ft-art { overflow: hidden; margin-top: 4px; }
+.ft-art { overflow: hidden; margin-top: 24px; }
 .ft-art svg { display: block; width: 100%; height: auto; overflow: hidden; }
-.ft-legal { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 18px; font-size: 15px; }
-.ft-legal p { margin: 0 auto 0 0; }
-.motion-btn { background: none; border: 1.5px solid currentColor; min-height: 40px; padding: 6px 14px; font: 600 14px/1.2 var(--f-ui); color: inherit; cursor: pointer; }
-.motion-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.ft-legal { padding-top: 28px; padding-bottom: 32px; }
+.ft-by { position: relative; margin: 0; }
+.ft-by a { font-weight: 600; display: inline-block; padding: 4px 0; }
+/* Nate's window, opening above the name */
+.ft-win { position: absolute; left: 0; bottom: calc(100% + 10px); width: 374px; height: 246px; border: 2px solid var(--ink); background: #556a65; box-sizing: content-box; transform-origin: 96px 100%; transform: translateY(10px) scale(.94); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .16s ease-in, opacity .16s, visibility 0s .16s; }
+.ft-win canvas { display: block; width: 374px; height: 246px; image-rendering: pixelated; }
+.ft-by.open .ft-win { transform: none; opacity: 1; visibility: visible; transition: transform .32s cubic-bezier(.2, 1.3, .4, 1), opacity .12s; }
 
 .ft-bob { animation: ft-bob .34s ease-in-out var(--d, 0s) infinite alternate; }
 .ft-bob .wheel { animation: ft-roll .9s linear infinite; }
@@ -29,21 +32,19 @@
 @keyframes ft-nod { from { transform: rotate(-1.5deg); } to { transform: rotate(2.5deg) translateY(-.6px); } }
 @keyframes ft-trot { 0%, 100% { transform: rotate(-1.6deg); } 45% { transform: translateY(-5.5px) rotate(2.2deg); } }
 .foot.still :is(.ft-bob, .wheel, .rider, .ft-trot) { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .foot :is(.ft-bob, .wheel, .rider, .ft-trot) { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ft-win { transition: none; transform: none; } .foot :is(.ft-bob, .wheel, .rider, .ft-trot) { animation: none; } }
 
 /* smaller windows keep the drawing big and crop to the middle of the road */
 @media (max-width: 1150px) {
   .ft-art svg { width: 1150px; margin-left: calc(50% - 607px); }
-  .ft-top { grid-template-columns: 1fr 1fr; gap: 32px 40px; padding-top: 52px; }
+  .ft-top { grid-template-columns: 1fr 1fr 1.6fr; gap: 48px; padding-top: 64px; }
+  .ft-top > div:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
-  .ft-wrap { padding-left: 18px; padding-right: 18px; }
-  .ft-top { gap: 28px 20px; padding-top: 44px; }
+  .ft-wrap { padding-left: 20px; padding-right: 20px; }
+  .ft-top { grid-template-columns: 1fr 1fr; gap: 40px 20px; padding-top: 56px; }
   .ft-top > div { grid-column: 1 / -1; }
   .foot .ft-name { font-size: 60px; }
   .foot li a { min-height: 44px; }
-  .ft-art { margin-top: 14px; }
-  .ft-legal { flex-wrap: wrap; }
-  .ft-legal p { flex: 1 0 100%; }
-  .motion-btn { min-height: 44px; }
-}
+  .ft-art { margin-top: 32px; }
+  }
