@@ -1,0 +1,92 @@
+{
+  "sf-20": {
+    "5": {
+      "1": {
+        "font": "wide",
+        "class": "ink-grey"
+      },
+      "2": {
+        "class": "ink-grey"
+      },
+      "4": {
+        "font": "wide"
+      },
+      "5": {
+        "font": "wide-text"
+      },
+      "6": {
+        "font": "wide-text",
+        "class": "pills"
+      },
+      "8": {
+        "font": "wide",
+        "class": "st-boxes st-first-fill"
+      },
+      "9": {
+        "font": "wide"
+      },
+      "10": {
+        "font": "wide-text"
+      },
+      "12": {
+        "font": "wide"
+      },
+      "13": {
+        "font": "wide-text"
+      },
+      "14": {
+        "font": "wide-text"
+      },
+      "15": {
+        "font": "wide-text"
+      },
+      "17": {
+        "font": "wide"
+      },
+      "18": {
+        "font": "wide-text",
+        "class": "l-pill-values"
+      },
+      "20": {
+        "font": "wide"
+      },
+      "21": {
+        "font": "wide"
+      },
+      "23": {
+        "font": "wide"
+      },
+      "24": {
+        "font": "wide-text"
+      },
+      "26": {
+        "font": "wide-text",
+        "box": [
+          721,
+          1755,
+          305,
+          75
+        ],
+        "size": 17
+      }
+    }
+  },
+  "sf-19": {
+    "3": {
+      "type:list": {
+        "columns": 2,
+        "class": "l-map",
+        "font": "sans",
+        "size": 17
+      }
+    }
+  },
+  "sf-18": {
+    "5": {
+      "5": {
+        "class": "l-dates",
+        "size": 30
+      }
+    }
+  }
+}

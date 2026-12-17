@@ -1,0 +1,603 @@
+#!/usr/bin/env node
+// node tools/build.mjs  ->  dist/
+// Reads every content/<edition>-<no>.json and writes a static site. No npm dependencies.
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, readConfig, loadIssues, sheetFor } from './lib.mjs';
+// per-page style map (outside content/): block index -> overrides such as font, size, class
+const STYLES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'page-styles.json'), 'utf8')); } catch { return {}; } })();
+
+const cfg = readConfig();
+const DIST = path.join(ROOT, 'dist');
+const SRC = path.join(ROOT, 'src');
+const warnings = [];
+const warn = (m) => warnings.push(m);
+
+// ---------------------------------------------------------------- utils
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const unent = (s) => String(s ?? '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ');
+const pct = (v) => +(v * 100).toFixed(4) + '%';
+const num = (v, d = 0) => (typeof v === 'number' && isFinite(v) ? v : d);
+const isBox = (b) => Array.isArray(b) && b.length === 4 && b.every((v) => typeof v === 'number' && isFinite(v));
+
+/** Allow only p strong em u a br ul li (plus b/i/span/ol mapped sensibly). Attributes dropped except a[href]. */
+function cleanHtml(html) {
+  let s = String(html ?? '');
+  s = s.replace(/<\s*(script|style|iframe|object)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '');
+  s = s.replace(/<\s*(\/?)\s*([a-zA-Z0-9]+)([^>]*)>/g, (m, close, tag, attrs) => {
+    tag = tag.toLowerCase();
+    const map = { b: 'strong', i: 'em' };
+    tag = map[tag] || tag;
+    if (!['p', 'strong', 'em', 'u', 'a', 'br', 'ul', 'ol', 'li', 'span', 'sup', 'sub', 's'].includes(tag)) return '';
+    if (close) return `</${tag}>`;
+    if (tag === 'a') {
+      const h = /href\s*=\s*("([^"]*)"|'([^']*)')/i.exec(attrs);
+      const href = h ? (h[2] ?? h[3]) : '';
+      if (href && !/^\s*javascript:/i.test(href)) return `<a href="${esc(href)}" rel="noopener">`;
+      return '<a>';
+    }
+    return `<${tag}>`;
+  });
+  return s;
+}
+const textOf = (html) => unent(String(html ?? '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li)>/gi, '\n').replace(/<[^>]+>/g, '')).replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n').trim();
+const inline = (s) => cleanHtml(s); // fields that may carry light inline html
+
+function scanUrl(scan) {
+  if (!scan) return '';
+  if (/^https?:\/\//.test(scan)) return scan;
+  return cfg.scanBase + scan.replace(/^\//, '');
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function dateLabel(issue) {
+  if (issue.date && /^\d{4}-\d{2}-\d{2}$/.test(issue.date)) {
+    const [y, m, d] = issue.date.split('-').map(Number);
+    return issue.edition === 'sf' ? `${MONTHS[m - 1]} ${d}, ${y}` : `${d} ${MONTHS[m - 1]} ${y}`;
+  }
+  const a = issue.dateApprox || '';
+  if (/^\d{4}-\d{2}$/.test(a)) { const [y, m] = a.split('-').map(Number); return `${MONTHS[m - 1]} ${y}`; }
+  if (/^\d{4}$/.test(a)) return a;
+  return 'Undated';
+}
+const sortKey = (i) => i.date || (i.dateApprox ? i.dateApprox + '-15' : '0000');
+
+// ---------------------------------------------------------------- normalise
+const issues = loadIssues({ onError: (f, e) => warn(`${f}: invalid JSON, skipped (${e.message})`) })
+  .filter((i) => i && i.id && i.edition && Array.isArray(i.pages))
+  .map(normaliseIssue)
+  .sort((a, b) => (a.edition === b.edition ? b.number - a.number : (cfg.editions[a.edition]?.order ?? 9) - (cfg.editions[b.edition]?.order ?? 9)));
+
+function normaliseIssue(issue) {
+  const pages = issue.pages
+    .filter((p) => p && Array.isArray(p.size))
+    .sort((a, b) => a.n - b.n)
+    .map((p) => ({ ...p, sheet: sheetFor(p), blocks: (p.blocks || []).map((b, i) => { const m = STYLES[issue.id]?.[p.n]; const o = m && b ? (m[i] || m['type:' + b.type]) : null; return o && b && typeof b === 'object' ? { ...b, ...o } : b; }).filter((b) => b && typeof b === 'object' && b.type) }));
+  return { ...issue, number: +issue.number, pages, edName: cfg.editions[issue.edition]?.name || issue.edition };
+}
+
+// ---------------------------------------------------------------- stories
+const NOSTORY = new Set(['masthead', 'rule']);
+function assignStories(page) {
+  let cur = null, k = 0;
+  const groups = [];
+  for (const b of page.blocks) {
+    if (NOSTORY.has(b.type)) { b._story = null; continue; }
+    const startsNew = !cur || b.type === 'ticker' || cur.solo ||
+      (b.type === 'heading' && cur.blocks.some((x) => x.type !== 'heading'));
+    if (startsNew) { cur = { id: `s${++k}`, blocks: [], solo: b.type === 'ticker' }; groups.push(cur); }
+    cur.blocks.push(b);
+    b._story = cur.id;
+  }
+  for (const g of groups) {
+    const h = g.blocks.find((x) => x.type === 'heading' && x.font !== 'script') || g.blocks.find((x) => x.type === 'heading');
+    g.title = h ? h.text : (g.blocks.find((x) => x.title)?.title || (g.blocks[0].type === 'ticker' ? 'In brief' : ''));
+  }
+  page._stories = groups;
+  return groups;
+}
+
+// ---------------------------------------------------------------- block renderers
+function posStyle(box, W, H) {
+  return `left:${pct(box[0] / W)};top:${pct(box[1] / H)};width:${pct(box[2] / W)};height:${pct(box[3] / H)}`;
+}
+function relStyle(sub, box) {
+  return `left:${pct((sub[0] - box[0]) / box[2])};top:${pct((sub[1] - box[1]) / box[3])};width:${pct(sub[2] / box[2])};height:${pct(sub[3] / box[3])}`;
+}
+function fontClass(f) {
+  const map = { 'sans-italic': 'f-sans f-it', 'serif-bold': 'f-serif f-bold', sans: 'f-sans', serif: 'f-serif', display: 'f-display', poster: 'f-poster', script: 'f-script', spur: 'f-spur', blackletter: 'f-black', wide: 'f-wide', 'wide-text': 'f-wide f-wtext' };
+  return map[f] || (f ? 'f-serif' : '');
+}
+const alignClass = (a) => (['left', 'center', 'right', 'justify'].includes(a) ? `al-${a}` : '');
+
+/** crop image: an <img> of the whole scan, shifted inside an overflow box. */
+function cropImg(ctx, crop, alt, extra = '') {
+  const [W, H] = ctx.size;
+  const [cx, cy, cw, ch] = crop;
+  const st = `width:${pct(W / cw)};height:${pct(H / ch)};left:${pct(-cx / cw)};top:${pct(-cy / ch)}`;
+  return `<span class="crop${extra}" style="--ar:${cw}/${ch}"><img src="${esc(ctx.scan)}" alt="${esc(alt)}" style="${st}" loading="lazy" decoding="sync" draggable="false"></span>`;
+}
+
+function hTag(level) { return `h${Math.min(6, Math.max(2, num(level, 2) + 1))}`; }
+
+function blockAttrs(b, ctx, cls, extraStyle = '') {
+  const box = b.box;
+  const x0 = box[0] / ctx.size[0], x1 = (box[0] + box[2]) / ctx.size[0];
+  const story = b._story ? ` data-story="${b._story}"` : '';
+  const fs = b.size ? `--fs:${b.size};` : '';
+  return `class="b ${cls}${b.class ? " " + b.class : ""}" style="${posStyle(box, ...ctx.size)};${fs}${extraStyle}" data-x="${x0.toFixed(4)} ${x1.toFixed(4)}"${story}`;
+}
+
+const R = {};
+
+R.masthead = (b, ctx) => {
+  const box = b.box;
+  const P = b.parts || {};
+  const pick = (...c) => c.find(isBox);
+  const rel = (fx, fy, fw, fh) => [box[0] + box[2] * fx, box[1] + box[3] * fy, box[2] * fw, box[3] * fh];
+  const title = b.title || 'Corgi Times';
+  const logoTag = (flip) => `<img class="m-logo${flip ? ' m-flip' : ''}" src="${esc(cfg.scanBase + (flip ? cfg.logoFlipped : cfg.logo))}" alt="" aria-hidden="true" draggable="false">`;
+  const nameplate = (sub) => {
+    const fs = sub[3] * 0.97;
+    return `<div class="m-title" style="${relStyle(sub, box)};--fs:${fs.toFixed(1)}">${logoTag(false)}<span class="m-name f-black">${esc(title)}</span>${logoTag(true)}</div>`;
+  };
+  let inner = '';
+  if (b.variant === 'cover') {
+    const web = pick(P.website, b.websiteBox) || rel(0.16, 0, 0.68, 0.08);
+    const rules = Array.isArray(b.rules) ? b.rules.filter(isBox) : [];
+    const rt = pick(P.ruleTop, rules[0]) || rel(0, 0.2, 1, 0.012);
+    const rb = pick(P.ruleBottom, rules[1]) || rel(0, 0.86, 1, 0.012);
+    const el = pick(P.earLeft, b.mottoBox, b.ears?.left) || rel(0, 0.3, 0.17, 0.4);
+    const er = pick(P.earRight, b.editionLabelBox, b.ears?.right) || rel(0.83, 0.3, 0.17, 0.4);
+    const lg = pick(P.logo, b.titleBox) || rel(0.2, 0.28, 0.6, 0.45);
+    const dl = pick(P.dateline, b.datelineBox) || rel(0.25, 0.9, 0.5, 0.08);
+    const rs = b.ruleStyle || 'dotted';
+    if (b.website) inner += `<p class="m-web fit f-spur" style="${relStyle(web, box)};--fs:${(web[3] * 0.92).toFixed(1)}">${esc(b.website)}</p>`;
+    inner += `<span class="m-rule r-${rs}" style="${relStyle(rt, box)}"></span>`;
+    if (b.motto) inner += `<p class="m-ear fit f-poster f-it" style="${relStyle(el, box)};--fs:${Math.min(el[3] * 0.25, el[2] * 0.13).toFixed(1)}"><span>${esc(b.motto)}</span></p>`;
+    inner += nameplate(lg);
+    if (b.editionLabel) inner += `<p class="m-ear fit f-poster" style="${relStyle(er, box)};--fs:${Math.min(er[3] * 0.25, er[2] * 0.14).toFixed(1)}"><span>${esc(b.editionLabel)}</span></p>`;
+    inner += `<span class="m-rule r-${rs}" style="${relStyle(rb, box)}"></span>`;
+    if (b.dateline) inner += `<p class="m-date fit f-spur" style="${relStyle(dl, box)};--fs:${(dl[3] * 0.92).toFixed(1)}">${esc(b.dateline)}</p>`;
+  } else {
+    const lg = pick(P.logo, b.titleBox) || box;
+    inner += nameplate(lg);
+    for (const r of (Array.isArray(b.rules) ? b.rules : [])) if (isBox(r)) inner += `<span class="m-rule r-solid" style="${relStyle(r, box)}"></span>`;
+  }
+  return `<header ${blockAttrs(b, ctx, `b-mast mast-${b.variant === 'cover' ? 'cover' : 'inside'}`)}>${inner}</header>`;
+};
+
+R.heading = (b, ctx) => {
+  const t = hTag(b.level);
+  const st = b.style === 'italic' ? ' f-it' : '';
+  return `<${t} ${blockAttrs(b, ctx, `b-heading fit ${fontClass(b.font)}${st} ${alignClass(b.align)}`)}><span class="hx">${esc(b.text)}</span></${t}>`;
+};
+
+R.text = (b, ctx) => {
+  const cols = num(b.columns, 1);
+  const extra = (cols > 1 ? `--cols:${cols};` : '') + (b.leading ? `--lh:${b.leading};` : '');
+  const cls = `b-text fit ${fontClass(b.font)} ${alignClass(b.align)}${cols > 1 ? ' cols' : ''}${b.frame ? ' framed' : ''}${b.valign === 'middle' ? ' vmid' : ''}${/[a-z0-9]/i.test(textOf(b.html || '')) ? '' : ' stray'}`;
+  let html = cleanHtml(b.html || '');
+  if (!/^\s*<(p|ul|ol)/i.test(html)) html = `<p>${html}</p>`;
+  if (/\bpills\b/.test(b.class || '')) html = html.replace(/<p>([\s\S]*?)<\/p>/g, (m, t) => '<p>' + t.split(/\s*·\s*/).map((x) => `<span class="pill">${x}</span>`).join(' ') + '</p>');
+  return `<div ${blockAttrs(b, ctx, cls, extra)}><div class="tx">${html}</div></div>`;
+};
+
+R.image = (b, ctx) => {
+  const crop = isBox(b.crop) ? b.crop : b.box;
+  const deco = b.decorative === true;
+  const cap = b.caption ? `<figcaption class="cap">${inline(b.caption)}</figcaption>` : '';
+  return `<figure ${blockAttrs(b, ctx, `b-image${deco ? ' deco' : ''}`)}${deco ? ' aria-hidden="true"' : ''}>${cropImg(ctx, crop, deco ? '' : b.alt || '')}${cap}</figure>`;
+};
+
+R.comic = (b, ctx) => {
+  const box = b.box;
+  const panels = (b.panels || []).filter((p) => isBox(p.crop)).map((p, i) => {
+    const words = [p.label ? `<span class="c-label">${esc(p.label)}</span>` : '', ...(p.dialogue || []).map((d) => `<q>${esc(d)}</q>`)].filter(Boolean).join(' ');
+    return `<li class="panel" style="${relStyle(p.crop, box)}">${cropImg(ctx, p.crop, p.alt || `Panel ${i + 1}`)}${words ? `<p class="c-words">${words}</p>` : ''}</li>`;
+  }).join('');
+  return `<figure ${blockAttrs(b, ctx, 'b-comic')}><figcaption class="vh c-title">${esc(b.title || 'Comic strip')}</figcaption><ol class="panels">${panels}</ol></figure>`;
+};
+
+R.ticker = (b, ctx) => {
+  const items = (b.items || []).map((it) => `<li><span>${inline(typeof it === 'string' ? it : it.html || it.text || '')}</span></li>`).join('');
+  return `<ul ${blockAttrs(b, ctx, `b-ticker fit ${fontClass(b.font || 'serif')}`, `--fs:${b.size || Math.max(16, b.box[3] * 0.155).toFixed(1)};--n:${(b.items || []).length}`)} aria-label="News in brief">${items}</ul>`;
+};
+
+R.rule = (b, ctx) => {
+  const dir = b.dir === 'v' || (b.box[3] > b.box[2] * 3) ? 'v' : 'h';
+  return `<span ${blockAttrs(b, ctx, `b-rule r-${['solid', 'dotted', 'dots-end'].includes(b.style) ? b.style : 'solid'} r-${dir}`)} role="separator"></span>`;
+};
+
+function listItem(it, b, tight) {
+  if (typeof it === 'string') return `<li><span class="li-label">${inline(it)}</span></li>`;
+  const by = it.badge || (it.by ? `By ${it.by}` : '');
+  const parts = [];
+  parts.push(`<span class="li-label">${inline(it.label ?? '')}</span>`);
+  // a boxed item only one or two lines tall shows its label; the value is printed elsewhere (badge art) and stays as text for readers and search
+  if (it.value != null && it.value !== '') parts.push(`<span class="li-value${tight ? ' vh' : ''}">${inline(it.value)}</span>`);
+  if (by) parts.push(`<span class="li-badge">${inline(by)}</span>`);
+  const run = it.detail && /^[a-z]/.test(String(it.detail).trim()) && !it.value && !by;
+  if (it.detail) parts.push(`${run ? ' ' : ''}<span class="li-detail${run ? ' li-run' : ''}">${inline(it.detail)}</span>`);
+  return parts.join('');
+}
+R.list = (b, ctx) => {
+  const items = Array.isArray(b.items) ? b.items : [];
+  const boxed = items.length && items.every((it) => it && isBox(it.box));
+  const style = b.style === 'leader' ? ' l-leader' : '';
+  const hasBadge = items.some((it) => it && (it.badge || it.by));
+  const titleIsHeading = b.title && ctx.page.blocks.some((x) => x.type === 'heading' && norm(x.text) === norm(b.title));
+  const title = b.title ? `<h4 class="l-title${titleIsHeading ? ' vh' : ''}">${inline(b.title)}${b.count != null ? ` <span class="l-count">${esc(b.count)}</span>` : ''}</h4>` : '';
+  const lis = items.map((it) => `<li${boxed ? ` class="abs" style="${relStyle(it.box, b.box)}"` : ''}>${listItem(it, b, boxed && it.box[3] < (b.size || 30) * 2.2)}</li>`).join('');
+  const fs = b.size ? '' : `--fs:${guessListSize(b, items)};`;
+  return `<div ${blockAttrs(b, ctx, `b-list fit ${fontClass(b.font || 'sans')} ${alignClass(b.align)}${style}${hasBadge ? ' l-menu' : ''}${boxed ? ' l-boxed' : ''}${num(b.columns, 1) > 1 ? ' cols' : ''}`, fs + (num(b.columns, 1) > 1 ? `--cols:${num(b.columns, 1)};` : ''))}>${title}<ul>${lis}</ul></div>`;
+};
+function guessListSize(b, items) {
+  const lines = items.reduce((n, it) => n + 1 + (it && it.detail ? Math.ceil(String(it.detail).length / 38) : 0) + (it && (it.badge || it.by) ? 1 : 0), b.title ? 1.5 : 0);
+  const cols = Math.max(1, num(b.columns, 1));
+  return Math.max(11, Math.min(30, (b.box[3] / Math.max(1, (lines - (b.title ? 1.5 : 0)) / cols + (b.title ? 1.5 : 0))) / 1.35)).toFixed(1);
+}
+
+R.table = (b, ctx) => {
+  const rows = Array.isArray(b.rows) ? b.rows : [];
+  const head = Array.isArray(b.head) ? `<thead><tr>${b.head.map((h) => `<th scope="col">${inline(h)}</th>`).join('')}</tr></thead>` : '';
+  const body = rows.map((r) => `<tr>${(Array.isArray(r) ? r : [r]).map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('');
+  const lines = rows.length + (head ? 1 : 0) + (b.caption ? 3 : 0);
+  const fs = b.size || Math.max(11, Math.min(26, b.box[3] / Math.max(1, lines) / 1.7)).toFixed(1);
+  return `<table ${blockAttrs(b, ctx, `b-table fit ${fontClass(b.font || 'sans')}`, `--fs:${fs}`)}>${b.caption ? `<caption>${inline(b.caption)}</caption>` : ''}${head}<tbody>${body}</tbody></table>`;
+};
+
+R.stats = (b, ctx) => {
+  const items = (b.items || []).map((it) => `<li><strong class="st-v">${inline(it.value ?? '')}</strong><span class="st-l">${inline(it.label ?? '')}</span>${it.detail ? `<span class="st-d">${inline(it.detail)}</span>` : ''}</li>`).join('');
+  const fs = b.size || Math.max(12, Math.min(26, b.box[3] / 5.2)).toFixed(1);
+  return `<div ${blockAttrs(b, ctx, `b-stats fit ${fontClass(b.font || 'sans')}`, `--fs:${fs};--n:${(b.items || []).length}`)}>${b.lead ? `<p class="st-lead">${inline(b.lead)}</p>` : ''}<ul>${items}</ul></div>`;
+};
+
+R.puzzle = (b, ctx) => {
+  const id = `${ctx.issue.id}-p${ctx.page.n}-b${ctx.index}`;
+  const titleIsHeading = b.title && ctx.page.blocks.some((x) => x.type === 'heading' && norm(x.text) === norm(b.title));
+  const title = b.title ? `<h4 class="pz-title${titleIsHeading ? ' vh' : ''}">${esc(b.title)}</h4>` : '';
+  const kind = b.kind;
+  const data = { kind, id };
+  let body = '';
+  let fsDefault = 18;
+  if (kind === 'sudoku' && Array.isArray(b.grid)) {
+    data.solution = Array.isArray(b.solution) ? b.solution.join('') : null;
+    let rows = '';
+    for (let r = 0; r < 9; r++) {
+      rows += '<tr>';
+      for (let c = 0; c < 9; c++) {
+        const ch = (b.grid[r] || '')[c] || '.';
+        const given = ch >= '1' && ch <= '9';
+        rows += given ? `<td class="given">${ch}</td>` : `<td><input inputmode="numeric" maxlength="1" pattern="[1-9]" aria-label="Row ${r + 1}, column ${c + 1}" data-i="${r * 9 + c}"></td>`;
+      }
+      rows += '</tr>';
+    }
+    body = `<table class="sudoku"><caption class="vh">Sudoku grid, 9 by 9</caption><tbody>${rows}</tbody></table>`;
+    fsDefault = b.box[3] / 9 * 0.62;
+  } else if (kind === 'wordsearch' && Array.isArray(b.grid)) {
+    const box = b.box;
+    const gb = isBox(b.gridBox) ? b.gridBox : [box[0] + box[2] - Math.min(box[3], box[2] * 0.78), box[1], Math.min(box[3], box[2] * 0.78), box[3]];
+    const lb = isBox(b.listBox) ? b.listBox : [box[0], box[1], Math.max(10, gb[0] - box[0] - 8), box[3]];
+    data.words = (b.words || []).map(String);
+    const rows = b.grid.map((row, r) => `<tr>${String(row).split('').map((ch, c) => `<td data-r="${r}" data-c="${c}">${esc(ch)}</td>`).join('')}</tr>`).join('');
+    const n = Math.max(b.grid.length, 1);
+    body = `<div class="ws-list" style="${relStyle(lb, box)}">${b.title ? '' : ''}<p class="ws-lt">${esc(b.title || b.listTitle || 'Words')}</p><ul>${data.words.map((w) => `<li data-w="${esc(w)}">${esc(w)}</li>`).join('')}</ul></div>` +
+      `<div class="ws-grid" style="${relStyle(gb, box)};--n:${n}"><table class="ws"><caption class="vh">Word search letter grid</caption><tbody>${rows}</tbody></table></div>`;
+    fsDefault = Math.min(gb[3] / n * 0.55, lb[3] / Math.max(8, data.words.length + 2) / 1.6);
+    return `<section ${blockAttrs(b, ctx, `b-puzzle pz-wordsearch`, `--fs:${(b.size || fsDefault).toFixed ? (b.size || fsDefault).toFixed(1) : b.size}`)} data-pz='${esc(JSON.stringify(data))}' aria-label="Word search">${body}</section>`;
+  } else if (kind === 'cryptogram') {
+    const cipher = String(b.cipher || '');
+    data.solution = b.solution ? String(b.solution) : null;
+    data.cipher = cipher;
+    const clues = typeof b.clues === 'string' ? b.clues : (b.clues && typeof b.clues === 'object' ? 'Hint: ' + Object.entries(b.clues).map(([k, v]) => `${k} = ${v}`).join(', ') : '');
+    const words = cipher.split(/(\s+)/).map((w) => {
+      if (/^\s+$/.test(w)) return ' ';
+      return `<span class="cg-w">${w.split('').map((ch) => /[A-Za-z]/.test(ch) ? `<span class="cg-c"><input maxlength="1" data-c="${ch.toUpperCase()}" aria-label="Letter for ${ch.toUpperCase()}"><b aria-hidden="true">${esc(ch)}</b></span>` : `<span class="cg-p">${esc(ch)}</span>`).join('')}</span>`;
+    }).join('');
+    body = `${b.intro ? `<p class="pz-intro">${inline(b.intro)}</p>` : ''}<p class="cg-cipher" aria-label="Cipher: ${esc(cipher)}">${words}</p>${clues ? `<p class="cg-clues">${inline(clues)}</p>` : ''}${b.difficulty ? `<p class="cg-diff">Difficulty: ${inline(b.difficulty)}</p>` : ''}${b.outro ? `<p class="cg-diff">${inline(b.outro)}</p>` : ''}`;
+    fsDefault = 19;
+  } else if (kind === 'scramble' || kind === 'ladder') {
+    const items = (b.items || []).map((it, i) => {
+      const blank = !it.given && (!it.prompt || /^[_\s-]*$/.test(it.prompt) || (kind === 'ladder' && it.answer && it.prompt !== it.answer));
+      const isGiven = kind === 'ladder' && !blank;
+      const ans = it.answer ? String(it.answer) : '';
+      if (kind === 'scramble') {
+        return `<li>${it.hint ? `<span class="sc-hint">${inline(it.hint)}</span>` : ''}<span class="sc-word">${esc(it.prompt || '')}</span> <input class="pz-in" data-k="${i}" data-a="${esc(ans)}" aria-label="Unscramble ${esc(it.prompt || '')}" autocomplete="off" spellcheck="false"></li>`;
+      }
+      return `<li>${isGiven ? `<span class="ld-word">${esc(it.prompt)}</span>` : `<input class="pz-in" data-k="${i}" data-a="${esc(ans)}" maxlength="${ans.length || 6}" aria-label="Step ${i + 1}${it.hint ? ': ' + esc(unent(it.hint)) : ''}" autocomplete="off" spellcheck="false">`}${it.hint ? `<span class="ld-hint">${inline(it.hint)}</span>` : ''}</li>`;
+    }).join('');
+    body = `${b.intro ? `<p class="pz-intro">${inline(b.intro)}</p>` : ''}<ol class="${kind === 'ladder' ? 'ld' : 'sc'}">${items}</ol>`;
+    fsDefault = 16;
+  } else if (kind === 'maze') {
+    const crop = isBox(b.crop) ? b.crop : b.box;
+    body = `${cropImg(ctx, crop, b.alt || 'Maze')}<canvas class="mz-ink" aria-hidden="true"></canvas>`;
+  } else {
+    body = `<p>${esc(b.intro || '')}</p>`;
+  }
+  const fs = b.size || +fsDefault.toFixed(1);
+  const label = { sudoku: 'Sudoku', cryptogram: 'Cryptogram', scramble: 'Word scramble', ladder: 'Word ladder', maze: 'Maze' }[kind] || 'Puzzle';
+  return `<section ${blockAttrs(b, ctx, `b-puzzle pz-${esc(kind)}${kind === 'maze' ? '' : ' fit'} ${fontClass(b.font || 'serif')}`, `--fs:${fs}`)} data-pz='${esc(JSON.stringify(data))}' aria-label="${label}">${title}${body}</section>`;
+};
+const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+function renderBlock(b, ctx) {
+  if (!isBox(b.box)) { warn(`${ctx.issue.id} p${ctx.page.n}: ${b.type} block without a valid box skipped`); return ''; }
+  const fn = R[b.type];
+  if (!fn) { warn(`${ctx.issue.id} p${ctx.page.n}: unknown block type "${b.type}" skipped`); return ''; }
+  try { return fn(b, ctx); } catch (e) { warn(`${ctx.issue.id} p${ctx.page.n}: ${b.type} failed (${e.message})`); return ''; }
+}
+
+function renderPage(issue, page, { lazy = true, idPrefix = 'p' } = {}) {
+  const [W, H] = page.size;
+  const ctx = { issue, page, size: [W, H], scan: scanUrl(page.scan) };
+  assignStories(page);
+  const blocks = page.blocks.map((b, index) => renderBlock(b, { ...ctx, index })).join('\n');
+  const total = issue.pages.length;
+  const label = `Page ${page.n} of ${total}${page.name ? ': ' + page.name : ''}`;
+  let html = `<section class="pg sheet-${page.sheet}" id="${idPrefix}${page.n}" data-n="${page.n}" data-sheet="${page.sheet}" data-size="${W} ${H}" aria-label="${esc(label)}">` +
+    `<div class="pg-in" style="--W:${W};--H:${H};--ar:${W}/${H}">${blocks}</div></section>`;
+  if (!lazy) html = html.replace(/ loading="lazy"/g, '');
+  return html;
+}
+
+// ---------------------------------------------------------------- page shell
+function fontLink() {
+  const fams = [...new Set(Object.values(cfg.fonts).map((f) => f.google).filter(Boolean))];
+  return `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>` +
+    `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fams.map((f) => 'family=' + f).join('&')}&display=swap">`;
+}
+function fontVars() {
+  const f = (k) => `'${cfg.fonts[k]?.family || ''}'`;
+  return `:root{--f-black:${f('blackletter')},serif;--f-display:${f('display')},serif;--f-poster:${f('poster')},'Arial Narrow',sans-serif;--f-script:${f('script')},cursive;--f-sans:${f('sans')},system-ui,sans-serif;--f-serif:${f('serif')},Georgia,serif;--f-spur:${f('spur')},sans-serif;--f-wide:${f('wide')},'Arial Black',sans-serif;--f-ui:${f('ui')},system-ui,-apple-system,'Segoe UI',sans-serif}`;
+}
+function shell({ title, description, canonical, rel, bodyClass, bodyStyle = '', head = '', body, scripts = [], foot }) {
+  return `<!doctype html>
+<html lang="${cfg.lang || 'en'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${cfg.indexable ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${esc(canonical)}">
+<meta name="theme-color" content="#e6e5df">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fafaf5'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' font-family='serif' font-weight='700' fill='%23161616'%3EC%3C/text%3E%3Ccircle cx='26' cy='7' r='3' fill='%23ff5c00'/%3E%3C/svg%3E">
+${fontLink()}
+<style>${fontVars()}</style>
+<link rel="stylesheet" href="${rel}assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+${scripts.map((s) => `<script type="module" blocking="render" src="${rel}assets/${s}"></script>`).join('\n')}
+${head}
+</head>
+<body class="${bodyClass}" style="${bodyStyle}">
+${body}
+${foot || ''}
+</body>
+</html>
+`;
+}
+const abs = (p) => new URL(p, cfg.baseUrl).href;
+const issueUrl = (i) => `${i.edition}/${i.number}/`;
+const paperStyle = (ed) => `--paper:${cfg.editions[ed]?.paper || '#fafaf5'}`;
+
+// ---------------------------------------------------------------- reader pages
+function stories(issue) {
+  const out = [];
+  for (const p of issue.pages) {
+    for (const g of p._stories || []) {
+      const text = g.blocks.map((b) => blockText(b)).filter(Boolean).join('\n\n');
+      if (!text.trim()) continue;
+      out.push({ page: p.n, title: g.title || p.name, text });
+    }
+  }
+  return out;
+}
+function blockText(b) {
+  switch (b.type) {
+    case 'heading': return unent(b.text || '');
+    case 'text': return textOf(b.html);
+    case 'image': return b.decorative ? '' : (b.caption ? textOf(b.caption) : '');
+    case 'comic': return [b.title, ...(b.panels || []).flatMap((p) => [p.label, ...(p.dialogue || [])])].filter(Boolean).map(unent).join('\n');
+    case 'ticker': return (b.items || []).map((i) => '- ' + textOf(typeof i === 'string' ? i : i.html || '')).join('\n');
+    case 'list': return [b.title ? textOf(b.title) : '', ...(b.items || []).map((it) => typeof it === 'string' ? '- ' + textOf(it) : '- ' + [it.label, it.value, it.badge || (it.by ? 'By ' + it.by : ''), it.detail].filter(Boolean).map(textOf).join(', '))].filter(Boolean).join('\n');
+    case 'table': return [b.caption ? textOf(b.caption) : '', (b.head || []).map(textOf).join(' | '), ...(b.rows || []).map((r) => (Array.isArray(r) ? r : [r]).map(textOf).join(' | '))].filter(Boolean).join('\n');
+    case 'stats': return [b.lead ? textOf(b.lead) : '', ...(b.items || []).map((i) => `- ${textOf(i.value)} ${textOf(i.label)}${i.detail ? ': ' + textOf(i.detail) : ''}`)].filter(Boolean).join('\n');
+    case 'puzzle': return [b.title, b.intro, b.cipher, typeof b.clues === 'string' ? b.clues : ''].filter(Boolean).map((s) => textOf(s)).join('\n');
+    default: return '';
+  }
+}
+
+function issueTitle(i) { return `${cfg.siteTitle}, ${i.edName} No. ${i.number}: ${i.title || ''}`.replace(/: $/, ''); }
+
+function jsonLd(issue, arts) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'PublicationIssue',
+    '@id': abs(issueUrl(issue)),
+    url: abs(issueUrl(issue)),
+    name: `${issue.title || 'Issue ' + issue.number}`,
+    issueNumber: String(issue.number),
+    isPartOf: { '@type': 'Periodical', name: `${cfg.siteTitle} (${issue.edName})`, url: abs('') },
+    numberOfPages: issue.pages.length,
+    hasPart: arts.filter((a) => a.title).map((a) => ({ '@type': 'Article', headline: a.title.slice(0, 110), pageStart: a.page, articleBody: a.text.slice(0, 4000), url: abs(issueUrl(issue)) + '#p' + a.page })),
+  };
+  if (issue.date) data.datePublished = issue.date; // no invented day for approximate dates
+  if (issue.address) data.locationCreated = { '@type': 'Place', address: issue.address };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
+
+function readerPage(issue, sib) {
+  const rel = '../../';
+  const pagesHtml = issue.pages.map((p) => renderPage(issue, p)).join('\n');
+  const arts = stories(issue);
+  const desc = `${issue.edName} No. ${issue.number}, ${dateLabel(issue)}. ${arts.filter((a) => a.title).slice(0, 4).map((a) => a.title).join('; ')}.`.slice(0, 300);
+  const ed = cfg.editions[issue.edition] || {};
+  const nav = (i, relName, label) => i ? `<a class="fo-link fo-${relName}" href="${rel}${issueUrl(i)}" rel="${relName}" data-issue="${i.id}"><span class="fo-dir">${label} paper: </span>No. ${i.number}</a>` : `<span class="fo-link fo-${relName} fo-none"></span>`;
+  const notes = (issue.notes || []).length ? `<details class="notes"><summary>Transcription notes</summary><ul>${issue.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : '';
+  const body = `
+<a class="skip" href="#issue">Skip to the paper</a>
+<header class="folio-bar">
+  <a class="fo-home" href="${rel}index.html?city=${issue.edition}" ><span class="fo-sub">All issues</span><span class="fo-name" aria-hidden="true">Corgi Times</span></a>
+  <nav class="folio" aria-label="Issues">
+    ${nav(sib.newer, 'prev', 'Newer')}
+    <p class="fo-line" aria-live="polite"><span class="fo-ed">${esc(issue.edName)}</span> <b>No. ${issue.number}</b> <span class="fo-page">${issue.pages.length} pages</span></p>
+    ${nav(sib.older, 'next', 'Older')}
+  </nav>
+  <div class="fo-tools">
+    <button type="button" class="fo-btn fo-zoom" aria-pressed="false">Zoom in</button>
+    <div class="fo-views" role="group" aria-label="View"><button type="button" class="fo-btn" data-view="read" aria-pressed="false">Read</button><button type="button" class="fo-btn" data-view="pages" aria-pressed="true">Pages</button><button type="button" class="fo-btn" data-view="text" aria-pressed="false">Text only</button></div>
+    <button type="button" class="fo-btn fo-sound" aria-pressed="false" title="Paper sound">Sound off</button>
+  </div>
+</header>
+<main id="issue" class="issue-wrap" tabindex="-1">
+  <h1 class="vh">${esc(issueTitle(issue))}</h1>
+  <p class="issue-meta">${esc(issue.edName)} edition, No. ${issue.number}, ${esc(dateLabel(issue))}.</p>
+  <article class="issue" data-issue="${esc(issue.id)}" data-edition="${esc(issue.edition)}" data-number="${issue.number}" data-edname="${esc(issue.edName)}" data-pages="${issue.pages.length}">
+${pagesHtml}
+  </article>
+  ${notes}
+  <p class="md-link"><a href="issue.md">Plain text version</a></p>
+</main>`;
+  return shell({
+    title: `${issueTitle(issue)} (${dateLabel(issue)})`,
+    description: desc,
+    canonical: abs(issueUrl(issue)),
+    rel,
+    bodyClass: `reader ed-${issue.edition}`,
+    bodyStyle: paperStyle(issue.edition),
+    head: jsonLd(issue, arts),
+    body,
+    scripts: ['desk.js', 'reader.js'],
+  });
+}
+
+// ---------------------------------------------------------------- markdown
+function issueMd(issue) {
+  const out = [`# ${issueTitle(issue)}`, '', `${issue.edName} edition, ${dateLabel(issue)}.${issue.motto ? ' Motto: ' + issue.motto + '.' : ''}${issue.address ? ' ' + issue.address + '.' : ''}`, '', `> ${cfg.footer}`, ''];
+  for (const p of issue.pages) {
+    out.push(`## Page ${p.n}${p.name ? ': ' + p.name : ''}`, '');
+    for (const b of p.blocks) {
+      if (b.type === 'heading') { out.push(`${'#'.repeat(Math.min(6, num(b.level, 2) + 2))} ${unent(b.text || '')}`, ''); continue; }
+      if (b.type === 'image' && !b.decorative && b.alt) { out.push(`*[Image: ${b.alt}]*${b.caption ? ' ' + textOf(b.caption) : ''}`, ''); continue; }
+      if (b.type === 'masthead') { out.push([b.website, b.motto, b.editionLabel, b.dateline].filter(Boolean).join(' | '), ''); continue; }
+      const t = blockText(b);
+      if (t) out.push(t, '');
+    }
+  }
+  if ((issue.notes || []).length) out.push('## Transcription notes', '', ...issue.notes.map((n) => `- ${n}`), '');
+  return out.join('\n');
+}
+
+// ---------------------------------------------------------------- newsstand
+function standPage(byEd) {
+  const rel = '';
+  const order = Object.keys(cfg.editions).sort((a, b) => cfg.editions[a].order - cfg.editions[b].order);
+  const piles = order.map((ed) => {
+    const list = byEd[ed] || [];   // newest first
+    const E = cfg.editions[ed];
+    const papers = list.map((iss, k) => {
+      const cover = iss.pages[0];
+      const page = renderPage(iss, cover, { idPrefix: `st-${iss.id}-` });
+      return `<li class="paper" data-issue="${iss.id}" data-ed="${ed}" style="${paperStyle(ed)}">
+  <a class="paper-link" href="${issueUrl(iss)}" data-issue="${iss.id}" aria-label="${esc(`${E.name} No. ${iss.number}, ${iss.title || ''}, ${dateLabel(iss)}`)}">
+    <span class="sheet"><span class="fold" aria-hidden="true">${k < 4 ? page.replace(/loading="lazy"/g, 'loading="eager"') : page}</span></span>
+    <span class="tag"><span class="tag-no">No. ${iss.number}</span><span class="tag-title">${esc(iss.title || '')}</span><span class="tag-date">${esc(dateLabel(iss))}</span></span>
+  </a>
+</li>`;
+    }).join('\n');
+    return `<section class="drift" data-ed="${ed}" aria-labelledby="h-${ed}">
+  <h2 class="drift-h" id="h-${ed}">${esc(E.name)}</h2>
+  <ul class="pile">${papers}</ul>
+</section>`;
+  }).join('\n');
+  const choices = order.map((ed) => {
+    const n = (byEd[ed] || []).length;
+    return `<a class="city" href="?city=${ed}" data-city="${ed}">${esc(cfg.editions[ed].name)} <span class="n">${n}<span class="vh"> ${n === 1 ? 'issue' : 'issues'}</span></span></a>`;
+  }).join('');
+  const body = `
+<a class="skip" href="#stand">Skip to the papers</a>
+<header class="stand-head">
+  <h1 class="nameplate"><img src="${cfg.scanBase}${cfg.logoFlipped}" alt="">Corgi Times<img src="${cfg.scanBase}${cfg.logo}" alt=""></h1>
+  <p class="np-tag">${esc(cfg.tagline)}</p>
+</header>
+<div class="cities-bar"><nav class="cities" aria-label="City">${choices}<span class="city-bar" aria-hidden="true"></span></nav></div>
+<main id="stand" class="stand" tabindex="-1">
+${piles}
+</main>`;
+  const foot = `<footer class="front-foot"><div class="in">
+  <h2>Pick up a physical copy</h2>
+  <p><strong>San Francisco</strong><br>9 Claude Lane</p>
+  <p><strong>London</strong><br>74 Great Eastern Street, Shoreditch, EC2A 3JL</p>
+  <div class="legal"><button type="button" class="motion-btn">Pause background</button></div>
+</div></footer>`;
+  return shell({
+    title: `${cfg.siteTitle}: newsstand`,
+    description: `Every issue of ${cfg.siteTitle}, San Francisco and London, recreated as live type you can read, search and turn. ${cfg.footer}`,
+    canonical: abs(''),
+    rel,
+    bodyClass: 'standpage',
+    body,
+    head: `<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".paper-link"},"eagerness":"moderate"}]}</script>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Periodical', name: cfg.siteTitle, url: abs(''), hasPart: issues.map((i) => ({ '@type': 'PublicationIssue', issueNumber: String(i.number), name: i.title, url: abs(issueUrl(i)), ...(i.date ? { datePublished: i.date } : {}) })) }).replace(/</g, '\\u003c')}</script>`,
+    scripts: ['desk.js', 'stand.js'],
+    foot,
+  });
+}
+
+// ---------------------------------------------------------------- compare (dev only)
+function comparePage() {
+  const list = issues.map((i) => ({ id: i.id, url: issueUrl(i), pages: i.pages.map((p) => ({ n: p.n, name: p.name, scan: scanUrl(p.scan), size: p.size })) }));
+  const body = `
+<header class="cmp-head">
+  <h1>Compare <span>dev only</span></h1>
+  <label>Issue <select id="c-issue">${list.map((i) => `<option value="${i.id}">${i.id}</option>`).join('')}</select></label>
+  <label>Page <select id="c-page"></select></label>
+  <label>Mode <select id="c-mode"><option value="side">Side by side</option><option value="overlay">Overlay slider</option><option value="diff">Difference</option></select></label>
+  <label class="c-slide">Slider <input type="range" id="c-slider" min="0" max="100" value="50"></label>
+  <label><input type="checkbox" id="c-boxes"> Boxes</label>
+  <label><input type="checkbox" id="c-tex" checked> Texture</label>
+  <label>Width <input type="range" id="c-zoom" min="300" max="1400" value="620"></label>
+</header>
+<section class="cmp-fonts" id="c-fonts" aria-label="Fonts per role"></section>
+<main class="cmp-main" id="c-main"></main>
+<script id="c-data" type="application/json">${JSON.stringify({ issues: list, candidates: cfg.fontCandidates, fonts: cfg.fonts }).replace(/</g, '\\u003c')}</script>`;
+  return shell({ title: 'Compare (dev)', description: 'Rendered page against scan', canonical: abs('compare.html'), rel: '', bodyClass: 'comparepage', body, scripts: ['compare.js'] });
+}
+
+// ---------------------------------------------------------------- write
+function rmrf(p) { fs.rmSync(p, { recursive: true, force: true }); }
+function write(rel, data) { const f = path.join(DIST, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); }
+
+rmrf(DIST);
+const byEd = {};
+for (const i of issues) (byEd[i.edition] ||= []).push(i);
+for (const ed in byEd) byEd[ed].sort((a, b) => b.number - a.number);
+
+for (const issue of issues) {
+  const list = byEd[issue.edition];
+  const k = list.indexOf(issue);
+  const sib = { newer: list[k - 1] || null, older: list[k + 1] || null };
+  write(path.join(issueUrl(issue), 'index.html'), readerPage(issue, sib));
+  write(path.join(issueUrl(issue), 'issue.md'), issueMd(issue));
+}
+write('index.html', standPage(byEd));
+write('compare.html', comparePage());
+
+// assets
+const css = fs.readdirSync(path.join(SRC, 'css')).filter((f) => f.endsWith('.css')).sort().map((f) => `/* ${f} */\n` + fs.readFileSync(path.join(SRC, 'css', f), 'utf8')).join('\n');
+write('assets/site.css', css);
+for (const f of fs.readdirSync(path.join(SRC, 'js')).filter((f) => f.endsWith('.js'))) write('assets/' + f, fs.readFileSync(path.join(SRC, 'js', f)));
+if (!fs.existsSync(path.join(SRC, 'js', 'desk.js'))) write('assets/desk.js', '');
+write('assets/editions.json', JSON.stringify({ editions: cfg.editions, inserts: cfg.inserts, sheetAspect: cfg.sheetAspect }));
+
+// search & AI files
+const urls = ['', ...issues.map(issueUrl)];
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => {
+  const i = issues.find((x) => issueUrl(x) === u);
+  return `  <url><loc>${esc(abs(u))}</loc>${i && i.date ? `<lastmod>${i.date}</lastmod>` : ''}</url>`;
+}).join('\n')}\n</urlset>\n`);
+write('robots.txt', cfg.indexable ? `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n` : `# Concept build: not for indexing (site.config.json indexable=false)\nUser-agent: *\nDisallow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
+write('llms.txt', `# ${cfg.siteTitle}\n\n> Unofficial concept: every issue of the Corgi Times recreated as live text. ${cfg.footer}\n\n` +
+  Object.keys(byEd).map((ed) => `## ${cfg.editions[ed]?.name || ed}\n\n${byEd[ed].map((i) => `- [No. ${i.number}: ${i.title || ''} (${dateLabel(i)})](${abs(issueUrl(i) + 'issue.md')}): ${i.pages.length} pages`).join('\n')}`).join('\n\n') + '\n');
+
+console.log(`built ${issues.length} issues, ${issues.reduce((n, i) => n + i.pages.length, 0)} pages -> dist/`);
+for (const w of warnings) console.warn('warn:', w);
