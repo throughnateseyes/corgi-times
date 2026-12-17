@@ -3,6 +3,7 @@
 // Reads every content/<edition>-<no>.json and writes a static site. No npm dependencies.
 import fs from 'node:fs';
 import path from 'node:path';
+import { Etch, etchSvg, footerPlate } from './etch.mjs';
 import { ROOT, readConfig, loadIssues, sheetFor } from './lib.mjs';
 // per-page style map (outside content/): block index -> overrides such as font, size, class
 const STYLES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'page-styles.json'), 'utf8')); } catch { return {}; } })();
@@ -609,13 +610,29 @@ ${piles}
   });
 }
 
+// Shading on the rides: under the roofs, and along the skirts.
+const RIDE_SHADE = {
+  sf: (e) => { e.hatch([[23, 20], [83, 20], [83, 24], [23, 24]], () => .6, 1.15, 1.9, .2, .62, .1); for (let x = 28; x < 80; x += 2.6) if (e.r() > .3) e.pull(x, 52.6 - e.rr(0, 1), x + 1.5, 47 + e.rr(0, 2), .55, .05); for (let x = 12; x < 138; x += 6) e.pull(x, 17.4, x + 3.6, 17.2, .1, 0); },
+  london: (e) => { e.hatch([[45, 52.5], [105, 52.5], [105, 60.5], [45, 60.5]], (x, y) => .1 + (y - 52) * .07, 0, 2.1, .16, .75, .12); e.hatch([[23, 35.2], [143, 35.2], [143, 37.2], [23, 37.2]], () => .6, 1.1, 2.3, .2, .55, .05); e.hatch([[128, 52.5], [141, 52.5], [141, 60], [128, 60]], () => .6, 1, 2.2, .2, .6, .05); },
+};
+/** The paper in the courier's mouth. */
+function paperCut() {
+  const e = new Etch(7, 20), ol = (p, w) => e.outline(p, w, true, .5);
+  e.block([[-19, -11.5], [17.5, -11.5], [19.5, -9], [19.5, 12], [-19, 12]], '#fafaf5', .1);
+  ol([[-19, -11.5], [17.5, -11.5], [19.5, -9], [19.5, 12], [-19, 12]], 1.5); e.pull(17.4, -11, 17.4, 11.5, 1.1, .2);
+  e.pull(-15.5, -7, 14, -7, 3.5, .25, { lift: .75, tin: .04, tout: .05 });
+  for (const y of [-.8, 2.2, 5.2, 8.2]) e.pull(1.2, y, 13.6 - e.rr(0, 2.5), y, 1, .12, { lift: .6 });
+  ol([[-15, -2], [-2.5, -2], [-2.5, 8.6], [-15, 8.6]], .9); e.hatch([[-14.5, 2.5], [-9, -.5], [-3, 4], [-3, 8.2], [-14.5, 8.2]], () => .6, .9, 1.7, .2, .7, .05);
+  return e.svg();
+}
+
 // The footer: one flat colour, one drawing. The paper road runs from the Golden Gate to the clock tower;
 // the rides from the city tabs and the masthead corgi are out delivering on it.
 function footer(order) {
   const inner = (svg) => svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
-  const ride = (ed, x, s, d) => `<g transform="translate(${x} ${(356 - 72 * s).toFixed(1)}) scale(${s})"><g class="ft-bob" style="--d:${d}s" fill="none" stroke="#161616" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${ed === 'sf' ? '<path d="M16 16h120v42H16z" fill="var(--bg)" stroke="none"/>' : ''}${inner(RIDES[ed])}</g></g>`;
+  const ride = (ed, x, s, d) => `<g transform="translate(${x} ${(356 - 72 * s).toFixed(1)}) scale(${s})"><g class="ft-bob" style="--d:${d}s" fill="none" stroke="#161616" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${ed === 'sf' ? '<path d="M16 16h120v42H16z" fill="var(--bg)" stroke="none"/>' : ''}${etchSvg(inner(RIDES[ed]), ed === 'sf' ? 11 : 23, RIDE_SHADE[ed])}</g></g>`;
   const H = 196, s = H / 110;
-  const courier = `<g transform="translate(${760 + 53 * s} ${(355 - 108.2 * s).toFixed(1)}) scale(${-s} ${s}) translate(-22 -20)"><g class="ft-trot"><path d="${CORGI_WHITE}" fill="#fafaf5"/><path fill-rule="evenodd" d="${CORGI}" fill="#161616"/><g transform="translate(22 63) rotate(9)" stroke="#161616" stroke-width="1.5" stroke-linejoin="round"><path d="M-19-11.5h36.5l2 2.500v21H-19z" fill="#fafaf5"/><path d="M17.500-11.500v21.500h2" fill="none"/><path d="M-15-7h29" stroke-width="3.4"/><path d="M-15-.5h12M-15 3h12M-15 6.500h12M1-.5h13M1 3h13M1 6.500h13" stroke-width="1.1"/></g></g></g>`;
+  const courier = `<g transform="translate(${760 + 53 * s} ${(355 - 108.2 * s).toFixed(1)}) scale(${-s} ${s}) translate(-22 -20)"><g class="ft-trot"><path d="${CORGI_WHITE}" fill="#fafaf5"/><path fill-rule="evenodd" d="${CORGI}" fill="#161616"/><g transform="translate(22 63) rotate(9)" stroke="none">${paperCut()}</g></g></g>`;
   return `<footer class="foot">
   <div class="ft-wrap ft-top">
     <div><a class="ft-name" href="index.html" aria-label="Corgi Times, front page">Corgi Times</a><p>${esc(cfg.tagline)}</p></div>
@@ -623,7 +640,7 @@ function footer(order) {
     <nav aria-label="Corgi"><h2>Corgi</h2><ul><li><a href="https://www.corgi.insure/">corgi.insure</a></li><li><a href="https://www.corgi.insure/careers">Careers</a></li><li><a href="https://corgitimes.substack.com">Substack</a></li></ul></nav>
     <div class="ft-copy"><h2>Pick up a physical copy</h2><address><b>San Francisco</b><br>9 Claude Lane</address><address><b>London</b><br>74 Great Eastern Street, Shoreditch, EC2A&nbsp;3JL</address></div>
   </div>
-  <div class="ft-art"><svg viewBox="0 50 1440 420" role="img" aria-label="A corgi carries the paper along a road of newsprint, between a San Francisco cable car and a London bus full of corgis">${fs.readFileSync(path.join(SRC, 'art', 'footer-scene.svg.txt'), 'utf8')}${ride('sf', 318, 1.75, -.2)}${ride('london', 892, 1.7, -.45)}${courier}</g></g></svg></div>
+  <div class="ft-art"><svg viewBox="0 50 1440 420" role="img" aria-label="A corgi carries the paper along a road of newsprint, between a San Francisco cable car and a London bus full of corgis"><image href="assets/footer.svg" width="1440" height="474"/><g clip-path="url(#ft-rib)"><clipPath id="ft-rib"><path d="M0 352h1440v32H0z"/></clipPath><text x="0" y="372" class="ft-road">${'CORGI TIMES \u2022 SAN FRANCISCO \u2022 LONDON \u2022 '.repeat(5)}<animate attributeName="x" from="0" to="-430.4" dur="9s" repeatCount="indefinite"/></text></g>${ride('sf', 318, 1.75, -.2)}${ride('london', 892, 1.7, -.45)}${courier}</svg></div>
   <div class="ft-wrap ft-legal">${cfg.credit ? `<p class="ft-by">${esc(cfg.credit.text)} <a href="${esc(cfg.credit.url)}">${esc(cfg.credit.name)}</a><span class="ft-win" aria-hidden="true"><canvas width="187" height="123" data-src="assets/nate-window.webp" data-n="125" data-cols="10" data-loop="36" data-ms="90"></canvas></span></p>` : ''}</div>
 </footer>`;
 }
@@ -673,6 +690,7 @@ write('compare.html', comparePage());
 const css = fs.readdirSync(path.join(SRC, 'css')).filter((f) => f.endsWith('.css')).sort().map((f) => `/* ${f} */\n` + fs.readFileSync(path.join(SRC, 'css', f), 'utf8')).join('\n');
 write('assets/site.css', css);
 write('assets/icon.svg', iconSvg());
+write('assets/footer.svg', footerPlate());
 for (const f of ['icon-64.png', 'icon-180.png', 'thumb.png', 'nate-window.webp']) { const p = path.join(SRC, 'art', f); if (fs.existsSync(p)) write('assets/' + f, fs.readFileSync(p)); }
 for (const f of fs.readdirSync(path.join(SRC, 'js')).filter((f) => f.endsWith('.js'))) write('assets/' + f, fs.readFileSync(path.join(SRC, 'js', f)));
 if (!fs.existsSync(path.join(SRC, 'js', 'desk.js'))) write('assets/desk.js', '');

@@ -12,8 +12,8 @@
 .foot li a { display: inline-flex; align-items: center; min-height: 34px; }
 .foot address + address { margin-top: 16px; }
 .foot b { font-weight: 600; }
-.ft-art { overflow: hidden; margin-top: 24px; }
-.ft-art svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.ft-art { overflow-x: clip; overflow-y: visible; margin-top: 40px; }   /* the spire may rise past the frame */
+.ft-art svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
 .ft-legal { padding-top: 28px; padding-bottom: 32px; }
 .ft-by { position: relative; margin: 0; }
 .ft-by a { font-weight: 600; display: inline-block; padding: 4px 0; }
@@ -21,6 +21,8 @@
 .ft-win { position: absolute; left: 0; bottom: calc(100% + 10px); width: 374px; height: 246px; border: 2px solid var(--ink); background: #556a65; box-sizing: content-box; transform-origin: 96px 100%; transform: translateY(10px) scale(.94); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .16s ease-in, opacity .16s, visibility 0s .16s; }
 .ft-win canvas { display: block; width: 374px; height: 246px; image-rendering: pixelated; }
 .ft-by.open .ft-win { transform: none; opacity: 1; visibility: visible; transition: transform .32s cubic-bezier(.2, 1.3, .4, 1), opacity .12s; }
+
+.ft-road { font: 600 11px var(--f-ui); letter-spacing: .22em; fill: var(--ink); }
 
 .ft-bob { animation: ft-bob .34s ease-in-out var(--d, 0s) infinite alternate; }
 .ft-bob .wheel { animation: ft-roll .9s linear infinite; }
