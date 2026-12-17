@@ -766,7 +766,7 @@
           "box": [138, 1240, 384, 326],
           "font": "poster",
           "align": "left",
-          "size": 30,
+          "size": 42,
           "items": [
             {"label": "London, United Kingdom"},
             {"label": "Boston, Massachusetts"},
@@ -779,7 +779,7 @@
         {
           "type": "image",
           "box": [380, 1266, 636, 490],
-          "crop": [380, 1266, 636, 490],
+          "crop": [380, 1266, 636, 490], "clip": [[520,1266],[845,1266],[860,1340],[872,1386],[905,1394],[945,1420],[950,1480],[1011,1480],[1011,1756],[380,1756],[380,1440],[450,1400],[505,1340],[515,1290]],
           "decorative": true,
           "alt": "Drawing of a corgi in a leather flying cap and goggles waving from a small propeller plane, scarf trailing."
         },
@@ -788,7 +788,7 @@
           "box": [854, 1240, 416, 374],
           "font": "poster",
           "align": "right",
-          "size": 30,
+          "size": 42,
           "items": [
             {"label": "Philadelphia, Pennsylvania"},
             {"label": "Albuquerque, New Mexico"},

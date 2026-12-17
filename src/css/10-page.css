@@ -154,6 +154,9 @@
 .b-list .l-count { font-weight: 400; color: var(--grey); font-size: .8em; }
 .b-list li { margin-bottom: .55em; display: grid; grid-template-columns: 1fr auto; column-gap: .6em; align-items: baseline; }
 .b-list .li-label { font-weight: 700; }
+.b-list.f-poster { letter-spacing: .105em; line-height: 1.2; }
+.b-list.f-poster li { margin-bottom: .13em; }
+.b-list.f-poster .li-label { font-weight: 400; }
 .b-list .li-value { text-align: right; white-space: nowrap; }
 .b-list .li-detail, .b-list .li-badge { grid-column: 1 / -1; }
 .b-list .li-detail { font-size: .86em; }

@@ -21,7 +21,7 @@ Plain CSS and JavaScript live in `src/`. All links are relative, so `dist/` work
   "notes":["original typos, illegible bits, uncertainties"],
   "pages":[{
     "n":1,"name":"Front page","scan":"https://...jpg","size":[1414,2000],
-    "sheet":"full",            // full | insert-card (menu) | insert-slip (bus route) | insert-pullout (puzzles)
+    "sheet":"full",            // every page is a full newspaper page
     "blocks":[ ... in reading order ... ]
   }]
 }
@@ -79,3 +79,5 @@ solvable, word-search rows equal length and every listed word findable (else a n
 ## Search and AI tools
 All text is in the HTML without JavaScript. Each issue has its own title, description, structured
 data and a plain `issue.md`. The build also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
+
+**Tight crops.** An `image` block can carry `clip`: a list of [x, y] points in scan pixels that outlines the drawing, for art with other print close around it.
