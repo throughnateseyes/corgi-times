@@ -1,4 +1,5 @@
 dist/
 node_modules/
-.claude/
+.claude/*
+!.claude/launch.json
 .venv-pdf/

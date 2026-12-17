@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "corgi-times",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/serve.mjs", "4174", "--build"],
+      "port": 4174
+    }
+  ]
+}
