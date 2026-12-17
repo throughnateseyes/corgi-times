@@ -1,0 +1,123 @@
+{
+  "siteTitle": "The Corgi Times",
+  "tagline": "Insurance at the speed of compute.",
+  "baseUrl": "https://throughnateseyes.github.io/corgi-times/",
+  "indexable": false,
+  "lang": "en",
+  "footer": "Unofficial concept. Not affiliated with Corgi. Content (c) The Corgi Times.",
+  "scanBase": "https://corgitimes.com/__l5e/assets-v1/",
+  "logo": "a666c8de-0885-4e63-8a66-ffb99e05f2f9/logo_black.png",
+  "logoFlipped": "5f4eb3c0-d832-4805-b45e-a7d80968f727/logo_black_flipped.png",
+  "editions": {
+    "sf": {
+      "name": "San Francisco",
+      "mascot": "Trudy",
+      "paper": "#fafaf5",
+      "order": 1
+    },
+    "london": {
+      "name": "London",
+      "mascot": "Archie",
+      "paper": "#fbe9dd",
+      "order": 2
+    }
+  },
+  "sheetAspect": 0.7071,
+  "inserts": {
+    "insert-card": 0.88,
+    "insert-slip": 0.8,
+    "insert-pullout": 0.94
+  },
+  "fonts": {
+    "blackletter": {
+      "family": "UnifrakturCook",
+      "google": "UnifrakturCook:wght@700"
+    },
+    "display": {
+      "family": "Limelight",
+      "google": "Limelight"
+    },
+    "poster": {
+      "family": "League Gothic",
+      "google": "League+Gothic"
+    },
+    "script": {
+      "family": "Yellowtail",
+      "google": "Yellowtail"
+    },
+    "sans": {
+      "family": "Figtree",
+      "google": "Figtree:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500;1,700"
+    },
+    "serif": {
+      "family": "Noto Serif",
+      "google": "Noto+Serif:ital,wght@0,400;0,700;0,800;1,400;1,700"
+    },
+    "spur": {
+      "family": "Federo",
+      "google": "Federo"
+    },
+    "ui": {
+      "family": "Geist",
+      "google": "Geist:wght@400;500;600"
+    },
+    "wide": {
+      "family": "Montserrat",
+      "google": "Montserrat:ital,wght@0,400;0,500;0,700;0,800;0,900;1,500"
+    }
+  },
+  "fontCandidates": {
+    "display": [
+      "Limelight",
+      "Rammetto One",
+      "Abril Fatface",
+      "Ultra"
+    ],
+    "poster": [
+      "League Gothic",
+      "Oswald",
+      "Bebas Neue",
+      "Anton",
+      "Fjalla One",
+      "Antonio"
+    ],
+    "script": [
+      "Yellowtail",
+      "Damion",
+      "Kaushan Script",
+      "Sriracha",
+      "Courgette",
+      "Pacifico"
+    ],
+    "sans": [
+      "Figtree",
+      "Open Sans",
+      "Inter",
+      "Work Sans"
+    ],
+    "serif": [
+      "Literata",
+      "Noto Serif",
+      "Source Serif 4",
+      "Lora"
+    ],
+    "spur": [
+      "Federo",
+      "Syne",
+      "Josefin Sans",
+      "Tenor Sans"
+    ],
+    "blackletter": [
+      "UnifrakturCook",
+      "UnifrakturMaguntia",
+      "Pirata One",
+      "Grenze Gotisch"
+    ],
+    "wide": [
+      "Montserrat",
+      "Archivo Black",
+      "Lexend",
+      "Unbounded"
+    ]
+  }
+}
