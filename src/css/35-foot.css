@@ -1,0 +1,46 @@
+/* The footer: one flat colour with a hard edge, and one drawing. */
+.foot { --bg: #ff5c00; --line: #161616; --light: #fafaf5; --ride: #fafaf5; --ride-line: #ff5c00; position: relative; overflow: hidden; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--f-ui); }
+.foot a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.foot a:hover { text-decoration-thickness: 3px; }
+.foot :focus-visible { outline-color: var(--ink); outline-offset: 3px; }
+.ft-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.ft-top { display: grid; grid-template-columns: 1.7fr .8fr .8fr 1.5fr; gap: 40px; padding-top: 64px; }
+.ft-top p, .foot address { margin: 0; font-style: normal; }
+.foot .ft-name { display: inline-block; font: 700 68px/1 var(--f-black); text-decoration: none; white-space: nowrap; margin: -8px 0 10px; }
+.foot h2 { margin: 0 0 8px; font: 600 17px/1.5 var(--f-ui); }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li a { display: inline-flex; align-items: center; min-height: 34px; }
+.foot address + address { margin-top: 12px; }
+.foot b { font-weight: 600; }
+.ft-art { overflow: hidden; margin-top: 4px; }
+.ft-art svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.ft-legal { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 18px; font-size: 15px; }
+.motion-btn { background: none; border: 1.5px solid currentColor; min-height: 40px; padding: 6px 14px; font: 600 14px/1.2 var(--f-ui); color: inherit; cursor: pointer; }
+.motion-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.ft-bob { animation: ft-bob .34s ease-in-out var(--d, 0s) infinite alternate; }
+.ft-bob .wheel { animation: ft-roll .9s linear infinite; }
+.ft-bob .rider { transform-box: fill-box; transform-origin: 50% 100%; animation: ft-nod .68s ease-in-out var(--d, 0s) infinite alternate; }
+.ft-bob .r2 { animation-delay: -.5s; }
+.ft-trot { transform-box: fill-box; transform-origin: 50% 100%; animation: ft-trot .52s cubic-bezier(.3, 0, .5, 1) infinite; }
+@keyframes ft-bob { to { transform: translateY(-.9px); } }
+@keyframes ft-roll { to { transform: rotate(360deg); } }
+@keyframes ft-nod { from { transform: rotate(-1.5deg); } to { transform: rotate(2.5deg) translateY(-.6px); } }
+@keyframes ft-trot { 0%, 100% { transform: rotate(-1.6deg); } 45% { transform: translateY(-5.5px) rotate(2.2deg); } }
+.foot.still :is(.ft-bob, .wheel, .rider, .ft-trot) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .foot :is(.ft-bob, .wheel, .rider, .ft-trot) { animation: none; } }
+
+/* smaller windows keep the drawing big and crop to the middle of the road */
+@media (max-width: 1150px) {
+  .ft-art svg { width: 1150px; margin-left: calc(50% - 607px); }
+  .ft-top { grid-template-columns: 1fr 1fr; gap: 32px 40px; padding-top: 52px; }
+}
+@media (max-width: 760px) {
+  .ft-wrap { padding-left: 18px; padding-right: 18px; }
+  .ft-top { gap: 28px 20px; padding-top: 44px; }
+  .ft-top > div { grid-column: 1 / -1; }
+  .foot .ft-name { font-size: 60px; }
+  .foot li a { min-height: 44px; }
+  .ft-art { margin-top: 14px; }
+  .motion-btn { min-height: 44px; }
+}

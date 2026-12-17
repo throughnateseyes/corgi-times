@@ -43,9 +43,12 @@ function cleanHtml(html) {
 const textOf = (html) => unent(String(html ?? '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li)>/gi, '\n').replace(/<[^>]+>/g, '')).replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n').trim();
 const inline = (s) => cleanHtml(s); // fields that may carry light inline html
 
-function scanUrl(scan) {
+const LOCAL = new Set();
+const isLocal = (p) => typeof p === 'string' && !/^[a-z]+:|^\/|\.\./i.test(p) && fs.existsSync(path.join(ROOT, 'content', p));
+function scanUrl(scan, rel = '') {
   if (!scan) return '';
   if (/^https?:\/\//.test(scan)) return scan;
+  if (isLocal(scan)) { LOCAL.add(scan); return rel + 'assets/' + scan; }
   return cfg.scanBase + scan.replace(/^\//, '');
 }
 
@@ -111,11 +114,12 @@ function fontClass(f) {
 const alignClass = (a) => (['left', 'center', 'right', 'justify'].includes(a) ? `al-${a}` : '');
 
 /** crop image: an <img> of the whole scan, shifted inside an overflow box. */
-function cropImg(ctx, crop, alt, extra = '') {
-  const [W, H] = ctx.size;
+function cropImg(ctx, crop, alt, extra = '', b = null) {
   const [cx, cy, cw, ch] = crop;
-  const st = `width:${pct(W / cw)};height:${pct(H / ch)};left:${pct(-cx / cw)};top:${pct(-cy / ch)}`;
-  return `<span class="crop${extra}" style="--ar:${cw}/${ch}"><img src="${esc(ctx.scan)}" alt="${esc(alt)}" style="${st}" loading="lazy" decoding="sync" draggable="false"></span>`;
+  const own = b && b.src ? scanUrl(b.src, ctx.rel) : '';
+  const [sx, sy, sw, sh] = own ? (isBox(b.srcBox) ? b.srcBox : crop) : [0, 0, ...ctx.size];
+  const st = `width:${pct(sw / cw)};height:${pct(sh / ch)};left:${pct((sx - cx) / cw)};top:${pct((sy - cy) / ch)}`;
+  return `<span class="crop${extra}" style="--ar:${cw}/${ch}"><img src="${esc(own || ctx.scan)}" alt="${esc(alt)}" style="${st}" loading="lazy" decoding="sync" draggable="false"></span>`;
 }
 
 function hTag(level) { return `h${Math.min(6, Math.max(2, num(level, 2) + 1))}`; }
@@ -170,7 +174,7 @@ R.masthead = (b, ctx) => {
 R.heading = (b, ctx) => {
   const t = hTag(b.level);
   const st = b.style === 'italic' ? ' f-it' : '';
-  return `<${t} ${blockAttrs(b, ctx, `b-heading fit ${fontClass(b.font)}${st} ${alignClass(b.align)}`)}><span class="hx">${esc(b.text)}</span></${t}>`;
+  return `<${t} ${blockAttrs(b, ctx, `b-heading fit ${fontClass(b.font)}${st} ${alignClass(b.align)}${/[A-Z]{2}/.test(b.text) && !/[a-z]{2}/.test(unent(b.text)) ? ' caps' : ''}`)}><span class="hx">${esc(b.text)}</span></${t}>`;
 };
 
 R.text = (b, ctx) => {
@@ -187,14 +191,14 @@ R.image = (b, ctx) => {
   const crop = isBox(b.crop) ? b.crop : b.box;
   const deco = b.decorative === true;
   const cap = b.caption ? `<figcaption class="cap">${inline(b.caption)}</figcaption>` : '';
-  return `<figure ${blockAttrs(b, ctx, `b-image${deco ? ' deco' : ''}`)}${deco ? ' aria-hidden="true"' : ''}>${cropImg(ctx, crop, deco ? '' : b.alt || '')}${cap}</figure>`;
+  return `<figure ${blockAttrs(b, ctx, `b-image${deco ? ' deco' : ''}`)}${deco ? ' aria-hidden="true"' : ''}>${cropImg(ctx, crop, deco ? '' : b.alt || '', '', b)}${cap}</figure>`;
 };
 
 R.comic = (b, ctx) => {
   const box = b.box;
   const panels = (b.panels || []).filter((p) => isBox(p.crop)).map((p, i) => {
     const words = [p.label ? `<span class="c-label">${esc(p.label)}</span>` : '', ...(p.dialogue || []).map((d) => `<q>${esc(d)}</q>`)].filter(Boolean).join(' ');
-    return `<li class="panel" style="${relStyle(p.crop, box)}">${cropImg(ctx, p.crop, p.alt || `Panel ${i + 1}`)}${words ? `<p class="c-words">${words}</p>` : ''}</li>`;
+    return `<li class="panel" style="${relStyle(p.crop, box)}">${cropImg(ctx, p.crop, p.alt || `Panel ${i + 1}`, '', p)}${words ? `<p class="c-words">${words}</p>` : ''}</li>`;
   }).join('');
   return `<figure ${blockAttrs(b, ctx, 'b-comic')}><figcaption class="vh c-title">${esc(b.title || 'Comic strip')}</figcaption><ol class="panels">${panels}</ol></figure>`;
 };
@@ -311,7 +315,7 @@ R.puzzle = (b, ctx) => {
     fsDefault = 16;
   } else if (kind === 'maze') {
     const crop = isBox(b.crop) ? b.crop : b.box;
-    body = `${cropImg(ctx, crop, b.alt || 'Maze')}<canvas class="mz-ink" aria-hidden="true"></canvas>`;
+    body = `${cropImg(ctx, crop, b.alt || 'Maze', '', b)}<canvas class="mz-ink" aria-hidden="true"></canvas>`;
   } else {
     body = `<p>${esc(b.intro || '')}</p>`;
   }
@@ -328,14 +332,28 @@ function renderBlock(b, ctx) {
   try { return fn(b, ctx); } catch (e) { warn(`${ctx.issue.id} p${ctx.page.n}: ${b.type} failed (${e.message})`); return ''; }
 }
 
-function renderPage(issue, page, { lazy = true, idPrefix = 'p' } = {}) {
+function renderPage(issue, page, { lazy = true, idPrefix = 'p', rel = '' } = {}) {
   const [W, H] = page.size;
-  const ctx = { issue, page, size: [W, H], scan: scanUrl(page.scan) };
+  const ctx = { issue, page, size: [W, H], rel, scan: scanUrl(page.scan, rel) };
   assignStories(page);
-  const blocks = page.blocks.map((b, index) => renderBlock(b, { ...ctx, index })).join('\n');
+  // the first words of each story are marked, so the text view can open stories the same way every time
+  const opened = new Set();
+  const blocks = page.blocks.map((b, index) => {
+    let html = renderBlock(b, { ...ctx, index });
+    if (b.type === 'heading' && num(b.level, 2) > 1) {          // a title over photos only has nothing to say in the text view
+      const rest = page.blocks.slice(index + 1), end = rest.findIndex((x) => x.type === 'heading');
+      const under = (end < 0 ? rest : rest.slice(0, end)).filter((x) => x.type !== 'rule');
+      if (under.length && under.every((x) => x.type === 'image')) html = html.replace('class="b ', 'class="b bare ');
+    }
+    const id = /data-story="([^"]+)"/.exec(html.slice(0, 600))?.[1];
+    if (!id || opened.has(id) || ['image', 'rule', 'masthead'].includes(b.type) || !/[a-z0-9]/i.test(blockText(b))) return html;
+    opened.add(id);
+    return html.replace('class="b ', 'class="b st-open ');
+  }).join('\n');
   const total = issue.pages.length;
   const label = `Page ${page.n} of ${total}${page.name ? ': ' + page.name : ''}`;
-  let html = `<section class="pg sheet-${page.sheet}" id="${idPrefix}${page.n}" data-n="${page.n}" data-sheet="${page.sheet}" data-size="${W} ${H}" aria-label="${esc(label)}">` +
+  const rail = `<p class="pg-rail" aria-hidden="true"><b>${page.n}</b><span>${esc(page.name || '')}</span></p>`;
+  let html = `<section class="pg sheet-${page.sheet}" id="${idPrefix}${page.n}" data-n="${page.n}" data-sheet="${page.sheet}" data-size="${W} ${H}" aria-label="${esc(label)}">` + rail +
     `<div class="pg-in" style="--W:${W};--H:${H};--ar:${W}/${H}">${blocks}</div></section>`;
   if (!lazy) html = html.replace(/ loading="lazy"/g, '');
   return html;
@@ -361,7 +379,19 @@ function shell({ title, description, canonical, rel, bodyClass, bodyStyle = '', 
 <meta name="description" content="${esc(description)}">
 ${cfg.indexable ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${esc(canonical)}">
 <meta name="theme-color" content="#e6e5df">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fafaf5'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' font-family='serif' font-weight='700' fill='%23161616'%3EC%3C/text%3E%3Ccircle cx='26' cy='7' r='3' fill='%23ff5c00'/%3E%3C/svg%3E">
+<link rel="icon" href="${rel}assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="${rel}assets/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="${rel}assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(cfg.siteTitle)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(abs('assets/thumb.png'))}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two corgis either side of the Corgi Times nameplate">
+<meta name="twitter:card" content="summary_large_image">
 ${fontLink()}
 <style>${fontVars()}</style>
 <link rel="stylesheet" href="${rel}assets/site.css">
@@ -376,8 +406,41 @@ ${foot || ''}
 </html>
 `;
 }
+// the masthead corgi, redrawn as a shape so it stays sharp at any size (faces left)
+const CORGI = fs.readFileSync(path.join(SRC, 'art', 'corgi.txt'), 'utf8').trim();
+const CORGI_WHITE = 'M27 53 48 42 70 50 69 78 112 108 106 126H45L49 113C37 101 31 84 39 68L36 65Z';
+const mark = (cls) => `<svg class="${cls}" viewBox="22 20 106 110" aria-hidden="true"><path d="${CORGI_WHITE}" fill="var(--paper,#fafaf5)"/><path fill-rule="evenodd" d="${CORGI}"/></svg>`;
+const iconSvg = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="26" fill="#fafaf5"/><g transform="translate(64 64) scale(-1.02 1.02) translate(-75 -75)"><path fill-rule="evenodd" fill="#161616" d="${CORGI}"/></g></svg>`;
+const sentence = (t) => { t = unent(t); return /[a-z]{2}/.test(t) ? t : t.replace(/[A-Z][A-Z']+/g, (w) => (/^(YC|AI|GTM|SF|NYC|LA|CEO|COO|UK|XMAS)$/.test(w) ? (w === 'XMAS' ? 'Xmas' : w) : w[0] + w.slice(1).toLowerCase())); };
 const abs = (p) => new URL(p, cfg.baseUrl).href;
 const issueUrl = (i) => `${i.edition}/${i.number}/`;
+// the rides: ink line drawings with the corgi aboard, driving right along the rule under the cities
+const rider = (x, y, h, cls = '') => `<g class="rider ${cls}"><g transform="translate(${x + h * .964} ${y}) scale(${-h / 110} ${h / 110}) translate(-22 -20)"><path d="${CORGI_WHITE}" fill="#fafaf5"/><path fill-rule="evenodd" d="${CORGI}" fill="#161616"/></g></g>`;
+const wheel = (x, y, r) => `<g class="wheel" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${r}" fill="#161616"/><circle cx="${x}" cy="${y}" r="${r * .42}" fill="#fafaf5"/><path d="M${x - r * .8} ${y}H${x + r * .8}M${x} ${y - r * .8}V${y + r * .8}" stroke="#fafaf5" stroke-width="1"/></g>`;
+const RIDES = {
+  sf: `<svg viewBox="0 0 150 72" width="150" height="72" fill="none" stroke="#161616" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M28 63h88" stroke-width="5"/>${[40, 58, 92, 110].map((x) => wheel(x, 66, 5)).join('')}
+<path d="M10 56.5h130" stroke-width="3.4"/><path d="M6 60h10M134 60h10" stroke-width="2"/>
+<path d="M22 39h62v16H22z" style="fill:var(--ride,#ff5c00)"/><path d="M26 42.5h54v9H26z" style="stroke:var(--ride-line,#fafaf5)" stroke-width="1"/>
+<path d="M22 19h62v20H22z" fill="#fafaf5"/><path d="M34.4 19v20M46.8 19v20M59.2 19v20M71.6 19v20"/>
+<path d="M25 36 32 22M50 36l6-12" stroke-width=".8"/>
+${rider(93, 24.5, 30.5)}
+<path d="M14 19v37M88 19v37M112 19v25M136 19v37" stroke-width="1.8"/><path d="M112 44h24" stroke-width="1.8"/>
+<path d="M4 19.4C6 15 14 13.4 22 13.4h106c8 0 16 1.6 18 6z" fill="#161616"/>
+<path d="M26 13C28 7.6 32 6 38 6h74c6 0 10 1.6 12 7z" fill="#fafaf5"/><path d="M42 9.5h8M56 9.5h8M70 9.5h8M84 9.5h8M98 9.5h8" stroke-width="2.4"/>
+<g class="bell"><path d="M117 5.6a3.6 3.6 0 0 1 7.2 0z" fill="#ff5c00" transform="translate(-.6 .8)"/></g>
+<circle cx="140.5" cy="49" r="3.2" fill="#fafaf5"/></svg>`,
+  london: `<svg viewBox="0 0 150 72" width="150" height="72" fill="none" stroke="#161616" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+${rider(30, 1.5, 27, 'r2')}${rider(74, 0, 29)}
+<path d="M8 25.5h134c1.6 0 2.4 1 2.4 2.4V59c0 1.6-1 2.6-2.6 2.6H10c-1.6 0-2.6-1-2.6-2.6V27c0-1 .2-1.5.6-1.5z" style="fill:var(--ride,#ff5c00)"/>
+<path d="M8 33h136" style="stroke:var(--ride-line,#fafaf5)" stroke-width="2.4"/>
+<path d="M26 38h16v11H26zM46 38h16v11H46zM66 38h16v11H66zM86 38h16v11H86zM106 38h16v11h-16z" fill="#fafaf5"/>
+<path d="M127 38h17.4v13H127z" fill="#fafaf5"/><path d="M12 38h9v23.5h-9z" fill="#161616"/>
+<path d="M29 46l4-6M49 46l4-6M69 46l4-6M89 46l4-6M109 46l4-6M131 48l6-8" stroke-width=".8"/>
+<path d="M8 25.5V19h14" stroke-width="1.8"/><path d="M120 25.5 126 14h3l13 11.5" fill="#fafaf5"/>
+<path d="M24 61.6a9.5 9.5 0 0 1 19 0zM107 61.6a9.5 9.5 0 0 1 19 0z" fill="#161616"/>${wheel(33.5, 63, 7.6)}${wheel(116.5, 63, 7.6)}
+<circle cx="142" cy="56" r="2.4" fill="#fafaf5"/></svg>`,
+};
 const paperStyle = (ed) => `--paper:${cfg.editions[ed]?.paper || '#fafaf5'}`;
 
 // ---------------------------------------------------------------- reader pages
@@ -387,7 +450,7 @@ function stories(issue) {
     for (const g of p._stories || []) {
       const text = g.blocks.map((b) => blockText(b)).filter(Boolean).join('\n\n');
       if (!text.trim()) continue;
-      out.push({ page: p.n, title: g.title || p.name, text });
+      out.push({ page: p.n, story: g.id ?? g.story ?? '', title: g.title || p.name, text });
     }
   }
   return out;
@@ -428,33 +491,38 @@ function jsonLd(issue, arts) {
 
 function readerPage(issue, sib) {
   const rel = '../../';
-  const pagesHtml = issue.pages.map((p) => renderPage(issue, p)).join('\n');
+  const pagesHtml = issue.pages.map((p) => renderPage(issue, p, { rel })).join('\n');
   const arts = stories(issue);
   const desc = `${issue.edName} No. ${issue.number}, ${dateLabel(issue)}. ${arts.filter((a) => a.title).slice(0, 4).map((a) => a.title).join('; ')}.`.slice(0, 300);
   const ed = cfg.editions[issue.edition] || {};
-  const nav = (i, relName, label) => i ? `<a class="fo-link fo-${relName}" href="${rel}${issueUrl(i)}" rel="${relName}" data-issue="${i.id}"><span class="fo-dir">${label} paper: </span>No. ${i.number}</a>` : `<span class="fo-link fo-${relName} fo-none"></span>`;
+  const nav = (i, relName, label) => i ? `<a class="fo-link fo-${relName}" href="${rel}${issueUrl(i)}" rel="${relName}" data-issue="${i.id}"><span class="fo-dir">${label} paper: </span>No. ${i.number}</a>` : '';
+  // contents: one line per page, the lead story standing in for "Front page"
+  const toc = issue.pages.map((p) => { const own = arts.filter((a) => a.page === p.n && a.title); return { page: p.n, story: p.n === 1 ? own[0]?.story || '' : '', title: p.n === 1 ? own[0]?.title || p.name : p.name || own[0]?.title || `Page ${p.n}` }; });
+  const contents = toc.length < 2 ? '' : `<nav class="toc" aria-label="In this issue"><h2>In this issue</h2><ol>${toc.map((a) => `<li><a href="#p${a.page}" data-page="${a.page}" data-to="${a.story}"><span class="toc-t">${esc(sentence(a.title))}</span><span class="toc-p">${a.page}</span></a></li>`).join('')}</ol></nav>`;
+  const onward = [sib.newer, sib.older].filter(Boolean).map((i) => `<a href="${rel}${issueUrl(i)}"><span>${i === sib.newer ? 'Newer' : 'Older'} paper</span><b>No. ${i.number}</b> ${esc(i.title || '')}</a>`).join('');
   const notes = (issue.notes || []).length ? `<details class="notes"><summary>Transcription notes</summary><ul>${issue.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : '';
   const body = `
 <a class="skip" href="#issue">Skip to the paper</a>
 <header class="folio-bar">
-  <a class="fo-home" href="${rel}index.html?city=${issue.edition}" ><span class="fo-sub">All issues</span><span class="fo-name" aria-hidden="true">Corgi Times</span></a>
-  <nav class="folio" aria-label="Issues">
-    ${nav(sib.newer, 'prev', 'Newer')}
-    <p class="fo-line" aria-live="polite"><span class="fo-ed">${esc(issue.edName)}</span> <b>No. ${issue.number}</b> <span class="fo-page">${issue.pages.length} pages</span></p>
-    ${nav(sib.older, 'next', 'Older')}
-  </nav>
+  <a class="fo-home" href="${rel}index.html?city=${issue.edition}">${mark('fo-mark')}<span class="fo-sub">All issues</span></a>
   <div class="fo-tools">
-    <button type="button" class="fo-btn fo-zoom" aria-pressed="false">Zoom in</button>
     <div class="fo-views" role="group" aria-label="View"><button type="button" class="fo-btn" data-view="read" aria-pressed="false">Read</button><button type="button" class="fo-btn" data-view="pages" aria-pressed="true">Pages</button><button type="button" class="fo-btn" data-view="text" aria-pressed="false">Text only</button></div>
+    <button type="button" class="fo-btn fo-zoom" aria-pressed="false">Zoom in</button>
     <button type="button" class="fo-btn fo-sound" aria-pressed="false" title="Paper sound">Sound off</button>
   </div>
+  <nav class="folio" aria-label="Issues">
+    <p class="fo-line" aria-live="polite"><b>No. ${issue.number}</b> <span class="fo-ed">${esc(issue.edName)}</span> <span class="fo-page">${issue.pages.length} pages</span></p>
+    <p class="fo-sibs">${nav(sib.newer, 'prev', 'Newer')}${nav(sib.older, 'next', 'Older')}</p>
+  </nav>
 </header>
 <main id="issue" class="issue-wrap" tabindex="-1">
   <h1 class="vh">${esc(issueTitle(issue))}</h1>
   <p class="issue-meta">${esc(issue.edName)} edition, No. ${issue.number}, ${esc(dateLabel(issue))}.</p>
   <article class="issue" data-issue="${esc(issue.id)}" data-edition="${esc(issue.edition)}" data-number="${issue.number}" data-edname="${esc(issue.edName)}" data-pages="${issue.pages.length}">
+${contents}
 ${pagesHtml}
   </article>
+  ${onward ? `<nav class="onward" aria-label="More papers">${onward}</nav>` : ''}
   ${notes}
   <p class="md-link"><a href="issue.md">Plain text version</a></p>
 </main>`;
@@ -512,24 +580,20 @@ function standPage(byEd) {
   }).join('\n');
   const choices = order.map((ed) => {
     const n = (byEd[ed] || []).length;
-    return `<a class="city" href="?city=${ed}" data-city="${ed}">${esc(cfg.editions[ed].name)} <span class="n">${n}<span class="vh"> ${n === 1 ? 'issue' : 'issues'}</span></span></a>`;
+    const name = cfg.editions[ed].name;
+    return `<a class="city" href="?city=${ed}" data-city="${ed}"><span class="vh">${esc(name)}</span><span class="hop" aria-hidden="true">${[...name].map((c, i) => (c === ' ' ? ' ' : `<i style="--i:${i}">${esc(c)}</i>`)).join('')}</span> <span class="n">${n}<span class="vh"> ${n === 1 ? 'issue' : 'issues'}</span></span></a>`;
   }).join('');
   const body = `
 <a class="skip" href="#stand">Skip to the papers</a>
-<header class="stand-head">
+<header class="stand-head" id="top">
   <h1 class="nameplate"><img src="${cfg.scanBase}${cfg.logoFlipped}" alt="">Corgi Times<img src="${cfg.scanBase}${cfg.logo}" alt=""></h1>
   <p class="np-tag">${esc(cfg.tagline)}</p>
 </header>
-<div class="cities-bar"><nav class="cities" aria-label="City">${choices}<span class="city-bar" aria-hidden="true"></span></nav></div>
+<div class="cities-bar"><nav class="cities" aria-label="City">${choices}<span class="city-bar" aria-hidden="true"></span><span class="street" aria-hidden="true">${order.map((ed) => RIDES[ed] ? `<span class="ride" data-ride="${ed}">${RIDES[ed]}</span>` : '').join('')}</span></nav></div>
 <main id="stand" class="stand" tabindex="-1">
 ${piles}
 </main>`;
-  const foot = `<footer class="front-foot"><div class="in">
-  <h2>Pick up a physical copy</h2>
-  <p><strong>San Francisco</strong><br>9 Claude Lane</p>
-  <p><strong>London</strong><br>74 Great Eastern Street, Shoreditch, EC2A 3JL</p>
-  <div class="legal"><button type="button" class="motion-btn">Pause background</button></div>
-</div></footer>`;
+  const foot = footer(order);
   return shell({
     title: `${cfg.siteTitle}: newsstand`,
     description: `Every issue of ${cfg.siteTitle}, San Francisco and London, recreated as live type you can read, search and turn. ${cfg.footer}`,
@@ -538,9 +602,28 @@ ${piles}
     bodyClass: 'standpage',
     body,
     head: `<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".paper-link"},"eagerness":"moderate"}]}</script>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Periodical', name: cfg.siteTitle, url: abs(''), hasPart: issues.map((i) => ({ '@type': 'PublicationIssue', issueNumber: String(i.number), name: i.title, url: abs(issueUrl(i)), ...(i.date ? { datePublished: i.date } : {}) })) }).replace(/</g, '\\u003c')}</script>`,
-    scripts: ['desk.js', 'stand.js'],
+    scripts: ['desk.js', 'stand.js', 'foot.js'],
     foot,
   });
+}
+
+// The footer: one flat colour, one drawing. The paper road runs from the Golden Gate to the clock tower;
+// the rides from the city tabs and the masthead corgi are out delivering on it.
+function footer(order) {
+  const inner = (svg) => svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const ride = (ed, x, s, d) => `<g transform="translate(${x} ${(356 - 72 * s).toFixed(1)}) scale(${s})"><g class="ft-bob" style="--d:${d}s" fill="none" stroke="#161616" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${ed === 'sf' ? '<path d="M16 16h120v42H16z" fill="var(--bg)" stroke="none"/>' : ''}${inner(RIDES[ed])}</g></g>`;
+  const H = 196, s = H / 110;
+  const courier = `<g transform="translate(${760 + 53 * s} ${(355 - 108.2 * s).toFixed(1)}) scale(${-s} ${s}) translate(-22 -20)"><g class="ft-trot"><path d="${CORGI_WHITE}" fill="#fafaf5"/><path fill-rule="evenodd" d="${CORGI}" fill="#161616"/><g transform="translate(22 63) rotate(9)" stroke="#161616" stroke-width="1.5" stroke-linejoin="round"><path d="M-19-11.5h36.5l2 2.500v21H-19z" fill="#fafaf5"/><path d="M17.500-11.500v21.500h2" fill="none"/><path d="M-15-7h29" stroke-width="3.4"/><path d="M-15-.5h12M-15 3h12M-15 6.500h12M1-.5h13M1 3h13M1 6.500h13" stroke-width="1.1"/></g></g></g>`;
+  return `<footer class="foot">
+  <div class="ft-wrap ft-top">
+    <div><a class="ft-name" href="index.html" aria-label="Corgi Times, front page">Corgi Times</a><p>${esc(cfg.tagline)}</p></div>
+    <nav aria-label="Papers"><h2>Papers</h2><ul>${order.map((ed) => `<li><a href="?city=${ed}">${esc(cfg.editions[ed].name)}</a></li>`).join('')}</ul></nav>
+    <nav aria-label="Corgi"><h2>Corgi</h2><ul><li><a href="https://www.corgi.insure/">corgi.insure</a></li><li><a href="https://www.corgi.insure/careers">Careers</a></li><li><a href="https://corgitimes.substack.com">Substack</a></li></ul></nav>
+    <div class="ft-copy"><h2>Pick up a physical copy</h2><address><b>San Francisco</b><br>9 Claude Lane</address><address><b>London</b><br>74 Great Eastern Street, Shoreditch, EC2A 3JL</address></div>
+  </div>
+  <div class="ft-art"><svg viewBox="0 50 1440 420" role="img" aria-label="A corgi carries the paper along a road of newsprint, between a San Francisco cable car and a London bus full of corgis">${fs.readFileSync(path.join(SRC, 'art', 'footer-scene.svg.txt'), 'utf8')}${ride('sf', 318, 1.75, -.2)}${ride('london', 892, 1.7, -.45)}${courier}</g></g></svg></div>
+  <div class="ft-wrap ft-legal"><a href="#top">Back to top</a><button type="button" class="motion-btn">Pause background</button></div>
+</footer>`;
 }
 
 // ---------------------------------------------------------------- compare (dev only)
@@ -573,6 +656,7 @@ for (const i of issues) (byEd[i.edition] ||= []).push(i);
 for (const ed in byEd) byEd[ed].sort((a, b) => b.number - a.number);
 
 for (const issue of issues) {
+  if (issue.draft) warn(`${issue.id} is still a draft ("draft": true in content/${issue.id}.json)`);
   const list = byEd[issue.edition];
   const k = list.indexOf(issue);
   const sib = { newer: list[k - 1] || null, older: list[k + 1] || null };
@@ -585,8 +669,11 @@ write('compare.html', comparePage());
 // assets
 const css = fs.readdirSync(path.join(SRC, 'css')).filter((f) => f.endsWith('.css')).sort().map((f) => `/* ${f} */\n` + fs.readFileSync(path.join(SRC, 'css', f), 'utf8')).join('\n');
 write('assets/site.css', css);
+write('assets/icon.svg', iconSvg());
+for (const f of ['icon-64.png', 'icon-180.png', 'thumb.png']) { const p = path.join(SRC, 'art', f); if (fs.existsSync(p)) write('assets/' + f, fs.readFileSync(p)); }
 for (const f of fs.readdirSync(path.join(SRC, 'js')).filter((f) => f.endsWith('.js'))) write('assets/' + f, fs.readFileSync(path.join(SRC, 'js', f)));
 if (!fs.existsSync(path.join(SRC, 'js', 'desk.js'))) write('assets/desk.js', '');
+for (const f of LOCAL) { const to = path.join(DIST, 'assets', f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, 'content', f), to); }
 write('assets/editions.json', JSON.stringify({ editions: cfg.editions, inserts: cfg.inserts, sheetAspect: cfg.sheetAspect }));
 
 // search & AI files

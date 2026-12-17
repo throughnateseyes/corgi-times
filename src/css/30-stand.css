@@ -69,19 +69,18 @@ html:not(.js) .city-bar { display: none; }
 .op-in > .pg { position: absolute; inset: 0; width: var(--pw); height: var(--ph); }
 .op-in .relief { background-image: var(--relief-r-0, var(--relief-r)); background-size: 100% 100%; }
 .op-shade { position: absolute; inset: 0; background: #0c0c0a; z-index: 9; }
-.stand-head, .cities-bar, .stand, .front-foot { transition: opacity .34s; }
-.opening .stand-head, .opening .cities-bar, .opening .stand, .opening .front-foot { opacity: 0; }
+.stand-head, .cities-bar, .stand, .foot { transition: opacity .34s; }
+.opening .stand-head, .opening .cities-bar, .opening .stand, .opening .foot { opacity: 0; }
 .taken { visibility: hidden; }
 
-/* footer: plain for now, the designed one comes later */
-.front-foot { position: relative; border-top: 1.5px solid var(--ink); font: 400 15px/1.5 var(--f-ui); }
-.front-foot .in { max-width: 1180px; margin: 0 auto; padding: 30px 32px 34px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px 44px; }
-.front-foot h2 { font: 600 15px/1.5 var(--f-ui); margin: 0; }
-.front-foot p { margin: 0; color: #4a4a46; }
-.front-foot .legal { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; }
-.motion-btn { background: none; border: 1px solid #77776f; min-height: 36px; padding: 6px 12px; font: 500 13px/1.2 var(--f-ui); cursor: pointer; }
-.motion-btn:hover { border-color: var(--ink); }
-
+/* ---------- the rides ---------- */
+/* The rule under the cities is a street. Point at a city and its ride pulls up. */
+.city .hop { display: inline-block; white-space: pre; }
+.city .hop i { display: inline-block; font-style: normal; }
+.street { position: absolute; right: 0; bottom: 0; height: 74px; overflow: hidden; pointer-events: none; }
+.ride { position: absolute; left: 0; bottom: 0; height: 72px; width: 150px; visibility: hidden; }
+.ride svg { display: block; overflow: visible; }
+.ride .rider { transform-box: fill-box; transform-origin: 50% 100%; }
 
 @media (max-width: 760px) {
   .stand-head { padding: 34px 18px 0; }
@@ -92,7 +91,6 @@ html:not(.js) .city-bar { display: none; }
   .pile { grid-template-columns: minmax(0, 1fr); gap: 38px; }
   .tag { margin-top: 15px; grid-template-columns: auto 1fr; gap: 2px 10px; }
   .tag-date { grid-column: 1 / -1; }
-  .front-foot .in { grid-template-columns: 1fr; padding: 26px 18px 30px; gap: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sheet, .sheet::before, .sheet::after, .city-bar, .city { transition: none; }

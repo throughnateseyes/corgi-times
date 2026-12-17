@@ -1,5 +1,6 @@
 // Front page: one city's papers at a time, in a two-column grid. Click one and it opens.
-import { fitAll, fontsReady } from './fit.js';
+import { fitAll, fitsOf, fontsReady } from './fit.js';
+import { keepDesk } from './desk.js';
 import * as tex from './texture.js';
 import { coverRect } from './sheet.js';
 
@@ -46,6 +47,55 @@ function boot() {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault(); choose(c.dataset.city, true);
   }));
+  // ------------------------------------------------------------ the rides
+  // The rule under the cities is a street: point at San Francisco and a cable car rolls up with the
+  // corgi aboard, point at London and it is an open-top bus. Move on and it drives away.
+  const street = document.querySelector('.street'), rides = {};
+  document.querySelectorAll('.ride').forEach((el) => { rides[el.dataset.ride] = { el, on: false, run: 0 }; });
+  const PARK = 22, WIDE = 150;
+  function placeStreet() { const last = cities[cities.length - 1]; if (street && last) street.style.left = last.offsetLeft + last.offsetWidth + 'px'; }
+  const xOf = (el) => new DOMMatrix(getComputedStyle(el).transform).m41;
+  const spin = (r, dist, ms, easing) => r.el.querySelectorAll('.wheel').forEach((w) => w.animate([{ transform: 'rotate(0)' }, { transform: `rotate(${dist / 6}rad)` }], { duration: ms, easing }));
+  function arrive(id) {
+    const r = rides[id]; if (!r || r.on) return;
+    const go = ++r.run, el = r.el; r.on = true;
+    el.getAnimations().forEach((a) => a.cancel());
+    el.style.visibility = 'visible'; el.style.transform = `translateX(${PARK}px)`;
+    if (reduce.matches) return;
+    const ms = 760, ease = 'cubic-bezier(.16,.72,.3,1)';
+    el.animate([{ transform: `translateX(${-WIDE}px)` }, { transform: `translateX(${PARK}px)` }], { duration: ms, easing: ease });
+    spin(r, PARK + WIDE, ms, ease);
+    // it rocks on its brakes, and the corgi hops when it stops
+    const svg = el.querySelector('svg'); svg.style.transformOrigin = '50% 100%';
+    svg.animate([{ transform: 'skewX(0)' }, { transform: 'skewX(5deg)', offset: .35 }, { transform: 'skewX(-5deg)', offset: .72 }, { transform: 'skewX(1.5deg)', offset: .88 }, { transform: 'skewX(0)' }], { duration: ms + 240 });
+    el.querySelectorAll('.rider').forEach((d, i) => d.animate([{ transform: 'none' }, { transform: 'translateY(-7px) rotate(-5deg)', offset: .3, easing: 'ease-in' }, { transform: 'none', offset: .58, easing: 'ease-out' }, { transform: 'translateY(-3px) rotate(3deg)', offset: .78, easing: 'ease-in' }, { transform: 'none' }], { duration: 620, delay: ms - 190 + i * 110, easing: 'ease-out' }));
+    const bell = el.querySelector('.bell'); if (bell) { bell.style.cssText = 'transform-box:fill-box;transform-origin:50% 0'; bell.animate([0, 22, -18, 14, -8, 0].map((d) => ({ transform: `rotate(${d}deg)` })), { duration: 560, delay: ms - 160 }); }
+    return go;
+  }
+  function depart(id) {
+    const r = rides[id]; if (!r || !r.on) return;
+    const go = ++r.run, el = r.el, x = xOf(el); r.on = false;
+    el.getAnimations().forEach((a) => a.cancel());
+    if (reduce.matches) { el.style.visibility = 'hidden'; return; }
+    const end = street.clientWidth + 10, ms = Math.min(1500, 520 + (end - x) * 1.1), ease = 'cubic-bezier(.5,0,.8,.55)';
+    spin(r, end - x, ms, ease);
+    el.animate([{ transform: `translateX(${x}px)` }, { transform: `translateX(${end}px)` }], { duration: ms, easing: ease, fill: 'forwards' })
+      .finished.then(() => { if (r.run === go) el.style.visibility = 'hidden'; }, () => {});
+  }
+  function hop(c) {
+    if (reduce.matches) return;
+    c.querySelectorAll('.hop i').forEach((l, i) => l.animate([{ transform: 'none' }, { transform: `translateY(-8px) rotate(${i % 2 ? 7 : -7}deg)`, offset: .35, easing: 'cubic-bezier(.5,0,.9,.5)' }, { transform: 'translateY(1.5px) scaleY(.92)', offset: .72 }, { transform: 'none' }], { duration: 460, delay: i * 26, easing: 'cubic-bezier(.2,.7,.4,1)' }));
+  }
+  let off = 0;
+  const call = (ed, c) => { clearTimeout(off); for (const id in rides) if (id !== ed) depart(id); if (!rides[ed]?.on) hop(c); arrive(ed); };
+  const wave = (ms) => { clearTimeout(off); off = setTimeout(() => { for (const id in rides) depart(id); }, ms); };
+  cities.forEach((c) => {
+    c.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') call(c.dataset.city, c); });
+    c.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') wave(260); });
+    c.addEventListener('focus', () => { if (c.matches(':focus-visible')) call(c.dataset.city, c); });
+    c.addEventListener('blur', () => wave(120));
+    c.addEventListener('click', () => { if (matchMedia('(hover: none)').matches) { call(c.dataset.city, c); wave(1500); } });
+  });
   addEventListener('popstate', () => choose(fromUrl(), false));
 
   for (const li of stand.querySelectorAll('.paper')) {
@@ -86,7 +136,8 @@ function boot() {
     low.querySelector('.op-shade').animate([{ opacity: .3, offset: 0 }, { opacity: .3, offset: .2 }, { opacity: 0, offset: .9 }, { opacity: 0, offset: 1 }], t);
     op.querySelector('.op-shadow').animate([{ transform: 'scaleY(.5)', offset: 0 }, { transform: 'scaleY(.5)', offset: .3 }, { transform: 'scaleY(1)', offset: .88 }, { transform: 'scaleY(1)', offset: 1 }], t);
     tex.saveSkin?.();
-    setTimeout(() => { location.href = link.href; }, 790 * slow);
+    try { sessionStorage.setItem('corgi-times:fits', JSON.stringify({ at: new URL(link.href).pathname, list: fitsOf(first) })); } catch {}
+    setTimeout(() => { keepDesk(); location.href = link.href; }, 790 * slow);
   }
   // coming back with the browser's back button restores the page mid-pick-up: put the paper down again
   addEventListener('pageshow', () => {
@@ -96,9 +147,9 @@ function boot() {
   });
 
   let rz = 0;
-  const size = () => { const T = coverRect(innerWidth, innerHeight); tex.skin(T.pw, T.ph, T.pw * 0.9, T.ph * 0.9, 0); moveBar(); };
+  const size = () => { const T = coverRect(innerWidth, innerHeight); tex.skin(T.pw, T.ph, T.pw * 0.9, T.ph * 0.9, 0); moveBar(); placeStreet(); };
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fitted.clear(); size(); fit(); }, 120); });
   choose(fromUrl(), false);
   size();
-  fontsReady.then(moveBar);
+  fontsReady.then(() => { moveBar(); placeStreet(); });
 }
