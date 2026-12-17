@@ -2,7 +2,7 @@
 // The front page opens the paper (stand.js); this page starts from exactly where that motion ends.
 import * as tex from './texture.js';
 import { sheetIn } from './sheet.js';
-import { fitAll, fontsReady } from './fit.js';
+import { fitAll, applyFits, unfit } from './fit.js';
 import { initPuzzles, syncValues } from './puzzles.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -59,6 +59,15 @@ function boot() {
     </div></div>
     <p class="turn-live" aria-live="polite"></p>`;
   wrap.append(desk);
+  // Pages that are not on show wait here, laid out but unseen. Their fonts load and their type is
+  // sized before they are ever turned to, so nothing on a page changes while or after it turns.
+  const bench = document.createElement('div');
+  bench.className = 'bench'; bench.setAttribute('aria-hidden', 'true');
+  desk.append(bench);
+  let typeReady = false;
+  // opened from the front page: the cover arrives already sized
+  let carried = null;
+  try { const c = JSON.parse(sessionStorage.getItem('corgi-times:fits') || 'null'); if (c && c.at === location.pathname && applyFits(seq[0], c.list)) carried = seq[0]; } catch {}
   const zoomer = $('.zoomer', desk), book = $('.book', desk), turner = $('.turner', desk);
   const leaf = { l: $('.leaf-l', desk), r: $('.leaf-r', desk) };
   const paperOf = { l: $('.leaf-l .paper', desk), r: $('.leaf-r .paper', desk) };
@@ -82,8 +91,7 @@ function boot() {
     const r = desk.getBoundingClientRect();
     const g = sheetIn(r.width, r.height, mode === 'single');
     pw = g.pw; ph = g.ph;
-    book.style.setProperty('--pw', pw + 'px');
-    book.style.setProperty('--ph', ph + 'px');
+    for (const el of [book, bench]) { el.style.setProperty('--pw', pw + 'px'); el.style.setProperty('--ph', ph + 'px'); }
     book.style.width = g.bw + 'px';
     book.style.height = ph + 'px';
     book.style.left = g.left + 'px';
@@ -141,7 +149,7 @@ function boot() {
     pp.append(page);
     pp.insertAdjacentHTML('beforeend', skins(side, v));
   }
-  function releasePage(page) { if (page) article.append(page); }
+  function releasePage(page) { if (page) bench.append(page); }
   function placeInsert(side, page) {
     const f = INS[page.dataset.sheet] || 0.9;
     const el = document.createElement('div');
@@ -225,13 +233,12 @@ function boot() {
     const blankBack = s.l && s.l.classList.contains('pg-blank');
     let pagesTxt = nums.length === 2 ? `pages ${nums[0]} and ${nums[1]} of ${total}` : nums.length ? `page ${nums[0]} of ${total}` : `back page, ${total} pages`;
     if (blankBack) pagesTxt = `back of page ${total}, unprinted`;
-    if (foLine) foLine.innerHTML = `<span class="fo-ed">${edName}</span> <b>No. ${number}</b> <span class="fo-page">${pagesTxt}</span>`;
+    if (foLine) foLine.innerHTML = `<b>No. ${number}</b> <span class="fo-ed">${edName}</span> <span class="fo-page">${pagesTxt[0].toUpperCase() + pagesTxt.slice(1)}</span>`;
     grab.r.setAttribute('aria-label', k < spreads.length - 1 ? `Turn to ${pageLabel(spreads[k + 1])}` : 'Last page');
     grab.l.setAttribute('aria-label', k > 0 ? `Back to ${pageLabel(spreads[k - 1])}` : 'Front page');
     const first = nums[0] || total;
     if (location.hash !== `#p${first}`) history.replaceState(null, '', `#p${first}`);
     for (const p of visiblePages()) { fitAll(p); initPuzzles(p); makeStoriesFocusable(p); }
-    fontsReady.then(() => { if (mode !== 'flow') for (const p of visiblePages()) fitAll(p); });
     if (animateInserts) slipOut(); else desk.querySelectorAll('.insert').forEach((e) => setInsert(e, 'rest', false));
   }
   const pageLabel = (s) => { const n = [s.l, s.r].map(nOf).filter(Boolean); return n.length === 2 ? `pages ${n[0]} and ${n[1]}` : n.length ? `page ${n[0]}` : 'the back page'; };
@@ -288,7 +295,7 @@ function boot() {
   }
   function buildSheet(front, back, vf, vb) {
     turner.textContent = '';
-    syncValues(article); for (const p of desk.querySelectorAll('.leaf .pg')) syncValues(p);
+    syncValues(bench); for (const p of desk.querySelectorAll('.leaf .pg')) syncValues(p);
     const sw = pw / N, ov = 10;
     const strips = [];
     for (let i = 0; i < N; i++) {
@@ -571,6 +578,7 @@ function boot() {
     zoomer.style.transform = `translate(${Z.x.toFixed(2)}px, ${Z.y.toFixed(2)}px) scale(${Z.s.toFixed(4)})`;
     desk.style.setProperty('--z', Z.s);
     desk.classList.toggle('zoomed', Z.s > 1);
+    body.classList.toggle('closeup', Z.s > 1);
     if (zoomBtn) { zoomBtn.textContent = Z.s > 1 ? 'Zoom out' : 'Zoom in'; zoomBtn.setAttribute('aria-pressed', String(Z.s > 1)); }
   }
   function resetZoom(animate = true) { if (Z.s === 1 && animate) return; Z.s = 1; applyZoom(animate); }
@@ -602,6 +610,7 @@ function boot() {
   const NOZOOM = 'input,button,a,canvas,table.ws,.pz-tools,.b-puzzle.pz-maze,.grab';
   desk.addEventListener('click', (e) => {
     if (busy || desk._swiped || desk._panned || e.target.closest(NOZOOM)) return;
+    if (e.detail && desk.contains(document.activeElement)) document.activeElement.blur();   // a mouse click leaves no focus ring behind
     const ins = e.target.closest('.insert'); if (ins && ins._justDragged) return;
     if (Z.s > 1) { resetZoom(); return; }
     const pg = e.target.closest('.pg'); if (!pg) return;
@@ -639,11 +648,26 @@ function boot() {
   };
   desk.addEventListener('pointerup', lift); desk.addEventListener('pointercancel', lift);
   desk.addEventListener('wheel', (e) => {
-    if (busy) return;
     const p = deskPoint(e);
+    if (!e.ctrlKey && Z.s === 1) { e.preventDefault(); scrollTurn(e); return; }
+    if (busy) { e.preventDefault(); return; }
     if (e.ctrlKey) { e.preventDefault(); zoomAbout(Z.s * Math.exp(-e.deltaY * (e.deltaMode ? 0.12 : 0.008)), p.x, p.y, false); return; }
     if (Z.s > 1) { e.preventDefault(); const u = e.deltaMode ? 30 : 1; Z.x -= e.deltaX * u; Z.y -= e.deltaY * u; applyZoom(false); }
   }, { passive: false });
+  // scrolling turns the sheets: one push, one page, however long a trackpad keeps coasting
+  const roll = { sum: 0, last: 0, free: true, peak: 0 };
+  function scrollTurn(e) {
+    const now = performance.now(), d = (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * (e.deltaMode ? 30 : 1), a = Math.abs(d);
+    if (now - roll.last > 160) { roll.sum = 0; roll.free = true; roll.peak = 0; }
+    roll.last = now;
+    if (!roll.free && !busy && a > roll.peak * 1.6 + 24) { roll.free = true; roll.sum = 0; }   // a fresh push on top of the glide
+    roll.peak = roll.free ? Math.max(roll.peak, a) : a;
+    if (!roll.free || busy) return;
+    roll.sum += d;
+    if (Math.abs(roll.sum) < 40) return;
+    roll.free = false; const dir = Math.sign(roll.sum); roll.sum = 0;
+    turn(dir);
+  }
   // keyboard path: every story can be focused, Enter brings it close
   function makeStoriesFocusable(pg) {
     const seen = new Set();
@@ -714,13 +738,18 @@ function boot() {
       if (foLine) foLine.querySelector('.fo-page').textContent = total + ' pages';
       return;
     }
-    article.querySelectorAll('.pg-blank').forEach((p) => (p.hidden = false));
+    seq.forEach((p) => { if (p.classList.contains('pg-blank')) p.hidden = false; bench.append(p); });
     const cur = currentPageN();
     spreads = m === 'single' ? spreadsSingle : spreadsDouble;
     k = Math.max(0, spreads.findIndex((s) => nOf(s.l) === cur || nOf(s.r) === cur));
     layout();
     render(false);
+    readyType();
     scrollTo(0, 0);
+  }
+  function readyType() {
+    void bench.offsetHeight;                                  // asks the browser for every font the issue uses
+    document.fonts.ready.then(() => { if (mode === 'flow') return; const first = !typeReady; typeReady = true; for (const p of seq) { if (first && p !== carried) unfit(p); fitAll(p); } });
   }
   const modeFor = () => (view === 'text' || view === 'read' ? 'flow' : small.matches ? 'single' : 'spread');
   function setView(v) {
@@ -735,8 +764,14 @@ function boot() {
       return;
     }
     setMode(m);
-    if (m === 'flow') { const el = pages.find((p) => +p.dataset.n === n); scrollTo(0, n > 1 && el ? el.getBoundingClientRect().top + scrollY - 70 : 0); }
+    if (m === 'flow') { const el = pages.find((p) => +p.dataset.n === n); scrollTo(0, n > 1 && el ? el.getBoundingClientRect().top + scrollY - 40 : 0); }
   }
+  document.querySelector('.toc')?.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-page]'); if (!a) return;
+    e.preventDefault();
+    const pg = pages.find((p) => p.dataset.n === a.dataset.page), to = pg?.querySelector(`[data-story="${a.dataset.to}"].st-open`) || pg;
+    to?.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+  });
   viewBtns.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
   function currentPageN() {
     const m = /#p(\d+)/.exec(location.hash);
@@ -768,7 +803,7 @@ function boot() {
   const startN = currentPageN();
   if (small.matches) view = 'read';
   if (!small.matches) { // the front page hands its paper texture over, so the first frame is complete
-    const g = sheetIn(innerWidth, innerHeight - 56);
+    const g = sheetIn(innerWidth, innerHeight);
     if (tex.restoreSkin?.(g.pw, g.ph)) document.documentElement.classList.add('skinned');
   }
   setMode(modeFor());

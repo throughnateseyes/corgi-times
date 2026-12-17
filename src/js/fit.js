@@ -35,6 +35,17 @@ export function fitOne(el) {
   if (lo < 0.9) report.push({ fit: +lo.toFixed(3), page: el.closest('.pg')?.id, text: (el.textContent || '').trim().slice(0, 50) });
 }
 
+/** The sizes a page settled on, so the next screen can show it right from its first frame. */
+export const fitsOf = (root) => [...root.querySelectorAll('.fit')].map((el) => el.style.getPropertyValue('--fit') || '1');
+export function applyFits(root, list) {
+  const els = root.querySelectorAll('.fit');
+  if (!Array.isArray(list) || els.length !== list.length) return false;
+  els.forEach((el, i) => { el.style.setProperty('--fit', list[i]); el.dataset.fitted = '1'; });
+  return true;
+}
+/** Forget sizes measured with stand-in fonts. */
+export const unfit = (root) => root.querySelectorAll('.fit').forEach((el) => { delete el.dataset.fitted; });
+
 export function fitAll(root) {
   if (!root) return;
   const list = root.matches?.('.fit') ? [root] : root.querySelectorAll('.fit');

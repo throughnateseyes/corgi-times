@@ -2,9 +2,10 @@
 
 /* Without JS (and before JS boots) the pages simply stack, full width, all text present. */
 .issue { display: block; max-width: 900px; margin: 0 auto; padding: 12px 12px 0; }
+.pg-rail, .toc, .onward { display: none; }
 .issue > .pg { width: 100%; aspect-ratio: 0.7071; margin: 0 auto 18px; box-shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 8px 24px rgba(0, 0, 0, .08); }
 
-html.js body.reader.ready { height: 100dvh; overflow: hidden; display: grid; grid-template-rows: 56px 1fr; }
+html.js body.reader.ready { height: 100dvh; overflow: hidden; display: grid; grid-template-rows: 1fr; }
 html.js body.reader.ready .issue,
 html.js body.reader.ready .issue-meta,
 html.js body.reader.ready .notes,
@@ -22,6 +23,8 @@ body.flow .desk { display: none; }
   user-select: none;
   -webkit-user-select: none;
 }
+.bench { position: absolute; left: 0; top: 0; width: var(--pw); height: var(--ph); overflow: hidden; visibility: hidden; pointer-events: none; z-index: -1; }
+.bench > .pg { position: absolute; inset: 0; width: var(--pw); height: var(--ph); }
 .zoomer { position: absolute; inset: 0; transform-origin: 0 0; }
 .zoomer.glide { transition: transform .42s var(--ease-paper); }
 .desk.zoomed { cursor: grab; }
