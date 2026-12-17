@@ -18,6 +18,8 @@ export class Etch {
   /** Print what is cut so far, in the current ink. */
   flush() { if (this.buf) this.out.push(`<path fill="${this.ink}" d="${this.buf}"/>`); this.buf = ''; return this; }
   use(ink) { if (ink !== this.ink) { this.flush(); this.ink = ink; } return this; }
+  /** Lift off everything cut since the last lift, as its own layer. */
+  lift() { const s = this.svg(); this.out = []; return s; }
   svg() { this.flush(); return `<g transform="scale(${1 / this.k})">${this.out.join('')}</g>`; }
   poly(pts) {
     const k = this.k; let px = Math.round(pts[0][0] * k), py = Math.round(pts[0][1] * k), s = `M${px} ${py}l`, sep = '';
@@ -114,6 +116,7 @@ export function etchSvg(inner, seed, shade) {
 }
 
 // ---------------------------------------------------------------- the plate
+// Cut in layers, back to front, so the clouds can drift and the water can rise and fall on its own.
 // One light: the sun in the middle. San Francisco is in shade on its left, London on its right.
 export function footerPlate({ bg = '#ff5c00', line = '#161616', light = '#fafaf5' } = {}) {
   const e = new Etch(1926), SUN = [760, 250], R = 150, ROAD = 352;
@@ -144,7 +147,7 @@ export function footerPlate({ bg = '#ff5c00', line = '#161616', light = '#fafaf5
     const side = x < SUN[0] ? -1 : 1;
     for (const [a, b, r] of L.slice(0, 3)) for (let k = 0; k < 4; k++) { const rr = r * (.74 - k * .17), m = side < 0 ? Math.PI * .95 : Math.PI * .05; const arc = ring(a, b, rr, m - .75 + k * .06, m + .62 - k * .1, 8).filter(([, v]) => v < y - 2); if (arc.length > 3) e.ribbon(arc, 1.15 - k * .12); }
   };
-  puff(192, 150, 1.04); puff(1066, 120, .86); puff(548, 90, .68);
+  const sun = e.lift(), clouds = [[192, 150, 1.04], [1066, 120, .86], [548, 90, .68]].map((c) => { puff(...c); return e.lift(); });
 
   // hills: strokes fall from the ridge and gather on the slopes that turn from the sun
   const hill = (pts, sunward) => {
@@ -229,8 +232,10 @@ export function footerPlate({ bg = '#ff5c00', line = '#161616', light = '#fafaf5
   for (const [y, w] of [[ROAD, 3.2], [ROAD + 32, 3.2]]) for (let x = -12; x < 1452;) { const n = Math.min(1456, x + e.rr(260, 420)); e.pull(x - 5, y, n, y, w, .5, { tin: .02, tout: .025, lift: .55 }); x = n; }
   for (const y of [ROAD + 5.4, ROAD + 26.8]) for (let x = -8; x < 1450; x += 5.4) e.pull(x, y + e.rr(-.2, .2), x + e.rr(1.5, 2.2), y, 1.5, 0, { lift: .8 });
 
+  const land = e.lift(), water = ['', ''];
+
   // water: the sun comes back up through it, and the two towers go down into it
-  for (let y = 393, i = 0; y < 468; y += 7.4 + i * .28, i++) {
+  for (let y = 393, i = 0; y < 492; y += 7.4 + i * .28, i++) {
     const t = i / 8;
     for (let x = -30 + e.rr(0, 30); x < 1450;) {
       const len = e.rr(26, 120) * (1 - t * .2), mid = x + len / 2, sun = Math.abs(mid - SUN[0]) < 150 - t * 70, tower = Math.abs(mid - 110) < 26 || Math.abs(mid - 1352) < 30, l = sun ? len * .62 : tower ? len * .5 : len, ph = e.r() * 9, n = 7, amp = .5 + t * .9;
@@ -238,7 +243,8 @@ export function footerPlate({ bg = '#ff5c00', line = '#161616', light = '#fafaf5
       e.use(sun && i % 2 === 0 | (sun && e.r() < .45) ? light : line); e.ribbon(pts, (1.3 + t * 1.5) * (tower ? 1.5 : 1) * (sun ? 1.25 : 1), { tin: .35, tout: .45, lift: .12 });
       x += l + e.rr(8, sun || tower ? 12 : 34);
     }
+    water[i % 2] += e.lift();   // every other row moves the other way
   }
-  e.use(line);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 474" width="1440" height="474">${e.svg()}</svg>`;
+  const sheet = (x, w, inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} 0 ${w} 500" width="${w}" height="500">${inner}</svg>`;
+  return { land: sheet(0, 1440, sun + land), clouds, water: water.map((w) => sheet(-20, 1480, w)) };
 }

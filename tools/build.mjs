@@ -639,20 +639,22 @@ function paperCut() {
 
 // The footer: one flat colour, one drawing. The paper road runs from the Golden Gate to the clock tower;
 // the rides from the city tabs and the masthead corgi are out delivering on it.
+const PLATE = footerPlate();
 function footer(order) {
   const inner = (svg) => svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
   const ride = (ed, x, s, d) => `<g transform="translate(${x} ${(356 - 72 * s).toFixed(1)}) scale(${s})"><g class="ft-bob" style="--d:${d}s" fill="none" stroke="#161616" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${ed === 'sf' ? '<path d="M16 16h120v42H16z" fill="var(--bg)" stroke="none"/>' : ''}${etchSvg(inner(RIDES[ed]), ed === 'sf' ? 11 : 23, RIDE_SHADE[ed])}</g></g>`;
   const H = 196, s = H / 110;
   const courier = `<g transform="translate(${760 + 53 * s} ${(355 - 108.2 * s).toFixed(1)}) scale(${-s} ${s}) translate(-22 -20)"><g class="ft-trot"><path d="${CORGI_WHITE}" fill="#fafaf5"/><path fill-rule="evenodd" d="${CORGI}" fill="#161616"/><g transform="translate(22 63) rotate(9)" stroke="none">${paperCut()}</g></g></g>`;
+  const credit = cfg.credit ? `<p class="ft-by">${esc(cfg.credit.text)} <a href="${esc(cfg.credit.url)}">${esc(cfg.credit.name)}</a><span class="ft-win" aria-hidden="true"><canvas width="187" height="123" data-src="assets/nate-window.webp" data-n="125" data-cols="10" data-loop="36" data-ms="90"></canvas></span></p>` : '';
+  const image = (f, x, w, cls = '') => `<image${cls} href="assets/${f}.svg" x="${x}" width="${w}" height="500"/>`;
   return `<footer class="foot">
   <div class="ft-wrap ft-top">
-    <div><a class="ft-name" href="index.html" aria-label="Corgi Times, front page">Corgi Times</a><p>${esc(cfg.tagline)}</p></div>
+    <div><a class="ft-name" href="index.html" aria-label="Corgi Times, front page">Corgi Times</a><p>${esc(cfg.tagline)}</p>${credit}</div>
     <nav aria-label="Papers"><h2>Papers</h2><ul>${order.map((ed) => `<li><a href="?city=${ed}">${esc(cfg.editions[ed].name)}</a></li>`).join('')}</ul></nav>
     <nav aria-label="Corgi"><h2>Corgi</h2><ul><li><a href="https://www.corgi.insure/">corgi.insure</a></li><li><a href="https://www.corgi.insure/careers">Careers</a></li><li><a href="https://corgitimes.substack.com">Substack</a></li></ul></nav>
     <div class="ft-copy"><h2>Pick up a physical copy</h2><address><b>San Francisco</b><br>9 Claude Lane</address><address><b>London</b><br>74 Great Eastern Street, Shoreditch, EC2A&nbsp;3JL</address></div>
   </div>
-  <div class="ft-art"><svg viewBox="0 50 1440 420" role="img" aria-label="A corgi carries the paper along a road of newsprint, between a San Francisco cable car and a London bus full of corgis"><image href="assets/footer.svg" width="1440" height="474"/><g clip-path="url(#ft-rib)"><clipPath id="ft-rib"><path d="M0 352h1440v32H0z"/></clipPath><text x="0" y="372" class="ft-road">${'CORGI TIMES \u2022 SAN FRANCISCO \u2022 LONDON \u2022 '.repeat(5)}<animate attributeName="x" from="0" to="-430.4" dur="9s" repeatCount="indefinite"/></text></g>${ride('sf', 318, 1.75, -.2)}${ride('london', 892, 1.7, -.45)}${courier}</svg></div>
-  <div class="ft-wrap ft-legal">${cfg.credit ? `<p class="ft-by">${esc(cfg.credit.text)} <a href="${esc(cfg.credit.url)}">${esc(cfg.credit.name)}</a><span class="ft-win" aria-hidden="true"><canvas width="187" height="123" data-src="assets/nate-window.webp" data-n="125" data-cols="10" data-loop="36" data-ms="90"></canvas></span></p>` : ''}</div>
+  <div class="ft-art"><svg viewBox="0 50 1440 436" role="img" aria-label="A corgi carries the paper along a road of newsprint, between a San Francisco cable car and a London bus full of corgis">${PLATE.clouds.map((c, i) => `<g class="ft-cloud c${i + 1}">${c}</g>`).join('')}${image('footer', 0, 1440)}${[1, 2].map((i) => image(`footer-water-${i}`, -20, 1480, ` class="ft-wave w${i}"`)).join('')}<g clip-path="url(#ft-rib)"><clipPath id="ft-rib"><path d="M0 352h1440v32H0z"/></clipPath><text x="0" y="372" class="ft-road">${'CORGI TIMES \u2022 SAN FRANCISCO \u2022 LONDON \u2022 '.repeat(5)}<animate attributeName="x" from="0" to="-430.4" dur="9s" repeatCount="indefinite"/></text></g>${ride('sf', 318, 1.75, -.2)}${ride('london', 892, 1.7, -.45)}${courier}</svg></div>
 </footer>`;
 }
 
@@ -701,7 +703,8 @@ if (!process.env.CI) write('compare.html', comparePage()); // local only
 const css = fs.readdirSync(path.join(SRC, 'css')).filter((f) => f.endsWith('.css')).sort().map((f) => `/* ${f} */\n` + fs.readFileSync(path.join(SRC, 'css', f), 'utf8')).join('\n');
 write('assets/site.css', css);
 write('assets/icon.svg', iconSvg());
-write('assets/footer.svg', footerPlate());
+write('assets/footer.svg', PLATE.land);
+PLATE.water.forEach((w, i) => write(`assets/footer-water-${i + 1}.svg`, w));
 for (const f of ['icon-64.png', 'icon-180.png', 'thumb.png', 'nate-window.webp']) { const p = path.join(SRC, 'art', f); if (fs.existsSync(p)) write('assets/' + f, fs.readFileSync(p)); }
 for (const f of fs.readdirSync(path.join(SRC, 'js')).filter((f) => f.endsWith('.js'))) write('assets/' + f, fs.readFileSync(path.join(SRC, 'js', f)));
 if (!fs.existsSync(path.join(SRC, 'js', 'desk.js'))) write('assets/desk.js', '');

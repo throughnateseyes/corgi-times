@@ -14,11 +14,10 @@
 .foot b { font-weight: 600; }
 .ft-art { overflow-x: clip; overflow-y: visible; margin-top: 40px; }   /* the spire may rise past the frame */
 .ft-art svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
-.ft-legal { padding-top: 28px; padding-bottom: 32px; }
-.ft-by { position: relative; margin: 0; }
+.ft-top .ft-by { position: relative; margin-top: 14px; }
 .ft-by a { font-weight: 600; display: inline-block; padding: 4px 0; }
-/* Nate's window, opening above the name */
-.ft-win { position: absolute; left: 0; bottom: calc(100% + 10px); width: 374px; height: 246px; border: 2px solid var(--ink); background: #556a65; box-sizing: content-box; transform-origin: 96px 100%; transform: translateY(10px) scale(.94); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .16s ease-in, opacity .16s, visibility 0s .16s; }
+/* Nate's window, opening below the name, over the drawing */
+.ft-win { position: absolute; z-index: 5; left: 0; top: calc(100% + 10px); width: 374px; height: 246px; border: 2px solid var(--ink); background: #556a65; box-sizing: content-box; transform-origin: 96px 0; transform: translateY(-10px) scale(.94); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .16s ease-in, opacity .16s, visibility 0s .16s; }
 .ft-win canvas { display: block; width: 374px; height: 246px; image-rendering: pixelated; }
 .ft-by.open .ft-win { transform: none; opacity: 1; visibility: visible; transition: transform .32s cubic-bezier(.2, 1.3, .4, 1), opacity .12s; }
 
@@ -29,12 +28,20 @@
 .ft-bob .rider { transform-box: fill-box; transform-origin: 50% 100%; animation: ft-nod .68s ease-in-out var(--d, 0s) infinite alternate; }
 .ft-bob .r2 { animation-delay: -.5s; }
 .ft-trot { transform-box: fill-box; transform-origin: 50% 100%; animation: ft-trot .52s cubic-bezier(.3, 0, .5, 1) infinite; }
+/* the sky and the water barely move: enough to feel alive beside the traffic */
+.ft-cloud { animation: ft-drift 13s ease-in-out infinite alternate; }
+.ft-cloud.c2 { --x: -11px; animation-duration: 17s; animation-delay: -6s; }
+.ft-cloud.c3 { --x: 8px; animation-duration: 11s; animation-delay: -4s; }
+.ft-wave { animation: ft-swell 2.9s ease-in-out infinite alternate; }
+.ft-wave.w2 { --x: -3px; animation-duration: 3.7s; animation-delay: -1.8s; }
+@keyframes ft-drift { from { transform: translate(calc(var(--x, 13px) * -1), 1px); } to { transform: translate(var(--x, 13px), -1.5px); } }
+@keyframes ft-swell { from { transform: translate(calc(var(--x, 3px) * -1), -1.3px); } to { transform: translate(var(--x, 3px), 1.5px); } }
 @keyframes ft-bob { to { transform: translateY(-.9px); } }
 @keyframes ft-roll { to { transform: rotate(360deg); } }
 @keyframes ft-nod { from { transform: rotate(-1.5deg); } to { transform: rotate(2.5deg) translateY(-.6px); } }
 @keyframes ft-trot { 0%, 100% { transform: rotate(-1.6deg); } 45% { transform: translateY(-5.5px) rotate(2.2deg); } }
-.foot.still :is(.ft-bob, .wheel, .rider, .ft-trot) { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .ft-win { transition: none; transform: none; } .foot :is(.ft-bob, .wheel, .rider, .ft-trot) { animation: none; } }
+.foot.still :is(.ft-bob, .wheel, .rider, .ft-trot, .ft-cloud, .ft-wave) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ft-win { transition: none; transform: none; } .foot :is(.ft-bob, .wheel, .rider, .ft-trot, .ft-cloud, .ft-wave) { animation: none; } }
 
 /* smaller windows keep the drawing big and crop to the middle of the road */
 @media (max-width: 1150px) {
