@@ -684,7 +684,7 @@ for (const issue of issues) {
   write(path.join(issueUrl(issue), 'issue.md'), issueMd(issue));
 }
 write('index.html', standPage(byEd));
-write('compare.html', comparePage());
+if (!process.env.CI) write('compare.html', comparePage()); // local only
 
 // assets
 const css = fs.readdirSync(path.join(SRC, 'css')).filter((f) => f.endsWith('.css')).sort().map((f) => `/* ${f} */\n` + fs.readFileSync(path.join(SRC, 'css', f), 'utf8')).join('\n');
