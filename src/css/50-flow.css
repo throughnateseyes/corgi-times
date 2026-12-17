@@ -8,9 +8,6 @@ body.flow .issue > .pg {
   margin: 0 40px; padding: 30px 0 22px; box-shadow: none; background: none;
 }
 body.flow .issue > .pg + .pg { border-top: 1.5px solid var(--ink); }
-body.flow .issue > .pg::before {
-  content: attr(aria-label); display: block; margin: 0 0 20px; font: 500 14px/1.3 var(--f-ui); color: #5c5c57;
-}
 body.flow .issue > .pg-blank { display: none; }
 body.flow .issue-meta { display: none; }
 .flow .pg-in { position: static; width: auto; aspect-ratio: auto; container-type: normal; --W: 1414; --px: .6px; }
@@ -71,14 +68,15 @@ body.flow .issue-meta { display: none; }
 
 @media (max-width: 760px) {
   html.js body.reader { overflow-x: hidden; }
-  .folio-bar { grid-template-columns: 1fr auto; height: auto; padding: 8px 14px 4px; gap: 2px 8px; }
-  .folio { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 8px; }
-  .fo-line { min-width: 0; font-size: 13px; }
-  .fo-line .fo-ed, .fo-home .fo-name, .fo-tools .fo-sound, .fo-tools .fo-zoom { display: none; }
-  .fo-link { min-width: 4em; }
-  .fo-views [data-view="read"] { display: inline-flex; }
-  .fo-btn { padding: 0 10px; }
-  html.js body.reader.ready { grid-template-rows: auto 1fr; height: 100dvh; }
+  /* one line at the top, plain words; the current view is underlined like the city tabs */
+  .folio-bar { flex-wrap: nowrap; align-items: center; padding: 0 18px; gap: 12px; height: 52px; background: var(--desk); }
+  .flow .folio-bar { position: sticky; top: 0; z-index: 40; }
+  .fo-mark { width: 28px; height: 29px; }
+  .fo-tools .fo-sound, .fo-tools .fo-zoom { display: none; }
+  .fo-views .fo-btn[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--orange); font-weight: 600; }
+  .folio { display: none; }
+  html.js body.reader.ready { grid-template-rows: 52px 1fr 48px; height: 100dvh; }
+  .ready .folio { display: flex; align-items: center; justify-content: space-between; position: fixed; left: 0; right: 0; bottom: 0; height: 48px; padding: 0 18px; }
   body.flow .issue { margin: 0 0 40px; box-shadow: none; }
   body.flow .issue > .pg { margin: 0 20px; }
   .single-mode .leaf-r, .single-mode .edges-r { left: 0; }
@@ -91,7 +89,7 @@ body.flow .issue-meta { display: none; }
 .flow .b-mast .m-web *, .flow .b-mast .m-date * { white-space: normal !important; }
 /* phone controls: at least 44px tall */
 @media (max-width: 760px) {
-  .fo-btn, .folio-bar a, .folio-bar button, .pz-tools button, .city { min-height: 44px; display: inline-flex; align-items: center; }
+  .fo-btn, .folio-bar a, .pz-tools button, .city { min-height: 44px; display: inline-flex; align-items: center; }
   .pz-tools button { min-width: 44px; justify-content: center; }
 }
 
@@ -150,3 +148,80 @@ body.textonly .b-comic .c-words { font: 400 18px/1.6 var(--f-serif); }
 @media (max-width: 420px) { body.flow .b-mast > .m-title { font-size: 42px !important; } }
 /* a lone printed full stop or dash is kept on the page but not in the column */
 body.flow .stray { display: none !important; }
+
+/* ---------- one system for the column ----------
+   Section titles and printed capitals: League Gothic. Headlines: Noto Serif bold. Reading text: Noto Serif.
+   Anything that helps you find your way (page numbers, contents, kickers, notices): Geist. */
+body.flow .pg-rail { display: flex; gap: 10px; align-items: baseline; margin: 0 0 18px; font: 500 14px/1.35 var(--f-ui); color: #4a4a46; }
+body.flow .pg-rail b { color: var(--ink); font-weight: 600; }
+body.flow .pg .b-heading.caps, body.flow .pg .b-heading.caps * { font-family: var(--f-poster); font-weight: 400; letter-spacing: .01em; }
+body.flow .pg .b-heading.caps { line-height: 1.02 !important; }
+body.flow .pg h2.b-heading { font-size: 40px !important; }
+body.flow .pg h2.b-heading.caps { font-size: 60px !important; }
+body.flow .pg h3.b-heading { font-size: 32px !important; }
+body.flow .pg h3.b-heading.caps { font-size: 44px !important; }
+body.flow .pg h4.b-heading { font-size: 22px !important; }
+body.flow .pg h4.b-heading.caps { font-size: 34px !important; }
+/* a small heading before a big one is a kicker, after it a standfirst */
+body.flow .pg h4.b-heading:has(+ :is(h2, h3).b-heading), body.flow .pg h4.b-heading:has(+ :is(h2, h3).b-heading) * { font-family: var(--f-ui); font-weight: 600; }
+body.flow .pg h4.b-heading:has(+ :is(h2, h3).b-heading) { font-size: 15px !important; margin-bottom: 8px !important; }
+body.flow .pg :is(h2, h3).b-heading + h4.b-heading:not(.caps), body.flow .pg :is(h2, h3).b-heading + h4.b-heading:not(.caps) * { font-weight: 400; color: #4a4a46; }
+/* stories open the same way: a rule, air, then the headline. The first one on a page has the page rule already. */
+body.flow .pg .st-open { scroll-margin-top: 70px; }
+body.flow .pg .st-open ~ .st-open { margin-top: 44px !important; }
+body.flow .pg .st-open ~ .st-open::before { content: ""; display: block; height: 0; border-top: 1px solid var(--ink); margin: 0 0 26px; }
+body.flow .pg .st-open ~ .b-ticker.st-open::before { display: none; }
+body.flow .pg .b-text.al-center, body.flow .pg .b-text.al-center * { font-family: var(--f-ui); }
+body.flow .pg .b-text.al-center { font-size: 16px !important; line-height: 1.5 !important; color: #4a4a46; }
+body.flow .pg .b-ticker { border-top: 1px solid var(--ink); }
+body.flow .pg .b-ticker li { font-size: 17px; line-height: 1.45; }
+body.flow .pg .b-ticker li:last-child { border-bottom: 0; }
+
+.flow .toc, .flow .onward { display: block; }
+.toc h2 { font: 600 14px/1.35 var(--f-ui); margin: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid #cfcec7; text-decoration: none; font: 500 16px/1.35 var(--f-ui); }
+.toc a:hover .toc-t { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.toc-p { color: #4a4a46; font-weight: 400; font-variant-numeric: tabular-nums; }
+body.flow .toc { margin: 0 40px; padding: 34px 0 30px; }
+body.flow .toc h2 { margin-bottom: 8px; }
+body.flow .toc + .pg { border-top: 1.5px solid var(--ink); }
+.flow .onward { max-width: 700px; margin: 0 auto 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; font: 400 17px/1.4 var(--f-ui); }
+.onward a { text-decoration: none; padding: 14px 0; border-top: 1.5px solid var(--ink); }
+.onward a span { display: block; font-size: 14px; color: #4a4a46; }
+.onward a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+body.flow .issue-meta, body.flow .md-link { display: none; }
+
+/* Text only on a big screen: page names keep you company in the left column, words run in the right one */
+@media (min-width: 900px) {
+  body.textonly .issue { max-width: 980px; padding: 14px 64px 50px; }
+  body.textonly .issue > .pg { display: grid; grid-template-columns: 190px minmax(0, 620px); column-gap: 56px; margin: 0; padding: 44px 0 56px; }
+  body.textonly .pg-rail { display: block; position: sticky; top: 32px; align-self: start; margin: 0; font-size: 15px; text-wrap: balance; }
+  body.textonly .pg-rail b { display: block; font: 400 64px/.9 var(--f-poster); margin-bottom: 12px; }
+  body.textonly .toc { display: grid; grid-template-columns: 190px minmax(0, 620px); column-gap: 56px; margin: 0; padding: 40px 0 44px; }
+  body.textonly .toc h2 { font-size: 15px; padding-top: 10px; }
+  body.textonly .toc ol { columns: 2; column-gap: 36px; }
+  body.textonly .toc li { break-inside: avoid; }
+  body.textonly .onward { max-width: 852px; }
+  /* lists of names sit two across */
+  body.textonly .pg-in:has(.l-map) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+  body.textonly .pg-in:has(.l-map) > * { grid-column: 1 / -1; min-width: 0; }
+  body.textonly .pg-in:has(.l-map) > .l-map { grid-column: auto; }
+}
+body.flow .pg .l-map, body.flow .pg .l-map * { font-family: var(--f-ui); }
+body.flow .pg .l-map.b { font-size: 16px !important; line-height: 1.55 !important; }
+body.flow .pg .l-map .l-title { font-size: 15px; font-weight: 600; }
+@media (max-width: 760px) {
+  body.flow .toc { margin: 0 20px; padding-top: 26px; }
+  body.flow .pg h2.b-heading.caps { font-size: 48px !important; }
+  body.flow .pg h3.b-heading.caps { font-size: 38px !important; }
+  body.flow .pg h2.b-heading { font-size: 34px !important; }
+  body.flow .pg h3.b-heading { font-size: 28px !important; }
+  .flow .onward { margin: 0 18px 50px; }
+}
+body.textonly .bare { display: none !important; }
+body.textonly .b-heading + .b-comic .c-title { display: none; }
+body.textonly .issue > .pg:is([data-sheet^="insert"]) { width: auto; max-width: none; }
+@media (max-width: 760px) { body.flow:not(.textonly) .toc { display: none; } body.flow:not(.textonly) .toc + .pg { border-top: 0; } }
+body.textonly .issue > .pg > .pg-in { width: 100%; }
+body.flow .pg .b-table { width: 100% !important; }
