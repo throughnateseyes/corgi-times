@@ -1,0 +1,100 @@
+/* Puzzles: printed grids that take a pencil. Marks are the orange plate. */
+.b-puzzle { line-height: 1.3; }
+.b-puzzle input {
+  font: inherit; color: var(--orange-ink); background: transparent; border: 0; padding: 0; margin: 0;
+  text-align: center; text-transform: uppercase; caret-color: var(--orange); border-radius: 0;
+  -webkit-appearance: none; appearance: none;
+}
+.b-puzzle input:focus { outline: none; background: rgba(255, 92, 0, .1); }
+.b-puzzle input.bad { color: #b00020; text-decoration: line-through; text-decoration-color: var(--orange); }
+.b-puzzle input.good { color: var(--ink); }
+.pz-title { font-family: var(--f-poster); font-weight: 400; font-size: 1.9em; line-height: 1; margin-bottom: .3em; }
+.pz-intro { font-style: italic; margin-bottom: .55em; }
+
+/* sudoku */
+.pz-sudoku { font-family: var(--f-sans); }
+.sudoku { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; border: max(1.5px, calc(var(--px) * 3)) solid #3a3a37; }
+.sudoku td { border: max(.5px, calc(var(--px) * 1.2)) solid #c9c9c4; text-align: center; vertical-align: middle; padding: 0; font-weight: 300; font-size: 1em; position: relative; }
+.sudoku tr:nth-child(3n) td { border-bottom: max(1px, calc(var(--px) * 2.6)) solid #3a3a37; }
+.sudoku td:nth-child(3n) { border-right: max(1px, calc(var(--px) * 2.6)) solid #3a3a37; }
+.sudoku td.given { color: #4a4a47; }
+.sudoku input { width: 100%; height: 100%; display: block; font-weight: 400; }
+
+/* word search */
+.pz-wordsearch { font-family: var(--f-sans); }
+.ws-list { position: absolute; font-family: var(--f-serif); }
+.ws-lt { font-weight: 700; margin-bottom: .35em; font-size: 1.1em; }
+.ws-list ul { list-style: none; padding: 0; }
+.ws-list li { text-transform: uppercase; margin-bottom: .52em; font-size: .92em; letter-spacing: .02em; position: relative; width: max-content; }
+.ws-list li.found { color: var(--grey); }
+.ws-list li.found::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: max(1px, calc(var(--px) * 3)); background: var(--orange); transform: rotate(-2deg); opacity: .85; }
+.ws-grid { position: absolute; }
+.ws { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; border: max(1px, calc(var(--px) * 2.6)) solid var(--ink); user-select: none; touch-action: none; }
+.ws td { border: max(.5px, calc(var(--px) * 1.6)) solid var(--ink); text-align: center; vertical-align: middle; padding: 0; cursor: pointer; font-size: 1.2em; line-height: 1; }
+.ws td:focus { outline: 2px solid var(--orange); outline-offset: -2px; }
+.ws-marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.ws-marks line { stroke-linecap: round; fill: none; vector-effect: none; }
+.ws-found { stroke: rgba(255, 92, 0, .42); stroke-width: .62; }
+.ws-live { stroke: rgba(255, 92, 0, .28); stroke-width: .7; }
+
+/* cryptogram */
+.cg-cipher { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .1em .55em; margin: .5em 0 .55em; font-family: var(--f-serif); }
+.cg-w { display: inline-flex; gap: .06em; }
+.cg-c { display: inline-flex; flex-direction: column; align-items: center; width: .92em; }
+.cg-c input { width: 100%; height: 1.15em; border-bottom: max(1px, calc(var(--px) * 1.6)) solid var(--ink); font-weight: 700; font-size: .95em; }
+.cg-c b { font-weight: 400; font-size: .86em; line-height: 1.2; }
+.cg-p { align-self: flex-end; }
+.cg-clues { text-align: right; }
+.cg-diff { text-align: right; margin-top: .4em; }
+.pz-cryptogram .pz-intro { text-align: right; }
+
+/* scramble and ladder */
+.sc, .ld { list-style: none; padding: 0; }
+.sc li { margin-bottom: .55em; }
+.sc-hint { display: block; font-size: .9em; }
+.sc-word { letter-spacing: .03em; }
+.sc .pz-in { width: 9em; border-bottom: max(1px, calc(var(--px) * 1.5)) solid var(--ink); text-align: left; padding-left: .2em; margin-left: .4em; font-size: .95em; }
+.ld li { display: grid; grid-template-columns: 5em 1fr; align-items: baseline; margin-bottom: .2em; }
+.ld-word, .ld .pz-in { text-align: center; letter-spacing: .04em; font-size: 1.3em; }
+.ld .pz-in { border-bottom: max(1px, calc(var(--px) * 1.5)) solid var(--ink); width: 4em; justify-self: center; }
+.ld-hint { text-align: center; font-size: 1.3em; }
+
+/* maze */
+.pz-maze { cursor: crosshair; touch-action: none; }
+.pz-maze .crop img { pointer-events: none; }
+.mz-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* check / reset: small printed controls just outside the box */
+.pz-tools {
+  position: absolute; left: 0; bottom: 100%; z-index: 12;
+  display: flex; gap: 6px; align-items: center; padding-bottom: 3px;
+  font-size: max(10px, calc(100cqw / var(--W) * 15)); line-height: 1;
+  opacity: 0; transform: translateY(3px); transition: opacity .15s, transform .15s;
+  pointer-events: none; white-space: nowrap;
+}
+.b-puzzle:hover > .pz-tools, .b-puzzle:focus-within > .pz-tools, .b-puzzle.solved > .pz-tools { opacity: 1; transform: none; pointer-events: auto; }
+.pz-sudoku > .pz-tools, .pz-wordsearch > .pz-tools { bottom: auto; top: 100%; padding: 4px 0 0; }
+.pz-b {
+  font: 600 1em/1 var(--f-ui);
+  background: var(--paper); border: 1px solid var(--ink); padding: .35em .6em .3em; cursor: pointer; color: var(--ink);
+}
+.pz-b:hover, .pz-b:focus-visible { border-color: var(--orange); color: var(--orange-ink); }
+.pz-msg { font: 500 1.05em/1 var(--f-ui); color: var(--ink); background: var(--paper); padding: 0 .3em; }
+.pz-msg:empty { display: none; }
+.pz-msg[data-ok="1"] { color: #1d5a26; }
+
+/* a paw print stamped on a finished puzzle */
+.paw {
+  position: absolute; right: -2%; top: -6%; width: 22%; max-width: 90px; aspect-ratio: 1; z-index: 11;
+  color: var(--orange); opacity: .82; transform: rotate(-14deg); pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(.8px .5px 0 rgba(255, 92, 0, .35));
+}
+.paw svg { width: 100%; height: 100%; }
+.paw.stamp-in { animation: stamp .42s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes stamp { 0% { transform: rotate(-14deg) scale(1.9); opacity: 0; } 60% { opacity: .9; } 100% { transform: rotate(-14deg) scale(1); opacity: .82; } }
+
+/* controls stay button sized while the paper is zoomed */
+.desk.zoomed .pz-tools { font-size: calc(14px / var(--z, 1)); gap: calc(6px / var(--z, 1)); }
+.desk.zoomed .pz-b { border-width: calc(1px / var(--z, 1)); }
+.ws-live:not([x1]) { display: none; }

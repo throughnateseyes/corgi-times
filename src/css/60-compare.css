@@ -1,0 +1,18 @@
+/* dev-only compare page */
+.comparepage { background: #c9c9c5; }
+.cmp-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--ink); font: 13px/1.2 var(--f-serif); position: sticky; top: 0; z-index: 10; background: #d4d4d1; }
+.cmp-head h1 { margin: 0 12px 0 0; font: 700 22px/1 var(--f-black); }
+.cmp-head h1 span { font: italic 12px var(--f-serif); color: var(--orange-ink); }
+.cmp-fonts { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 16px; font: 12px/1.2 var(--f-serif); border-bottom: 1px solid rgba(0,0,0,.2); }
+.cmp-fonts label { display: flex; gap: 4px; align-items: center; }
+.cmp-main { display: flex; gap: 16px; padding: 16px; align-items: flex-start; }
+.cmp-pane { position: relative; flex: none; width: var(--cw, 620px); aspect-ratio: .7071; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.cmp-pane > .pg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cmp-pane > img.scanimg { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; object-fit: contain; }
+.cmp-pane .lbl { position: absolute; top: -18px; left: 0; font: italic 12px var(--f-serif); }
+.cmp-over > .pg { clip-path: inset(0 0 0 var(--cut, 50%)); }
+.cmp-over::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 1px; background: var(--orange); }
+.cmp-diff > .pg { mix-blend-mode: difference; }
+.cmp-boxes .pg .b { outline: 1px solid rgba(255, 92, 0, .7); }
+.cmp-boxes .pg .b[style*="--fit"]::after { content: "fit " attr(data-fitv); position: absolute; right: 0; top: 0; font: 9px var(--f-sans); background: var(--orange); color: #fff; padding: 0 2px; }
+.cmp-notex .sheet-skin { display: none; }
