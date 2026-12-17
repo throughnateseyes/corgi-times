@@ -31,7 +31,7 @@ The import needs Python 3. The site itself does not.
 - `content/`  one file per issue, transcribed from the printed pages
 - `skills/issue-to-code/`  how to add the next issue with Claude
 - `src/`  the styles and scripts
-- `tools/`  build, check and preview
+- `tools/`  build, check and preview; `cards.mjs` makes each issue's link preview from its front page
 - `SPEC.md`  the content format and design rules
 - `site.config.json`  site address, fonts, paper colors, and whether search engines may list it
 

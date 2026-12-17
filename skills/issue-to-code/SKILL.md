@@ -213,6 +213,13 @@ then removes the helper fields and the draft mark. `validate` must end with `0 e
 Only now put the new id first in its city's list under `stand` in `site.config.json`, so the
 finished issue lands on top of the newsstand pile.
 
+Last, take its link preview, the picture people see when the issue is shared:
+
+    node tools/cards.mjs sf-21
+
+It needs Chrome or Edge and Node 22, and writes `content/cards/sf-21.jpg`. Look at the picture. Run it
+again if the front page changes.
+
 ## 7. Report back
 
 Tell the editor, in plain words:

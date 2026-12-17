@@ -372,7 +372,8 @@ function fontVars() {
   const f = (k) => `'${cfg.fonts[k]?.family || ''}'`;
   return `:root{--f-black:${f('blackletter')},serif;--f-display:${f('display')},serif;--f-poster:${f('poster')},'Arial Narrow',sans-serif;--f-script:${f('script')},cursive;--f-sans:${f('sans')},system-ui,sans-serif;--f-serif:${f('serif')},Georgia,serif;--f-spur:${f('spur')},sans-serif;--f-wide:${f('wide')},'Arial Black',sans-serif;--f-ui:${f('ui')},system-ui,-apple-system,'Segoe UI',sans-serif}`;
 }
-function shell({ title, description, canonical, rel, bodyClass, bodyStyle = '', head = '', body, scripts = [], foot }) {
+function shell({ title, description, canonical, rel, bodyClass, bodyStyle = '', head = '', body, scripts = [], foot, card }) {
+  card ||= { src: 'assets/thumb.png', alt: 'Two corgis either side of the Corgi Times nameplate' };
   return `<!doctype html>
 <html lang="${cfg.lang || 'en'}">
 <head>
@@ -390,10 +391,10 @@ ${cfg.indexable ? '' : '<meta name="robots" content="noindex">\n'}<link rel="can
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:image" content="${esc(abs('assets/thumb.png'))}">
+<meta property="og:image" content="${esc(abs(card.src))}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Two corgis either side of the Corgi Times nameplate">
+<meta property="og:image:alt" content="${esc(card.alt)}">
 <meta name="twitter:card" content="summary_large_image">
 ${fontLink()}
 <style>${fontVars()}</style>
@@ -500,6 +501,20 @@ const ICONS = { in: icon('i-off', LENS + 'M8.5 6v5'), out: icon('i-on', LENS), q
 /** A small folded copy of another paper, kept inert until its link is pointed at. */
 const peek = (i, rel) => i ? `<template data-peek="${i.id}"><span class="peek-fold" style="${paperStyle(i.edition)}">${renderPage(i, i.pages[0], { idPrefix: `pk-${i.id}-`, rel }).replace(/loading="lazy"/g, 'loading="eager"')}</span><span class="peek-t"><b>No. ${i.number}</b> ${esc(i.title || '')}</span><span class="peek-d">${esc(dateLabel(i))}</span></template>` : '';
 
+// ---------------------------------------------------------------- link previews
+/** The picture shown when a paper's link is shared. tools/cards.mjs takes it from the page below. */
+const cardFile = (issue) => path.join(ROOT, 'content', 'cards', issue.id + '.jpg');
+const cardOf = (issue) => fs.existsSync(cardFile(issue)) ? { src: `assets/cards/${issue.id}.jpg`, alt: `Front page of ${issueTitle(issue)}, ${dateLabel(issue)}` } : undefined;
+const cardPage = (issue) => `<!doctype html><meta charset="utf-8"><title>${esc(issue.id)}</title>${fontLink()}<style>${fontVars()}</style><link rel="stylesheet" href="../assets/site.css">
+<style>html, body { margin: 0; height: 100%; overflow: hidden; background: #ff5c00; }
+.card { position: absolute; left: 130px; top: 46px; width: 940px; }
+.card .fold { aspect-ratio: .7071; }</style>
+<body class="card-page"><div class="card paper" style="${paperStyle(issue.edition)}"><span class="sheet"><span class="fold">${renderPage(issue, issue.pages[0], { rel: '../' }).replace(/loading="lazy"/g, 'loading="eager"')}</span></span></div>
+<script type="module">import { fitAll, fontsReady } from '../assets/fit.js';
+const imgs = [...document.images]; await Promise.all(imgs.map((i) => i.decode().catch(() => {}))); await fontsReady; fitAll(document.querySelector('.pg'));
+const bad = imgs.filter((i) => !i.naturalWidth).length;
+requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.dataset.card = bad ? bad + ' pictures did not load' : 'ready'; }));</script>`;
+
 function readerPage(issue, sib) {
   const rel = '../../';
   const pagesHtml = issue.pages.map((p) => renderPage(issue, p, { rel })).join('\n');
@@ -550,6 +565,7 @@ ${pagesHtml}
     head: jsonLd(issue, arts),
     body,
     scripts: ['desk.js', 'reader.js'],
+    card: cardOf(issue),
   });
 }
 
@@ -695,6 +711,9 @@ for (const issue of issues) {
   const sib = { newer: list[k - 1] || null, older: list[k + 1] || null };
   write(path.join(issueUrl(issue), 'index.html'), readerPage(issue, sib));
   write(path.join(issueUrl(issue), 'issue.md'), issueMd(issue));
+  if (fs.existsSync(cardFile(issue))) write(`assets/cards/${issue.id}.jpg`, fs.readFileSync(cardFile(issue)));
+  else warn(`${issue.id} has no link preview yet, so it shares the general one. Make it with: node tools/cards.mjs ${issue.id}`);
+  if (!process.env.CI) write(`cards/${issue.id}.html`, cardPage(issue)); // local only
 }
 write('index.html', standPage(byEd));
 if (!process.env.CI) write('compare.html', comparePage()); // local only
