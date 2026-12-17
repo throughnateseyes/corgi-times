@@ -46,7 +46,7 @@ to within about 10px. Printer crop marks are omitted.
              {kind:"maze", crop:[x,y,w,h], alt}                     // drawable overlay on the crop
 `size` is font size in scan pixels. `font` is one of:
   display (wide fat-face headline) | poster (tall condensed sans caps) | script ("From the desk of")
-  | sans-italic (cover letter body) | serif (inside body) | serif-bold | spur (wide caps dateline) | blackletter
+  | sans-italic (cover letter body) | serif (inside body) | serif-bold | spur (wide caps dateline) | blackletter | wide | wide-text
 
 ### Checks every content file must pass (tools/validate.mjs)
 Valid JSON, boxes inside the page, all 9x9 grids consistent with their solution and uniquely

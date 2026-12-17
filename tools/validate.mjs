@@ -16,17 +16,22 @@ for (const f of listIssueFiles()) {
   const notes = (d.notes || []).join(' ').toLowerCase();
   for (const k of ['id', 'edition', 'number', 'pages']) if (d[k] == null) err(f, `missing ${k}`);
   if (!d.date && !d.dateApprox) wrn(f, 'no date or dateApprox');
+  if (d.draft) wrn(f, 'still a draft: finish it, then run node tools/import-pdf.mjs --finish ' + d.id);
+  const local = (w, k, v) => { if (typeof v === 'string' && !/^https?:\/\//.test(v) && v.startsWith('scans/') && !fs.existsSync(path.join(CONTENT, v))) err(w, `${k} file content/${v} not found`); };
   for (const p of d.pages || []) {
     const where = `${f} p${p.n}`;
     if (!Array.isArray(p.size) || p.size.length !== 2) { err(where, 'size missing'); continue; }
     const [W, H] = p.size;
     if (!p.scan) err(where, 'scan missing');
+    local(where, 'scan', p.scan);
     (p.blocks || []).forEach((b, i) => {
       const w = `${where} b${i} ${b.type}${b.kind ? ':' + b.kind : ''}`;
       if (!isBox(b.box)) { err(w, 'box missing or malformed'); return; }
       if (!inside(b.box, W, H)) err(w, `box ${JSON.stringify(b.box)} outside page ${W}x${H}`);
       for (const k of ['crop']) if (b[k] && (!isBox(b[k]) || !inside(b[k], W, H))) err(w, `${k} outside page`);
-      for (const pn of b.panels || []) if (!isBox(pn.crop) || !inside(pn.crop, W, H)) err(w, 'panel crop outside page');
+      for (const pn of b.panels || []) { if (!isBox(pn.crop) || !inside(pn.crop, W, H)) err(w, 'panel crop outside page'); local(w, 'panel src', pn.src); }
+      local(w, 'src', b.src);
+      if (b.srcBox && !isBox(b.srcBox)) err(w, 'srcBox must be [x,y,w,h]');
       if (b.type === 'image' && !b.decorative && !b.alt) wrn(w, 'image without alt');
       if (b.type === 'puzzle' && b.kind === 'sudoku') {
         const g = b.grid || [];
