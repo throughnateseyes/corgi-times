@@ -1,0 +1,2831 @@
+{
+  "id": "sf-20",
+  "edition": "sf",
+  "number": 20,
+  "title": "Corgi Wrapped Edition",
+  "date": "2026-12-16",
+  "motto": "It's only up from here",
+  "mascot": "Trudy",
+  "address": "9 Claude Lane, San Francisco, CA",
+  "notes": [
+    "p7: \"spirced\" (spiced) in the first Word Scramble clue, kept as printed.",
+    "p1: website line printed without a space before the first bullet: \"CORGI INSURANCE• WWW.CORGI.COM\". Kept.",
+    "p1: double space after \"so special.\" in the first column. Kept as a single space in HTML.",
+    "p3: The Next Wave description is clipped in print; the second line reads as \"& protein\" but is cut off by the next row. Transcribed as \"Blue spirulina, banana, coconut, almond butter & protein\".",
+    "p3: prices printed as \"$14.5\" and \"3 for $4.5\" (no trailing zero). Kept.",
+    "p3: \"Coretado\" (CoreWeave pun on cortado) and \"SECUR-I-TEA\" are deliberate puns. Kept.",
+    "p5: \"3 late-night C.H.I.P Sessions\" is missing the final period in the acronym. Kept.",
+    "p5: \"Also: Lovable  Temporal\" is missing the middle-dot separator between Lovable and Temporal. Kept.",
+    "p7: ladder title printed with stray spaces inside the quotes: THE \" XMAS \" WORD LADDER. Kept.",
+    "p7: scramble and ladder answers are not printed; answers here were solved by us and are unambiguous (GINGERBREAD, REINDEER, ORNAMENTS; SLOW, SHOW, SHOP).",
+    "p7: cryptogram is a ROT13 shift consistent with every printed hint; solution \"MAY YOUR DAYS BE MERRY AND BRIGHT\" solved by us.",
+    "p7: sudoku checked by script: exactly one solution. Word search checked by script: all 15 listed words found.",
+    "p7: promo box reads \"FOR 20% YOUR DRINK!\" (missing \"OFF\"). Kept.",
+    "p8: Roadrunner listing is printed fully justified with wide word gaps. Kept as plain text."
+  ],
+  "pages": [
+    {
+      "n": 1,
+      "name": "Front page",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/11271ecf-9e35-457b-af32-16956ec782ce/wrapped20_page1.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "masthead",
+          "variant": "cover",
+          "box": [
+            95,
+            100,
+            1290,
+            272
+          ],
+          "website": "CORGI INSURANCE• WWW.CORGI.COM • CORGITIMES.SUBSTACK.COM",
+          "motto": "\"IT'S ONLY UP FROM HERE\"",
+          "editionLabel": "PRINT ISSUE 20: CORGI WRAPPED EDITION",
+          "dateline": "9 CLAUDE LANE, SAN FRANCISCO, CA • 12/16/2026",
+          "parts": {
+            "website": [
+              300,
+              103,
+              875,
+              27
+            ],
+            "ruleTop": [
+              95,
+              158,
+              1293,
+              4
+            ],
+            "earLeft": [
+              95,
+              188,
+              218,
+              107
+            ],
+            "logo": [
+              350,
+              180,
+              812,
+              120
+            ],
+            "earRight": [
+              1185,
+              180,
+              198,
+              115
+            ],
+            "ruleBottom": [
+              95,
+              330,
+              1293,
+              4
+            ],
+            "dateline": [
+              437,
+              343,
+              613,
+              27
+            ]
+          }
+        },
+        {
+          "type": "image",
+          "box": [
+            95,
+            393,
+            1280,
+            557
+          ],
+          "crop": [
+            95,
+            393,
+            1280,
+            557
+          ],
+          "alt": "Large group photo of the Corgi community indoors beside a Christmas tree, one person in the centre holding a corgi, some wearing Santa hats."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [
+            108,
+            1005,
+            310,
+            40
+          ],
+          "text": "From the desk of Trudy",
+          "font": "script",
+          "align": "left",
+          "size": 30
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            108,
+            1072,
+            335,
+            205
+          ],
+          "text": "A Very Corgi Christmas",
+          "font": "display",
+          "align": "center",
+          "size": 58
+        },
+        {
+          "type": "text",
+          "box": [
+            510,
+            1025,
+            272,
+            290
+          ],
+          "font": "sans-italic",
+          "align": "left",
+          "size": 17,
+          "html": "<p>Hello, and welcome back to the Corgi Times!</p><p>With Christmas just around the corner, we're getting into the holiday spirit and taking a moment to celebrate the people, milestones, and little moments that made this year so special. Even Trudy is feeling festive!</p>"
+        },
+        {
+          "type": "text",
+          "box": [
+            812,
+            1025,
+            272,
+            290
+          ],
+          "font": "sans-italic",
+          "align": "left",
+          "size": 17,
+          "html": "<p>From opening new cafés and bringing communities together to building something bigger every day, 2026 has been quite the adventure. None of it would have been possible without the incredible people behind Corgi and the community that continues to grow alongside us.</p>"
+        },
+        {
+          "type": "text",
+          "box": [
+            1100,
+            1020,
+            272,
+            295
+          ],
+          "font": "sans-italic",
+          "align": "left",
+          "size": 17,
+          "html": "<p>As we wrap up the year, we're grateful for every familiar face, new friendship, and shared cup of coffee along the way.</p><p>Thank you for being part of our journey. From our entire pack to yours, we wish you a very Merry Christmas and a wonderful holiday season.</p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            75,
+            1358,
+            1300,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            280,
+            1380,
+            915,
+            65
+          ],
+          "text": "TRUDY PLEADS THE FIFTH AT THE NORTH POLE",
+          "font": "poster",
+          "align": "center",
+          "size": 62
+        },
+        {
+          "type": "comic",
+          "box": [
+            105,
+            1457,
+            1228,
+            290
+          ],
+          "title": "Trudy pleads the fifth at the North Pole",
+          "panels": [
+            {
+              "crop": [
+                105,
+                1458,
+                190,
+                288
+              ],
+              "alt": "A corgi sits in the snow beside an easel sign pointing the way to Santa.",
+              "dialogue": [
+                "Meet Santa"
+              ]
+            },
+            {
+              "crop": [
+                305,
+                1458,
+                212,
+                288
+              ],
+              "alt": "Santa leans toward the corgi, seen from behind, and asks a question.",
+              "dialogue": [
+                "Have you been a good girl this year?"
+              ]
+            },
+            {
+              "crop": [
+                525,
+                1458,
+                190,
+                288
+              ],
+              "alt": "The corgi looks innocent while a thought bubble shows a chewed-up pillow.",
+              "dialogue": []
+            },
+            {
+              "crop": [
+                722,
+                1458,
+                190,
+                288
+              ],
+              "alt": "The corgi looks innocent while a thought bubble shows a knocked-over can spilling on the floor.",
+              "dialogue": []
+            },
+            {
+              "crop": [
+                918,
+                1458,
+                190,
+                288
+              ],
+              "alt": "The corgi looks innocent while a thought bubble shows a corgi howling.",
+              "dialogue": []
+            },
+            {
+              "crop": [
+                1115,
+                1458,
+                218,
+                288
+              ],
+              "alt": "The corgi grins next to a laughing Santa.",
+              "dialogue": [
+                "Can we skip to the presents?"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "rule",
+          "box": [
+            75,
+            1763,
+            1300,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "ticker",
+          "box": [
+            75,
+            1785,
+            1300,
+            135
+          ],
+          "items": [
+            "<strong>GOOGLE</strong> OPENS GEMINI TO <strong>OPENAI</strong> AND ANTHROPIC MODELS",
+            "<strong>NSCALE</strong> PAUSES $45B <strong>ANTHROPIC</strong> DATA CENTER PROJECT",
+            "<strong>OPENAI</strong> INTRODUCES NEW SAFETY MEASURES TO PREVENT VIOLENCE",
+            "<strong>RIVIAN</strong> UNVEILS ROBOTAXI FOR UBER'S RIDESHARE NETWORK"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Matcha and Delta Paper",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/15ba21bf-d8c5-4d83-b837-5324bd655e06/wrapped20_page2.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "rule",
+          "box": [
+            62,
+            40,
+            1320,
+            4
+          ],
+          "style": "dotted",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [
+            312,
+            62,
+            805,
+            75
+          ],
+          "text": "CORGI CAFE INTRODUCES A NEW MATCHA",
+          "font": "poster",
+          "align": "center",
+          "size": 70
+        },
+        {
+          "type": "rule",
+          "box": [
+            62,
+            148,
+            1320,
+            4
+          ],
+          "style": "dotted",
+          "dir": "h"
+        },
+        {
+          "type": "image",
+          "box": [
+            142,
+            202,
+            530,
+            662
+          ],
+          "crop": [
+            142,
+            202,
+            530,
+            662
+          ],
+          "alt": "A corgi beside a hand holding an iced matcha drink, with newspapers behind and the poster words \"PAWS. IT'S HERE.\""
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            782,
+            182,
+            550,
+            110
+          ],
+          "text": "A NEW MATCHA CHAPTER AT CORGI CAFE",
+          "font": "serif-bold",
+          "align": "center",
+          "size": 40
+        },
+        {
+          "type": "text",
+          "box": [
+            770,
+            367,
+            597,
+            458
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 27,
+          "html": "<p>Corgi Cafe is introducing a fresh matcha lineup, bringing a new set of drinks to the menu just in time for the season.</p><p>From classic matcha favorites to new café creations, the launch is all about giving our community more ways to enjoy something bright, smooth, and energizing.</p><p>We're excited to share the new menu with our regulars and new visitors alike and to keep creating moments that bring great drinks and great people together.</p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            62,
+            915,
+            1295,
+            4
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "image",
+          "box": [
+            45,
+            950,
+            205,
+            180
+          ],
+          "crop": [
+            45,
+            950,
+            205,
+            180
+          ],
+          "alt": "Winged corgi illustration flying right.",
+          "decorative": true
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [
+            325,
+            980,
+            188,
+            132
+          ],
+          "text": "GET INSURED WITH US",
+          "font": "poster",
+          "align": "center",
+          "size": 48
+        },
+        {
+          "type": "image",
+          "box": [
+            555,
+            980,
+            270,
+            125
+          ],
+          "crop": [
+            555,
+            980,
+            270,
+            125
+          ],
+          "alt": "Hand-drawn looping arrow pointing right to the QR code.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            885,
+            957,
+            158,
+            160
+          ],
+          "crop": [
+            885,
+            957,
+            158,
+            160
+          ],
+          "alt": "QR code for Corgi insurance."
+        },
+        {
+          "type": "image",
+          "box": [
+            1125,
+            945,
+            208,
+            185
+          ],
+          "crop": [
+            1125,
+            945,
+            208,
+            185
+          ],
+          "alt": "Winged corgi illustration flying left.",
+          "decorative": true
+        },
+        {
+          "type": "rule",
+          "box": [
+            62,
+            1172,
+            1295,
+            4
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            150,
+            1215,
+            455,
+            40
+          ],
+          "text": "The Family Behind Our Pages",
+          "font": "serif-bold",
+          "align": "center",
+          "size": 34
+        },
+        {
+          "type": "text",
+          "box": [
+            118,
+            1318,
+            565,
+            537
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 23,
+          "html": "<p>Meet Delta Paper, the family-owned business behind the paper you're holding.</p><p>Since 1972, this third-generation family business has grown into one of North America's largest paper converters, specializing in industrial packaging, food service papers, and custom-printed paper products. With over 50 years of experience and a commitment to sustainability, quality, and customer service, they're a trusted partner for businesses of all sizes.</p><p>A special shoutout to Delta Paper for helping bring the Corgi Times to life every month. If your business is looking for reliable paper or custom packaging solutions, we highly recommend checking them out.</p>"
+        },
+        {
+          "type": "image",
+          "box": [
+            750,
+            1225,
+            590,
+            590
+          ],
+          "crop": [
+            750,
+            1225,
+            590,
+            590
+          ],
+          "alt": "Three men standing together in a paper warehouse in front of large paper rolls."
+        },
+        {
+          "type": "text",
+          "box": [
+            870,
+            1828,
+            350,
+            35
+          ],
+          "font": "serif-bold",
+          "align": "center",
+          "size": 24,
+          "html": "<p><strong>Learn more at deltapaper.com.</strong></p>"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Corgi Cafe drinks",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/9024220f-e896-4717-b476-e3a99b313d39/wrapped20_page3.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "box": [
+            262,
+            125,
+            890,
+            120
+          ],
+          "crop": [
+            262,
+            125,
+            890,
+            120
+          ],
+          "alt": "Corgi Times blackletter logo flanked by two corgi silhouettes.",
+          "decorative": true
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            655,
+            268,
+            165,
+            30
+          ],
+          "text": "PRESENTS",
+          "font": "spur",
+          "align": "center",
+          "size": 26
+        },
+        {
+          "type": "image",
+          "box": [
+            180,
+            450,
+            160,
+            232
+          ],
+          "crop": [
+            180,
+            450,
+            160,
+            232
+          ],
+          "alt": "Blue smoothie in a clear cup with a TensorWave label."
+        },
+        {
+          "type": "list",
+          "box": [
+            95,
+            694,
+            330,
+            95
+          ],
+          "items": [
+            {
+              "label": "The Next Wave",
+              "value": "$14",
+              "badge": "By TensorWave",
+              "detail": "Blue spirulina, banana, coconut, almond butter & protein"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            530,
+            450,
+            150,
+            232
+          ],
+          "crop": [
+            530,
+            450,
+            150,
+            232
+          ],
+          "alt": "Berry smoothie in a clear cup with a Clerk label."
+        },
+        {
+          "type": "list",
+          "box": [
+            445,
+            694,
+            320,
+            95
+          ],
+          "items": [
+            {
+              "label": "Refresh Token",
+              "value": "$14",
+              "badge": "By Clerk",
+              "detail": "Blueberry, blackberry, coconut water & vanilla protein"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            825,
+            460,
+            155,
+            222
+          ],
+          "crop": [
+            825,
+            460,
+            155,
+            222
+          ],
+          "alt": "Iced coffee in a cup with a ZeroClick sleeve."
+        },
+        {
+          "type": "list",
+          "box": [
+            775,
+            694,
+            255,
+            70
+          ],
+          "items": [
+            {
+              "label": "The Zero Click",
+              "value": "$6.50",
+              "badge": "By ZeroClick",
+              "detail": "Double espresso & coconut water"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            1125,
+            485,
+            140,
+            205
+          ],
+          "crop": [
+            1125,
+            485,
+            140,
+            205
+          ],
+          "alt": "Layered lavender matcha latte in a cup with a VioletX label."
+        },
+        {
+          "type": "list",
+          "box": [
+            1095,
+            694,
+            200,
+            70
+          ],
+          "items": [
+            {
+              "label": "SECUR-I-TEA",
+              "value": "$7.50",
+              "badge": "By VioletX",
+              "detail": "Lavender matcha latte"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            170,
+            822,
+            160,
+            236
+          ],
+          "crop": [
+            170,
+            822,
+            160,
+            236
+          ],
+          "alt": "Iced coffee float in a clear cup with a Niural AI sleeve reading \"Run payroll. Earn on the float.\""
+        },
+        {
+          "type": "list",
+          "box": [
+            95,
+            1062,
+            340,
+            100
+          ],
+          "items": [
+            {
+              "label": "The Niural AI Payroll Float",
+              "value": "$7",
+              "badge": "By Niural AI",
+              "detail": "Iced espresso, whole milk, French vanilla & cold foam"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            495,
+            820,
+            180,
+            222
+          ],
+          "crop": [
+            495,
+            820,
+            180,
+            222
+          ],
+          "alt": "Spiced latte in a glass mug with an Autumn label reading \"Good people are always in season\"."
+        },
+        {
+          "type": "list",
+          "box": [
+            470,
+            1062,
+            270,
+            100
+          ],
+          "items": [
+            {
+              "label": "Autumn Spice Latte",
+              "value": "$6.50",
+              "badge": "By Autumn",
+              "detail": "Espresso, oat milk, pumpkin spice"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            845,
+            842,
+            135,
+            212
+          ],
+          "crop": [
+            845,
+            842,
+            135,
+            212
+          ],
+          "alt": "Iced cold brew in a cup with a Daytona sleeve."
+        },
+        {
+          "type": "list",
+          "box": [
+            810,
+            1062,
+            215,
+            70
+          ],
+          "items": [
+            {
+              "label": "Brew Daytona",
+              "value": "$6.50",
+              "badge": "By Daytona",
+              "detail": "Cold brew & coconut water"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            1130,
+            830,
+            180,
+            215
+          ],
+          "crop": [
+            1130,
+            830,
+            180,
+            215
+          ],
+          "alt": "Cortado in a glass mug with a CoreWeave sleeve."
+        },
+        {
+          "type": "list",
+          "box": [
+            1110,
+            1062,
+            175,
+            100
+          ],
+          "items": [
+            {
+              "label": "Coretado",
+              "value": "$5.50",
+              "badge": "By CoreWeave",
+              "detail": "Espresso, steamed milk"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            160,
+            1244,
+            175,
+            235
+          ],
+          "crop": [
+            160,
+            1244,
+            175,
+            235
+          ],
+          "alt": "Banana date matcha in a clear cup with a Capy label."
+        },
+        {
+          "type": "list",
+          "box": [
+            125,
+            1487,
+            255,
+            80
+          ],
+          "items": [
+            {
+              "label": "Capy Matcha",
+              "value": "$8",
+              "badge": "By Capy",
+              "detail": "Matcha, banana, dates & milk"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            490,
+            1244,
+            150,
+            235
+          ],
+          "crop": [
+            490,
+            1244,
+            150,
+            235
+          ],
+          "alt": "Iced cold brew with blue foam in a cup with a HackerRank sleeve reading \"We've changed.\""
+        },
+        {
+          "type": "list",
+          "box": [
+            410,
+            1487,
+            310,
+            80
+          ],
+          "items": [
+            {
+              "label": "Chakra",
+              "value": "$7",
+              "badge": "By HackerRank",
+              "detail": "Cold brew with blue spirulina milk foam"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            815,
+            1252,
+            170,
+            232
+          ],
+          "crop": [
+            815,
+            1252,
+            170,
+            232
+          ],
+          "alt": "Green smoothie in a cup with a MongoDB sleeve."
+        },
+        {
+          "type": "list",
+          "box": [
+            790,
+            1490,
+            240,
+            85
+          ],
+          "items": [
+            {
+              "label": "MongoDB Greens",
+              "value": "$14.5",
+              "badge": "By MongoDB",
+              "detail": "pineapple, mango, apple, fresh spinach, coconut water, collagen peptides, spirulina, dates"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            1125,
+            1225,
+            185,
+            240
+          ],
+          "crop": [
+            1125,
+            1225,
+            185,
+            240
+          ],
+          "alt": "A pack of stroopwafels in a Wafer-branded bag."
+        },
+        {
+          "type": "list",
+          "box": [
+            1095,
+            1492,
+            210,
+            75
+          ],
+          "items": [
+            {
+              "label": "The Golden Token",
+              "value": "3 for $4.5",
+              "badge": "By Wafer",
+              "detail": "three stroopwafels"
+            }
+          ]
+        },
+        {
+          "type": "rule",
+          "box": [
+            56,
+            1669,
+            1288,
+            4
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [
+            652,
+            1693,
+            427,
+            24
+          ],
+          "text": "Special thanks to all our Corgi Cafe partners!",
+          "font": "serif-bold",
+          "align": "center",
+          "size": 22
+        },
+        {
+          "type": "text",
+          "box": [
+            80,
+            1772,
+            242,
+            45
+          ],
+          "font": "spur",
+          "align": "center",
+          "size": 20,
+          "html": "<p><strong>CORGI TIMES STAFF:</strong><br>EMILY WONG</p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            410,
+            1729,
+            4,
+            152
+          ],
+          "style": "dots-end",
+          "dir": "v"
+        },
+        {
+          "type": "image",
+          "box": [
+            465,
+            1762,
+            845,
+            88
+          ],
+          "crop": [
+            465,
+            1762,
+            845,
+            88
+          ],
+          "alt": "Partner logos: Daytona, arize, capy, MongoDB, ZeroClick, VioletX, clerk, Autumn, CoreWeave, Niural AI, HackerRank, TensorWave, wafer."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Corgi Community",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/eb134f88-8ca6-4ca0-975a-054a45eedd35/wrapped20_page4.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "box": [
+            256,
+            102,
+            901,
+            124
+          ],
+          "crop": [
+            256,
+            102,
+            901,
+            124
+          ],
+          "alt": "Corgi Times blackletter logo flanked by two corgi silhouettes.",
+          "decorative": true
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [
+            141,
+            309,
+            1172,
+            186
+          ],
+          "text": "CORGI COMMUNITY",
+          "font": "poster",
+          "align": "center",
+          "size": 180
+        },
+        {
+          "type": "rule",
+          "box": [
+            110,
+            575,
+            1204,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            251,
+            619,
+            299,
+            44
+          ],
+          "text": "Cookies & Cocoa",
+          "font": "serif-bold",
+          "align": "center",
+          "size": 36
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            855,
+            619,
+            301,
+            44
+          ],
+          "text": "Canva Demo Day",
+          "font": "serif-bold",
+          "align": "center",
+          "size": 36
+        },
+        {
+          "type": "image",
+          "box": [
+            110,
+            707,
+            285,
+            217
+          ],
+          "crop": [
+            110,
+            707,
+            285,
+            217
+          ],
+          "alt": "Table of decorated cookies, cocoa cups and a sign."
+        },
+        {
+          "type": "image",
+          "box": [
+            403,
+            707,
+            288,
+            217
+          ],
+          "crop": [
+            403,
+            707,
+            288,
+            217
+          ],
+          "alt": "Three people seated at a table with cookies and drinks against a brick wall."
+        },
+        {
+          "type": "image",
+          "box": [
+            716,
+            707,
+            286,
+            205
+          ],
+          "crop": [
+            716,
+            707,
+            286,
+            205
+          ],
+          "alt": "Two corgis on a sidewalk beside a toy rubber duck."
+        },
+        {
+          "type": "image",
+          "box": [
+            1016,
+            703,
+            276,
+            209
+          ],
+          "crop": [
+            1016,
+            703,
+            276,
+            209
+          ],
+          "alt": "A presenter at a screen showing a calendar app while an audience member watches."
+        },
+        {
+          "type": "image",
+          "box": [
+            102,
+            945,
+            288,
+            200
+          ],
+          "crop": [
+            102,
+            945,
+            288,
+            200
+          ],
+          "alt": "Two women taking a selfie holding plates of decorated cookies."
+        },
+        {
+          "type": "image",
+          "box": [
+            403,
+            945,
+            288,
+            200
+          ],
+          "crop": [
+            403,
+            945,
+            288,
+            200
+          ],
+          "alt": "Close-up of hands decorating a cookie on a paper plate."
+        },
+        {
+          "type": "image",
+          "box": [
+            707,
+            937,
+            288,
+            216
+          ],
+          "crop": [
+            707,
+            937,
+            288,
+            216
+          ],
+          "alt": "A crowded room of people mingling at the demo day."
+        },
+        {
+          "type": "image",
+          "box": [
+            1016,
+            933,
+            279,
+            212
+          ],
+          "crop": [
+            1016,
+            933,
+            279,
+            212
+          ],
+          "alt": "A smiling man holding a cup at the event."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            270,
+            1170,
+            295,
+            76
+          ],
+          "text": "Dogpatch Community Clean Up",
+          "font": "serif-bold",
+          "align": "center",
+          "size": 30
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            839,
+            1170,
+            328,
+            67
+          ],
+          "text": "Durable AI Demo Night w/ Temporal and Corgi",
+          "font": "serif-bold",
+          "align": "center",
+          "size": 26
+        },
+        {
+          "type": "image",
+          "box": [
+            102,
+            1255,
+            288,
+            239
+          ],
+          "crop": [
+            102,
+            1255,
+            288,
+            239
+          ],
+          "alt": "Volunteers walking a sidewalk with litter pickers."
+        },
+        {
+          "type": "image",
+          "box": [
+            403,
+            1251,
+            288,
+            237
+          ],
+          "crop": [
+            403,
+            1251,
+            288,
+            237
+          ],
+          "alt": "A group of volunteers gathered outside with bags and gear."
+        },
+        {
+          "type": "image",
+          "box": [
+            707,
+            1248,
+            309,
+            237
+          ],
+          "crop": [
+            707,
+            1248,
+            309,
+            237
+          ],
+          "alt": "A dark room with a projected presentation slide and a neon corgi sign."
+        },
+        {
+          "type": "image",
+          "box": [
+            1023,
+            1248,
+            286,
+            237
+          ],
+          "crop": [
+            1023,
+            1248,
+            286,
+            237
+          ],
+          "alt": "A speaker presenting beside a screen to a seated audience."
+        },
+        {
+          "type": "image",
+          "box": [
+            101,
+            1511,
+            290,
+            200
+          ],
+          "crop": [
+            101,
+            1511,
+            290,
+            200
+          ],
+          "alt": "Volunteers sorting supplies on a table outdoors."
+        },
+        {
+          "type": "image",
+          "box": [
+            406,
+            1511,
+            288,
+            200
+          ],
+          "crop": [
+            406,
+            1511,
+            288,
+            200
+          ],
+          "alt": "Two volunteers on a street holding bags of collected litter."
+        },
+        {
+          "type": "image",
+          "box": [
+            707,
+            1511,
+            309,
+            203
+          ],
+          "crop": [
+            707,
+            1511,
+            309,
+            203
+          ],
+          "alt": "Audience watching a presentation on a screen under a neon corgi sign."
+        },
+        {
+          "type": "image",
+          "box": [
+            1023,
+            1511,
+            286,
+            203
+          ],
+          "crop": [
+            1023,
+            1511,
+            286,
+            203
+          ],
+          "alt": "A table lined with snacks and drinks at the event."
+        },
+        {
+          "type": "text",
+          "box": [
+            256,
+            1737,
+            969,
+            30
+          ],
+          "font": "sans-italic",
+          "align": "center",
+          "size": 25,
+          "html": "<p>We've had so many amazing events so far and can't wait to see our community grow!</p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            106,
+            1792,
+            1198,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "text",
+          "box": [
+            504,
+            1829,
+            454,
+            53
+          ],
+          "font": "display",
+          "align": "center",
+          "size": 24,
+          "html": "<p><strong>Want to sponsor the Corgi Times?<br>contact us at eggmily@corgi.com</strong></p>"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Corgi Wrapped 2026",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/9f5b29c6-3ea6-4f3f-b29b-ba15bbebf3f7/wrapped20_page5.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "rule",
+          "box": [
+            102,
+            56,
+            1209,
+            4
+          ],
+          "style": "solid",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [
+            138,
+            88,
+            755,
+            239
+          ],
+          "text": "CORGI WRAPPED",
+          "font": "display",
+          "align": "left",
+          "size": 120
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [
+            707,
+            115,
+            171,
+            80
+          ],
+          "text": "2026",
+          "font": "script",
+          "align": "left",
+          "size": 60
+        },
+        {
+          "type": "image",
+          "box": [
+            946,
+            133,
+            327,
+            272
+          ],
+          "crop": [
+            946,
+            133,
+            327,
+            272
+          ],
+          "alt": "Illustrated corgi flying with a red cape.",
+          "decorative": true
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            141,
+            348,
+            456,
+            50
+          ],
+          "text": "Your year in events.",
+          "font": "serif-bold",
+          "align": "left",
+          "size": 44
+        },
+        {
+          "type": "text",
+          "box": [
+            141,
+            403,
+            834,
+            30
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 27,
+          "html": "<p>188 events. 3 new cafes. One very busy dog. Let's look back.</p>"
+        },
+        {
+          "type": "text",
+          "box": [
+            138,
+            445,
+            746,
+            41
+          ],
+          "font": "serif",
+          "align": "center",
+          "size": 20,
+          "html": "<p>Corgi HQ · Corgi Cafe · SF · NYC · Helsinki · London</p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            102,
+            510,
+            1209,
+            4
+          ],
+          "style": "solid",
+          "dir": "h"
+        },
+        {
+          "type": "stats",
+          "box": [
+            102,
+            539,
+            1209,
+            265
+          ],
+          "items": [
+            {
+              "value": "188",
+              "label": "EVENTS SINCE MARCH 28"
+            },
+            {
+              "value": "35",
+              "label": "EVENTS IN OCTOBER",
+              "detail": "Our busiest month (thanks, Tech Week)"
+            },
+            {
+              "value": "3",
+              "label": "NEW CAFES",
+              "detail": "NYC, Dogpatch & Church Street"
+            },
+            {
+              "value": "1",
+              "label": "SLUSH POP-UP",
+              "detail": "in Helsinki"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            117,
+            845,
+            276,
+            39
+          ],
+          "text": "THE EVENT MIX",
+          "font": "serif-bold",
+          "align": "left",
+          "size": 34
+        },
+        {
+          "type": "text",
+          "box": [
+            465,
+            827,
+            794,
+            62
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 23,
+          "html": "<p><strong>84</strong> Socials &amp; Dinners · <strong>47</strong> Activities · <strong>27</strong> Builds &amp; Cowork Sessions · <strong>22</strong> Panels &amp; Talks · <strong>8</strong> Pitch &amp; Demo Nights</p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            102,
+            915,
+            1209,
+            4
+          ],
+          "style": "solid",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            117,
+            945,
+            523,
+            37
+          ],
+          "text": "TOP “HOST WITH US” PARTNERS",
+          "font": "serif-bold",
+          "align": "left",
+          "size": 32
+        },
+        {
+          "type": "text",
+          "box": [
+            117,
+            990,
+            369,
+            23
+          ],
+          "font": "sans-italic",
+          "align": "left",
+          "size": 19,
+          "html": "<p><em>These friends kept coming back.</em></p>"
+        },
+        {
+          "type": "list",
+          "box": [
+            117,
+            1025,
+            537,
+            226
+          ],
+          "items": [
+            {
+              "label": "Deel",
+              "value": "4 events"
+            },
+            {
+              "label": "Merge",
+              "value": "3 events"
+            },
+            {
+              "label": "Supabase",
+              "value": "3 events"
+            },
+            {
+              "label": "Daytona",
+              "value": "3 events in SF and London"
+            },
+            {
+              "label": "Raisi",
+              "value": "3 events"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "box": [
+            117,
+            1264,
+            537,
+            62
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 21,
+          "html": "<p><strong>Also:</strong> Lovable  Temporal · Persona · Mercury · Eragon · Codex · AWS</p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            683,
+            945,
+            4,
+            377
+          ],
+          "style": "solid",
+          "dir": "v"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            721,
+            942,
+            378,
+            41
+          ],
+          "text": "THE CORGI AWARDS",
+          "font": "serif-bold",
+          "align": "left",
+          "size": 34
+        },
+        {
+          "type": "list",
+          "box": [
+            724,
+            998,
+            598,
+            325
+          ],
+          "items": [
+            {
+              "label": "Most Activities",
+              "detail": "Go carting to Padel.",
+              "value": "Base44"
+            },
+            {
+              "label": "Most Panels",
+              "detail": "Growing Pains ×2 and the Built to Grow workshop.",
+              "value": "Deel"
+            },
+            {
+              "label": "Most Builds",
+              "detail": "3 late-night C.H.I.P Sessions.",
+              "value": "TensorWave"
+            },
+            {
+              "label": "Favorite Crowd",
+              "detail": "11 events, from laser tag to kayaking.",
+              "value": "YC founders"
+            }
+          ]
+        },
+        {
+          "type": "rule",
+          "box": [
+            102,
+            1355,
+            1209,
+            4
+          ],
+          "style": "solid",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            117,
+            1375,
+            410,
+            39
+          ],
+          "text": "THE BIGGEST CROWDS",
+          "font": "serif-bold",
+          "align": "left",
+          "size": 34
+        },
+        {
+          "type": "stats",
+          "box": [
+            117,
+            1428,
+            1195,
+            216
+          ],
+          "items": [
+            {
+              "value": "656",
+              "label": "RSVPs",
+              "detail": "Software Factories Night with CopilotKit. <em>+ 273 on the waitlist</em>"
+            },
+            {
+              "value": "1 in 10",
+              "label": "Got In",
+              "detail": "Builders Breakfast with Comet. <em>Our hardest ticket.</em>"
+            },
+            {
+              "value": "800+",
+              "label": "Builders",
+              "detail": "YC Startup School with Merge, Vercel, Supabase & Photon."
+            },
+            {
+              "value": "298",
+              "label": "Guests",
+              "detail": "A sold-out Growing Pains with Deel."
+            },
+            {
+              "value": "281",
+              "label": "Approved",
+              "detail": "Early Drinks for Early Builders in Helsinki. <em>+ 156 waitlisted</em>"
+            }
+          ]
+        },
+        {
+          "type": "rule",
+          "box": [
+            102,
+            1680,
+            1209,
+            4
+          ],
+          "style": "solid",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            117,
+            1723,
+            569,
+            62
+          ],
+          "text": "SEE YOU IN 2027.",
+          "font": "display",
+          "align": "left",
+          "size": 60
+        },
+        {
+          "type": "text",
+          "box": [
+            117,
+            1793,
+            528,
+            53
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 21,
+          "html": "<p>To every partner, speaker, barista and guest: <strong>thank you for 188 nights (and mornings) at Corgi.</strong></p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            689,
+            1705,
+            4,
+            150
+          ],
+          "style": "solid",
+          "dir": "v"
+        },
+        {
+          "type": "text",
+          "box": [
+            721,
+            1755,
+            300,
+            75
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 22,
+          "html": "<p><strong>Want to host with us?</strong><br>corgi-events.vercel.app/events</p>"
+        },
+        {
+          "type": "image",
+          "box": [
+            1028,
+            1652,
+            289,
+            225
+          ],
+          "crop": [
+            1028,
+            1652,
+            289,
+            225
+          ],
+          "alt": "Illustrated corgi wearing glasses typing on a laptop.",
+          "decorative": true
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "Corgi Cafe menu",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/30573c04-6d4d-4deb-b392-a503639a3cbe/wrapped20_page6.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "insert-card",
+      "blocks": [
+        {
+          "type": "rule",
+          "box": [
+            57,
+            56,
+            1295,
+            4
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [
+            601,
+            71,
+            187,
+            97
+          ],
+          "text": "MENU",
+          "font": "poster",
+          "align": "center",
+          "size": 96
+        },
+        {
+          "type": "rule",
+          "box": [
+            57,
+            180,
+            1295,
+            4
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "image",
+          "box": [
+            44,
+            265,
+            551,
+            530
+          ],
+          "crop": [
+            44,
+            265,
+            551,
+            530
+          ],
+          "alt": "Line drawing of the Corgi Cafe on a street corner, sign reading \"Corgi Cafe, Open 24/7\", with two Grand Opening sandwich boards.",
+          "decorative": true
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            1073,
+            265,
+            258,
+            57
+          ],
+          "text": "COFFEE",
+          "font": "display",
+          "align": "right",
+          "size": 60
+        },
+        {
+          "type": "list",
+          "box": [
+            631,
+            327,
+            703,
+            235
+          ],
+          "items": [
+            {
+              "value": "$6.50 - 7.30",
+              "label": "Mocha"
+            },
+            {
+              "value": "$5.00 - 5.80",
+              "label": "Americano"
+            },
+            {
+              "value": "$6.00 - 6.80",
+              "label": "Latte"
+            },
+            {
+              "value": "$5.50",
+              "label": "Cappuccino"
+            },
+            {
+              "value": "$4.00 - 4.80",
+              "label": "Drip Coffee"
+            },
+            {
+              "value": "$5.00 - 5.75",
+              "label": "Cafe au Lait"
+            },
+            {
+              "value": "$3.25",
+              "label": "Espresso"
+            },
+            {
+              "value": "$5.50 - 6.50",
+              "label": "Cold Brew"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            1081,
+            587,
+            244,
+            58
+          ],
+          "text": "DRINKS",
+          "font": "display",
+          "align": "right",
+          "size": 60
+        },
+        {
+          "type": "list",
+          "box": [
+            622,
+            654,
+            703,
+            120
+          ],
+          "items": [
+            {
+              "value": "$5.00 - 5.30",
+              "label": "Tea"
+            },
+            {
+              "value": "$2.50 - 3.50",
+              "label": "Milk"
+            },
+            {
+              "value": "$5.00 - 5.75",
+              "label": "Hot Chocolate"
+            },
+            {
+              "value": "$5.30 - 6.00",
+              "label": "Chai Latte"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            459,
+            906,
+            239,
+            57
+          ],
+          "text": "SNACKS",
+          "font": "display",
+          "align": "right",
+          "size": 60
+        },
+        {
+          "type": "list",
+          "box": [
+            58,
+            972,
+            644,
+            424
+          ],
+          "items": [
+            {
+              "value": "$5.25",
+              "label": "Chocolate Croissant"
+            },
+            {
+              "value": "$4.50",
+              "label": "Gingersnap Cookie"
+            },
+            {
+              "value": "$5.00",
+              "label": "Butter Croissant"
+            },
+            {
+              "value": "$5.00",
+              "label": "Brownie (GF)"
+            },
+            {
+              "value": "$3.00",
+              "label": "Uncrustables"
+            },
+            {
+              "value": "$3.49",
+              "label": "Bangers Chips"
+            },
+            {
+              "value": "$6.25",
+              "label": "Ube Croissant"
+            },
+            {
+              "value": "$6.25",
+              "label": "Savory Pull Apart"
+            },
+            {
+              "value": "$6.25",
+              "label": "Pistachio Berry Twice Bake"
+            },
+            {
+              "value": "$6.25",
+              "label": "Chocolate Hazelnut Twice Bake"
+            },
+            {
+              "value": "$4.50",
+              "label": "Blueberry Danish"
+            },
+            {
+              "value": "$4.50",
+              "label": "Brown Butter Chip Cookie"
+            },
+            {
+              "value": "$4.99",
+              "label": "Shin Ramyun (Spicy)"
+            },
+            {
+              "value": "$5.99",
+              "label": "Shin Black (Premium)"
+            },
+            {
+              "value": "$3.99",
+              "label": "Chobani Greek Yogurt"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            728,
+            880,
+            632,
+            543
+          ],
+          "crop": [
+            728,
+            880,
+            632,
+            543
+          ],
+          "alt": "Line drawing of the Corgi Cafe storefront with a \"Corgi Cafe Grand Opening!\" banner and outdoor tables.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            71,
+            1516,
+            239,
+            251
+          ],
+          "crop": [
+            71,
+            1516,
+            239,
+            251
+          ],
+          "alt": "Illustrated corgi hugging a croissant.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            398,
+            1520,
+            221,
+            247
+          ],
+          "crop": [
+            398,
+            1520,
+            221,
+            247
+          ],
+          "alt": "Illustrated corgi holding a coffee cup.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            751,
+            1520,
+            239,
+            247
+          ],
+          "crop": [
+            751,
+            1520,
+            239,
+            247
+          ],
+          "alt": "Illustrated corgi holding a chocolate chip cookie.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            1087,
+            1520,
+            239,
+            247
+          ],
+          "crop": [
+            1087,
+            1520,
+            239,
+            247
+          ],
+          "alt": "Illustrated corgi holding an iced drink.",
+          "decorative": true
+        },
+        {
+          "type": "text",
+          "box": [
+            433,
+            1829,
+            530,
+            71
+          ],
+          "font": "serif",
+          "align": "center",
+          "size": 21,
+          "html": "<p><em>Write us a Yelp or Google review and get 20% off any item!</em></p><p><em>Want to be on the Corgi Times? Email eggmily@corgi.com</em></p>"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Puzzles",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/c7bf888d-0391-4ec3-863e-ffa65f34cd6a/wrapped20_page7.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "insert-pullout",
+      "blocks": [
+        {
+          "type": "image",
+          "box": [
+            292,
+            124,
+            839,
+            111
+          ],
+          "crop": [
+            292,
+            124,
+            839,
+            111
+          ],
+          "alt": "Corgi Times blackletter logo flanked by two corgi silhouettes.",
+          "decorative": true
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [
+            645,
+            247,
+            129,
+            21
+          ],
+          "text": "PRESENTS:",
+          "font": "spur",
+          "align": "center",
+          "size": 20
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            106,
+            327,
+            283,
+            71
+          ],
+          "text": "Word Scramble",
+          "font": "poster",
+          "align": "left",
+          "size": 64
+        },
+        {
+          "type": "puzzle",
+          "kind": "scramble",
+          "box": [
+            76,
+            419,
+            431,
+            306
+          ],
+          "title": "Word Scramble",
+          "intro": "The stockings are hung, the cocoa is warm, and Christmas is just around the corner. Unscramble these festive words inspired by the magic of the holiday season.",
+          "items": [
+            {
+              "hint": "The sweet, spirced cookie that comes to life with icing and a little imagination.",
+              "prompt": "REGDINBERAG",
+              "answer": "GINGERBREAD"
+            },
+            {
+              "hint": "Santa's trusty companions who guide his sleigh through the night.",
+              "prompt": "DEINRERE",
+              "answer": "REINDEER"
+            },
+            {
+              "hint": "The festive decorations that bring a Christmas tree to life.",
+              "prompt": "TROMNANES",
+              "answer": "ORNAMENTS"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            712,
+            327,
+            645,
+            53
+          ],
+          "text": "The Corgi “CHRISTMAS CHEER” Cryptogram",
+          "font": "poster",
+          "align": "center",
+          "size": 50
+        },
+        {
+          "type": "puzzle",
+          "kind": "cryptogram",
+          "box": [
+            562,
+            419,
+            811,
+            267
+          ],
+          "title": "The Corgi “CHRISTMAS CHEER” Cryptogram",
+          "intro": "Twinkling lights, cozy cocoa, and holiday cheer. Crack the code to reveal a festive Christmas message.",
+          "cipher": "\"ZNL LBHE QNLF OR ZREEL NAQ OEVTUG\"",
+          "clues": "Hint: O = B, G = T, F = S, A = N, L = Y, Z = M, T = G, E = R, Q = D, V = I, N = A, H = U, B = O, U = H, R = E. Difficulty: North Pole Level",
+          "solution": "MAY YOUR DAYS BE MERRY AND BRIGHT"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            136,
+            777,
+            256,
+            92
+          ],
+          "text": "THE \" XMAS \" WORD LADDER",
+          "font": "poster",
+          "align": "center",
+          "size": 44
+        },
+        {
+          "type": "puzzle",
+          "kind": "ladder",
+          "box": [
+            76,
+            889,
+            366,
+            270
+          ],
+          "title": "THE \" XMAS \" WORD LADDER",
+          "intro": "From a snowy winter day to the sound of Christmas cheer! Change one letter at a time. Every step must be a valid 4-letter English word.",
+          "items": [
+            {
+              "prompt": "SNOW",
+              "hint": "(Winter flurries)",
+              "answer": "SNOW"
+            },
+            {
+              "prompt": "______",
+              "hint": "(Opposite of fast)",
+              "answer": "SLOW"
+            },
+            {
+              "prompt": "______",
+              "hint": "(To display)",
+              "answer": "SHOW"
+            },
+            {
+              "prompt": "______",
+              "hint": "(To buy gifts)",
+              "answer": "SHOP"
+            },
+            {
+              "prompt": "STOP",
+              "hint": "(Santa's next visit)",
+              "answer": "STOP"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "box": [
+            497,
+            686,
+            159,
+            494
+          ],
+          "font": "poster",
+          "align": "center",
+          "size": 22,
+          "html": "<p><strong>BRING YOUR COMPLETED GAME TO THE REGISTER FOR 20% YOUR DRINK!</strong></p>"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            659,
+            733,
+            157,
+            44
+          ],
+          "text": "XMAS MAZE",
+          "font": "poster",
+          "align": "center",
+          "size": 42
+        },
+        {
+          "type": "text",
+          "box": [
+            657,
+            804,
+            159,
+            327
+          ],
+          "font": "serif",
+          "align": "center",
+          "size": 19,
+          "html": "<p><em>Find the Christmas Tree!</em></p><p><em>It's Christmas Eve, and Trudy is on her way to the tree.</em></p><p><em>Help her make her way through the holiday maze.</em></p>"
+        },
+        {
+          "type": "puzzle",
+          "kind": "maze",
+          "box": [
+            845,
+            716,
+            525,
+            486
+          ],
+          "crop": [
+            845,
+            716,
+            525,
+            486
+          ],
+          "alt": "A rectangular line maze with openings on the outer wall."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            292,
+            1207,
+            133,
+            51
+          ],
+          "text": "SUDOKU",
+          "font": "poster",
+          "align": "center",
+          "size": 50
+        },
+        {
+          "type": "puzzle",
+          "kind": "sudoku",
+          "box": [
+            92,
+            1276,
+            539,
+            544
+          ],
+          "grid": [
+            "...8...57",
+            ".1..453..",
+            "7...9.28.",
+            ".6...84.5",
+            "185......",
+            "37..6...8",
+            "...9..67.",
+            "..9....3.",
+            "...6..54."
+          ],
+          "solution": [
+            "496832157",
+            "218745396",
+            "753196284",
+            "962378415",
+            "185429763",
+            "374561928",
+            "531984672",
+            "649257831",
+            "827613549"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            990,
+            1263,
+            217,
+            48
+          ],
+          "text": "WORD SEARCH",
+          "font": "poster",
+          "align": "center",
+          "size": 46
+        },
+        {
+          "type": "puzzle",
+          "kind": "wordsearch",
+          "box": [
+            659,
+            1329,
+            702,
+            541
+          ],
+          "title": "Puzzle List:",
+          "grid": [
+            "CWGEOTELTSIMHEC",
+            "QTOASRRGHGIELSA",
+            "WUWNRTEGNHOFOSN",
+            "IZAYSZNIFRWNKID",
+            "EGYKDICENTMDLLY",
+            "TIEZKBXASDRORAC",
+            "DMLCCRMJCEEEUTA",
+            "TLOSGEWCABREENN",
+            "VTPHNYJCRHDPRAE",
+            "SMHTIOUCOOKIESL",
+            "FLTLGVIWLVUCTUF",
+            "RXRHCHRISTMASFO",
+            "MIOUWRHVKYYBHBZ",
+            "KMNICGSWKGUPMUO",
+            "EIEHXRRIXSNSMLH"
+          ],
+          "words": [
+            "CHRISTMAS",
+            "SANTA",
+            "REINDEER",
+            "PRESENTS",
+            "TREE",
+            "ORNAMENT",
+            "STOCKING",
+            "COOKIES",
+            "CANDY CANE",
+            "MISTLETOE",
+            "CAROLS",
+            "SNOW",
+            "ELF",
+            "SLEIGH",
+            "NORTH POLE"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "Bus route and careers",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/8d814f2c-8e48-4fd7-96ca-7c6ba20259dc/wrapped20_page8.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "insert-slip",
+      "blocks": [
+        {
+          "type": "rule",
+          "box": [
+            71,
+            139,
+            1246,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "image",
+          "box": [
+            71,
+            189,
+            601,
+            735
+          ],
+          "crop": [
+            71,
+            189,
+            601,
+            735
+          ],
+          "alt": "Rear of a Corgi-branded shuttle bus with a large corgi illustration on the back door and a QR code."
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [
+            712,
+            177,
+            596,
+            163
+          ],
+          "text": "BUS ROUTE",
+          "font": "poster",
+          "align": "center",
+          "size": 160
+        },
+        {
+          "type": "table",
+          "box": [
+            733,
+            362,
+            553,
+            562
+          ],
+          "caption": "Corgi Shuttle · Mon - Fri · Y Combinator → Corgi Cafe · Frequency: Every hour · Service: 7:30 AM - 12:00 AM · Rest: 1:30 - 3:30 PM",
+          "head": [
+            "Y COMBINATOR",
+            "CORGI CAFE"
+          ],
+          "rows": [
+            [
+              "7:30 AM",
+              "8:00 AM"
+            ],
+            [
+              "8:30 AM",
+              "9:00 AM"
+            ],
+            [
+              "9:30 AM",
+              "10:00 AM"
+            ],
+            [
+              "10:30 AM",
+              "11:00 AM"
+            ],
+            [
+              "11:30 AM",
+              "12:00 PM"
+            ],
+            [
+              "12:30 PM",
+              "1:00 PM"
+            ],
+            [
+              "Rest period: 1:30 PM - 3:30 PM",
+              ""
+            ],
+            [
+              "4:30 PM",
+              "5:00 PM"
+            ],
+            [
+              "5:30 PM",
+              "6:00 PM"
+            ],
+            [
+              "6:30 PM",
+              "7:00 PM"
+            ],
+            [
+              "7:30 PM",
+              "8:00 PM"
+            ],
+            [
+              "8:30 PM",
+              "9:00 PM"
+            ],
+            [
+              "9:30 PM",
+              "10:00 PM"
+            ],
+            [
+              "10:30 PM",
+              "11:00 PM"
+            ],
+            [
+              "11:30 PM",
+              "12:00 AM"
+            ]
+          ]
+        },
+        {
+          "type": "rule",
+          "box": [
+            80,
+            993,
+            1196,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            65,
+            1048,
+            492,
+            83
+          ],
+          "text": "Career Opportunities",
+          "font": "poster",
+          "align": "left",
+          "size": 80
+        },
+        {
+          "type": "list",
+          "box": [
+            58,
+            1170,
+            274,
+            527
+          ],
+          "title": "Software Engineering Roles",
+          "items": [
+            {
+              "label": "Frec",
+              "detail": "is hiring for a Frontend Engineer to build intuitive user interfaces."
+            },
+            {
+              "label": "Stand",
+              "detail": "is hiring for a Founding Full Stack Engineer to develop core platform features."
+            },
+            {
+              "label": "Clera",
+              "detail": "is hiring for a Security Researcher to identify system vulnerabilities."
+            },
+            {
+              "label": "Mercor",
+              "detail": "is hiring for a Member of Technical Staff to advance multimodal AI research."
+            },
+            {
+              "label": "Flow",
+              "detail": "is hiring for a Customer Engineer to support technical implementations."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "box": [
+            385,
+            1170,
+            273,
+            527
+          ],
+          "title": "GTM Roles",
+          "items": [
+            {
+              "label": "Factory",
+              "detail": "is hiring for an Account Executive to drive sales among digital-native businesses."
+            },
+            {
+              "label": "Cognition",
+              "detail": "is hiring for a Developer Field Marketer to grow developer engagement."
+            },
+            {
+              "label": "Sentry",
+              "detail": "is hiring for a Business Systems Analyst to optimize sales and marketing operations."
+            },
+            {
+              "label": "Within",
+              "detail": "is hiring for a VP of Marketing to lead marketing strategy and growth."
+            },
+            {
+              "label": "Roadrunner",
+              "detail": "is hiring for a Business Development Manager to expand business opportunities."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            783,
+            1090,
+            511,
+            689
+          ],
+          "crop": [
+            783,
+            1090,
+            511,
+            689
+          ],
+          "alt": "A bright office corridor with wood floors and exposed ducts, with an illustrated corgi holding a coffee mug overlaid at top right."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,937 @@
+{
+  "id": "london-2",
+  "edition": "london",
+  "number": 2,
+  "title": "EU Edition",
+  "date": "2026-11-07",
+  "motto": "Mind the gap. We'll cover it.",
+  "mascot": "Archie",
+  "address": "74 Great Eastern Street, London",
+  "notes": [
+    "Date printed on the cover as 07/11/26 (UK day/month order); read as 7 November 2026, which matches the letter's 'November issue'.",
+    "Edition label printed in the right ear box: 'PRINT ISSUE 2: EU EDITION'. Motto printed in the left ear box: 'MIND THE GAP. WE'LL COVER IT.'",
+    "Mascot confirmed as Archie: cover letter is headed 'From Archie's desk' and the comic is 'Archie and the Grand Tour of Europe'.",
+    "Original typo kept: 'Barcellona' (for Barcelona) on the map in the last cover comic panel.",
+    "Original typo kept: 's'il vous plait' printed without the circumflex (plaît) in the France comic panel.",
+    "Original spacing kept: the Plugged Founders description on page 6 begins with a leading space.",
+    "Ticker item 1 prints the company name as '22ONE'.",
+    "Page 5 speech bubble over the corgi photo is stored as the image caption; it is printed inside the photo, not below it.",
+    "Font \"sans\" (plain upright geometric sans) is used on pages 2 and 8 for the luma line, stats line and Made For You captions; SPEC lists no plain sans role, so the build needs one or a fallback.",
+    "Drinks menu cup sleeves and sponsor logos are artwork; their small printed taglines are kept in alt text only."
+  ],
+  "pages": [
+    {
+      "n": 1,
+      "name": "Cover",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/e9c75eb8-cc7e-4566-b057-e787d4bb1b87/london2_cover.jpg",
+      "size": [1440, 1920],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "masthead",
+          "variant": "cover",
+          "box": [98, 40, 1246, 270],
+          "website": "CORGI INSURANCE • WWW.CORGI.COM • CORGITIMES.SUBSTACK.COM",
+          "websiteBox": [295, 52, 858, 28],
+          "motto": "MIND THE GAP. WE'LL COVER IT.",
+          "mottoBox": [98, 129, 211, 101],
+          "editionLabel": "PRINT ISSUE 2: EU EDITION",
+          "editionLabelBox": [1152, 129, 190, 107],
+          "titleBox": [348, 129, 786, 107],
+          "dateline": "74 GREAT EASTERN STREET, LONDON, 07/11/26",
+          "datelineBox": [444, 283, 561, 26],
+          "rules": [[98, 94, 1246, 2], [98, 262, 1246, 2]]
+        },
+        {
+          "type": "image",
+          "box": [98, 326, 1233, 556],
+          "crop": [98, 326, 1233, 556],
+          "alt": "Five people sitting on a curved sofa in a bright office with large windows; four hold laptops showing maps of European countries, one holds a corgi on his lap."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [98, 918, 246, 36],
+          "text": "From Archie's desk",
+          "font": "script",
+          "align": "left",
+          "size": 30
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [126, 1043, 308, 180],
+          "text": "Corgi Is Coming to Europe",
+          "font": "display",
+          "align": "center",
+          "size": 60
+        },
+        {
+          "type": "text",
+          "box": [496, 926, 542, 346],
+          "font": "sans-italic",
+          "align": "left",
+          "size": 17,
+          "columns": 2,
+          "html": "<p>Hello, and welcome to the November issue of the Corgi Times, your inside update on the heartbeat of tech... soon to beat in six more countries. Corgi is expanding across Europe: Spain, Italy, Ireland, France, the Netherlands, and Germany. Country Launchers responsible for France and the Netherlands have already joined us this autumn and are on the ground, meeting founders, hiring, learning how each market works, and building a local presence from scratch.</p><p>Hiring is the first order of business. Each launcher is building a BDR team in every city they cover, and interviews are running now from Paris to Berlin. The rest of the year goes to groundwork: entities, approvals, partners, and people. We are getting ready to launch in early 2027 - not yet open for business in these markets! If you are building in Europe and want in early, come and find us.</p>"
+        },
+        {
+          "type": "image",
+          "box": [1084, 930, 244, 342],
+          "crop": [1084, 930, 244, 342],
+          "alt": "A man standing in a flat holding a corgi in a sling across his chest, one hand on a wheeled suitcase."
+        },
+        {
+          "type": "rule",
+          "box": [98, 1312, 1238, 8],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [156, 1358, 1136, 84],
+          "text": "ARCHIE AND THE GRAND TOUR OF EUROPE",
+          "font": "poster",
+          "align": "center",
+          "size": 100
+        },
+        {
+          "type": "comic",
+          "box": [112, 1476, 1208, 238],
+          "title": "Archie and the Grand Tour of Europe",
+          "panels": [
+            {
+              "label": "(DEPARTURES)",
+              "crop": [114, 1478, 196, 234],
+              "alt": "Cartoon corgi at St Pancras station with a suitcase, holding a ticket in its mouth.",
+              "dialogue": ["Six countries ahead!"]
+            },
+            {
+              "label": "(FRANCE)",
+              "crop": [316, 1478, 194, 234],
+              "alt": "Cartoon corgi at a Paris cafe table with a laptop and a croissant, the Eiffel Tower behind.",
+              "dialogue": ["Un flat white, s'il vous plait."]
+            },
+            {
+              "label": "(SPAIN)",
+              "crop": [516, 1478, 196, 234],
+              "alt": "Cartoon corgi lying on its back on a beach towel wearing sunglasses, palm trees and sea behind.",
+              "dialogue": ["He said he'd be back at four."]
+            },
+            {
+              "label": "(NETHERLANDS)",
+              "crop": [718, 1478, 196, 234],
+              "alt": "Cartoon corgi riding in a bicycle basket beside a canal lined with Dutch houses.",
+              "dialogue": ["Fastest onboarding yet."]
+            },
+            {
+              "label": "(ITALY)",
+              "crop": [920, 1478, 194, 234],
+              "alt": "Cartoon corgi at a cafe table looking down at a very small espresso cup.",
+              "dialogue": ["...that's it?"]
+            },
+            {
+              "label": "(GERMANY/IRELAND)",
+              "crop": [1120, 1478, 198, 234],
+              "alt": "Cartoon corgi seen from behind pointing at a wall map marked Amsterdam, Dublin, Paris, Barcellona and Milan, with a mug beside it.",
+              "dialogue": ["Still hiring. Bring friends."]
+            }
+          ]
+        },
+        {
+          "type": "rule",
+          "box": [98, 1746, 1238, 8],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "ticker",
+          "box": [98, 1778, 1234, 84],
+          "items": [
+            "<strong>22ONE</strong> HITS ~$400M VALUATION FOR POLICE AI",
+            "<strong>FRACTILE</strong> RAISES £577M SERIES C FOR AI CHIPS",
+            "<strong>UK BUDGET</strong> PLEDGES £600M AGAINST AI SECURITY THREATS",
+            "<strong>MISTRAL</strong> OPENS UP ITS 1-TRILLION-PARAMETER “LE CHONK”"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Corgi Community",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/7be8541e-e96c-418f-98ac-5ea563ff79a9/london2_page1.jpg",
+      "size": [1405, 1999],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "masthead",
+          "variant": "inside",
+          "box": [74, 120, 1252, 180],
+          "titleBox": [325, 158, 790, 105],
+          "rules": [[74, 125, 1252, 2], [74, 294, 1252, 2]]
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [160, 335, 1085, 176],
+          "text": "CORGI COMMUNITY",
+          "font": "poster",
+          "align": "center",
+          "size": 190
+        },
+        {
+          "type": "text",
+          "box": [222, 534, 956, 56],
+          "font": "sans",
+          "align": "center",
+          "size": 42,
+          "html": "<p>Stay updated on events: luma.com/corgilondon</p>"
+        },
+        {
+          "type": "rule",
+          "box": [78, 614, 1224, 8],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [84, 683, 545, 82],
+          "text": "YC Pitch Roast with Pally (YC S25)",
+          "font": "display",
+          "align": "left",
+          "size": 38
+        },
+        {
+          "type": "image",
+          "box": [84, 782, 606, 294],
+          "crop": [84, 782, 606, 294],
+          "alt": "Two overlapping photos: a man pointing at a screen titled YC Pitch Roast, and a crowded cafe audience watching."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [750, 685, 560, 82],
+          "text": "Google DeepMind x Corgi Hack",
+          "font": "display",
+          "align": "left",
+          "size": 38
+        },
+        {
+          "type": "image",
+          "box": [750, 782, 572, 330],
+          "crop": [750, 782, 572, 330],
+          "alt": "Two overlapping photos: smiling attendees around a laptop under a screen, and a packed room of people seated at long tables."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [72, 1148, 400, 122],
+          "text": "Throxy (YC P25) x Corgi Live-Hiring Competition",
+          "font": "display",
+          "align": "left",
+          "size": 38
+        },
+        {
+          "type": "image",
+          "box": [96, 1302, 594, 400],
+          "crop": [96, 1302, 594, 400],
+          "alt": "Two overlapping photos: a large group posing for a photo in the cafe, and people working at tables with laptops."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [748, 1148, 425, 122],
+          "text": "Juno (YC P26) x Corgi Content Creation Challenge",
+          "font": "display",
+          "align": "left",
+          "size": 38
+        },
+        {
+          "type": "image",
+          "box": [748, 1292, 598, 414],
+          "crop": [748, 1292, 598, 414],
+          "alt": "Two overlapping photos: three people smiling arm in arm in the cafe, and a crowd gathered around tables."
+        },
+        {
+          "type": "stats",
+          "box": [212, 1748, 975, 48],
+          "lead": "Since Sept 1:",
+          "items": [
+            {"value": "35+", "label": "events"},
+            {"value": "2000+", "label": "guests"},
+            {"value": "20+", "label": "partner companies"}
+          ]
+        },
+        {
+          "type": "rule",
+          "box": [74, 1823, 1230, 8],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "text",
+          "box": [420, 1850, 586, 66],
+          "font": "display",
+          "align": "center",
+          "size": 28,
+          "html": "<p><strong>Want to host an event with us?<br>Contact us at londoncafe@corgi.com</strong></p>"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "The Partnered Drinks Menu",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/b6fb528c-ae4b-4021-b44e-767e8edbbbe3/london2_page2.jpg",
+      "size": [1405, 1999],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "masthead",
+          "variant": "inside",
+          "box": [262, 128, 872, 120],
+          "titleBox": [262, 128, 872, 120]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [612, 268, 166, 34],
+          "text": "PRESENTS",
+          "font": "display",
+          "align": "center",
+          "size": 26
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [244, 338, 926, 56],
+          "text": "THE PARTNERED DRINKS MENU",
+          "font": "display",
+          "align": "center",
+          "size": 56
+        },
+        {
+          "type": "rule",
+          "box": [74, 435, 1258, 8],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "list",
+          "box": [114, 524, 1192, 1150],
+          "title": "The Partnered Drinks Menu",
+          "items": [
+            {"label": "Brew Daytona", "value": "By Daytona", "box": [228, 527, 272, 44]},
+            {"label": "Berry Ripped", "value": "By Rippling", "box": [576, 527, 258, 44]},
+            {"label": "MongoDB Greens", "value": "By MongoDB", "box": [887, 527, 328, 44]},
+            {"label": "Matchkin", "value": "By Juno", "box": [137, 1133, 165, 40]},
+            {"label": "The Juicebox", "value": "By Juicebox", "box": [448, 1133, 211, 40]},
+            {"label": "Pally Pick-Me-Up", "value": "By Pally", "box": [759, 1115, 216, 76]},
+            {"label": "Brewference", "value": "By Prodia", "box": [1066, 1133, 234, 40]}
+          ],
+          "font": "script",
+          "size": 38
+        },
+        {
+          "type": "image",
+          "box": [246, 602, 225, 443],
+          "crop": [246, 602, 225, 443],
+          "alt": "Iced coffee in a clear cup with a Daytona sleeve reading 'Computers for Agents', above a 'By Daytona' badge."
+        },
+        {
+          "type": "image",
+          "box": [588, 602, 229, 443],
+          "crop": [588, 602, 229, 443],
+          "alt": "Berry smoothie in a clear cup with a Rippling sleeve reading 'Built to Scale', above a 'By Rippling' badge."
+        },
+        {
+          "type": "image",
+          "box": [931, 602, 242, 443],
+          "crop": [931, 602, 242, 443],
+          "alt": "Green smoothie in a clear cup with a MongoDB sleeve, above a 'By MongoDB' badge."
+        },
+        {
+          "type": "image",
+          "box": [114, 1212, 220, 460],
+          "crop": [114, 1212, 220, 460],
+          "alt": "Matcha latte in a glass with a Juno sleeve reading 'your personal health assistant', above a 'By Juno' badge."
+        },
+        {
+          "type": "image",
+          "box": [436, 1212, 240, 460],
+          "crop": [436, 1212, 240, 460],
+          "alt": "Smoothie in a clear cup with a Juicebox sleeve reading 'Win the talent war.', above a 'By Juicebox' badge."
+        },
+        {
+          "type": "image",
+          "box": [759, 1212, 216, 460],
+          "crop": [759, 1212, 216, 460],
+          "alt": "Iced latte with foam in a clear cup with a Pally sleeve reading 'Your AI assistant over text.', above a 'By Pally' badge."
+        },
+        {
+          "type": "image",
+          "box": [1066, 1212, 237, 460],
+          "crop": [1066, 1212, 237, 460],
+          "alt": "Iced coffee in a clear cup with a Prodia sleeve reading 'AI inference, brewed cheaper.', above a 'By Prodia' badge."
+        },
+        {
+          "type": "rule",
+          "box": [74, 1758, 1258, 8],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "text",
+          "box": [86, 1802, 218, 106],
+          "font": "serif-bold",
+          "align": "center",
+          "size": 24,
+          "html": "<p><strong>Special thanks to our London Corgi Cafe sponsors!</strong></p>"
+        },
+        {
+          "type": "image",
+          "box": [332, 1806, 662, 98],
+          "crop": [332, 1806, 662, 98],
+          "alt": "A row of seven sponsor logos: MongoDB, Juno, Pally, Juicebox, Daytona, Prodia and Rippling."
+        },
+        {
+          "type": "rule",
+          "box": [1032, 1783, 8, 149],
+          "style": "dots-end",
+          "dir": "v"
+        },
+        {
+          "type": "text",
+          "box": [1068, 1806, 236, 108],
+          "font": "serif",
+          "align": "center",
+          "size": 20,
+          "html": "<p><strong>DRINKS INQUIRIES:</strong><br>claudia@corgi.com<br>b@corgi.com<br>a@corgi.com</p>"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Your Signs at Corgi Cafe",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/c1716a61-8e6e-4c8d-837f-db252afda149/london2_page3.jpg",
+      "size": [1405, 1999],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "masthead",
+          "variant": "inside",
+          "box": [262, 128, 872, 120],
+          "titleBox": [262, 128, 872, 120]
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [322, 286, 756, 100],
+          "text": "YOUR SIGNS AT CORGI CAFE",
+          "font": "poster",
+          "align": "center",
+          "size": 100
+        },
+        {
+          "type": "rule",
+          "box": [74, 435, 1258, 8],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "image",
+          "box": [60, 416, 292, 290],
+          "crop": [60, 416, 292, 290],
+          "decorative": true,
+          "alt": "Drawing of a corgi in a hoodie and cap leaning over a cardboard sign reading 'Looking for co-founder'."
+        },
+        {
+          "type": "image",
+          "box": [72, 622, 390, 520],
+          "crop": [72, 622, 390, 520],
+          "alt": "A man with arms spread at a cafe counter behind a cardboard sign reading 'Coffee 4 co-founders'."
+        },
+        {
+          "type": "image",
+          "box": [504, 622, 390, 520],
+          "crop": [504, 622, 390, 520],
+          "alt": "A smiling man standing by the cafe window under a 'Grand Opening' sign, beside a handwritten whiteboard."
+        },
+        {
+          "type": "image",
+          "box": [1026, 402, 312, 286],
+          "crop": [1026, 402, 312, 286],
+          "decorative": true,
+          "alt": "Drawing of a corgi in a shirt and tie leaning over a cardboard sign reading 'Hiring engineers'."
+        },
+        {
+          "type": "image",
+          "box": [934, 622, 370, 520],
+          "crop": [934, 622, 370, 520],
+          "alt": "Two people at a cafe table with coffee, one pointing at a cardboard hiring sign that mentions a 20,000 pound referral."
+        },
+        {
+          "type": "image",
+          "box": [72, 1176, 390, 480],
+          "crop": [72, 1176, 390, 480],
+          "alt": "A person working on a laptop at a cafe bench, a cardboard sign reading 'We're hiring' propped on the ledge behind."
+        },
+        {
+          "type": "image",
+          "box": [504, 1176, 390, 480],
+          "crop": [504, 1176, 390, 480],
+          "alt": "A man working on a laptop at a cafe table beside a handwritten cardboard sign, under a mural of corgis."
+        },
+        {
+          "type": "text",
+          "box": [934, 1172, 372, 454],
+          "font": "sans-italic",
+          "align": "left",
+          "size": 22,
+          "html": "<p>There is a new trend happening at Corgi Cafe. People are coming with cardboard signs and a sharpie, marketing what they are looking for: a new hire, a co-founder, their next unicorn to invest in...</p><p>These cardboard signs might just look like... cardboard. But we think it's the most London-tech-breaking thing we have seen all year. This city has always run on the warm intro. Who you met at university, who'll vouch for you, whose DM gets opened.</p><p>Today, you just show up at Corgi Cafe.</p>"
+        },
+        {
+          "type": "rule",
+          "box": [66, 1787, 1250, 8],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "text",
+          "box": [270, 1828, 856, 74],
+          "font": "display",
+          "align": "center",
+          "size": 32,
+          "html": "<p><strong>Want to sponsor the Corgi Times?<br>Email claudia@corgi.com and erika@corgi.com</strong></p>"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "London Tech: Who's Hiring",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/25d941c8-c17d-41c3-99bb-167686c3ba7e/london2_page4.jpg",
+      "size": [1405, 1999],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [98, 94, 838, 98],
+          "text": "LONDON TECH: WHO'S HIRING",
+          "font": "poster",
+          "align": "left",
+          "size": 110
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [98, 252, 408, 40],
+          "text": "Software Engineering Roles",
+          "font": "serif-bold",
+          "align": "left",
+          "size": 30
+        },
+        {
+          "type": "text",
+          "box": [98, 334, 546, 634],
+          "font": "serif",
+          "align": "left",
+          "size": 27,
+          "html": "<p><u>CoLoop (YC S21)</u> is hiring for Product Engineers to own features end-to-end, with no PMs, on its AI research platform used daily by teams at Nike, Netflix, and Mozilla.</p><p><u>Conveo (YC S24)</u> is hiring for a Senior Product Engineer to build its AI-moderated research platform, which runs voice and video interviews at scale for brands like Unilever and Instacart.</p><p><u>Juno (YC P26)</u> is hiring for a Founding Mobile Engineer to own mobile architecture, voice, and health tracking for its AI health assistant, now used by 300,000+ people living with chronic illness.</p>"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [704, 252, 338, 40],
+          "text": "GTM / Marketing Roles",
+          "font": "serif-bold",
+          "align": "left",
+          "size": 30
+        },
+        {
+          "type": "text",
+          "box": [704, 334, 606, 630],
+          "font": "serif",
+          "align": "left",
+          "size": 27,
+          "html": "<p><u>Cognition</u> is hiring for a Head of EMEA Marketing to own brand, demand generation, events, and partner marketing for Devin and Windsurf, and to localise global positioning for the region.</p><p><u>Modal</u> is hiring for an Account Executive, Enterprise to own the full sales cycle for its AI infrastructure platform.</p><p><u>Moss</u> is hiring for a (Senior) Strategic Partner Manager as one of the first two hires in a partnerships function being built from scratch.</p><p><u>Vanta (YC W18)</u> is hiring for a Product Marketing Lead, EMEA to own regional positioning and messaging for its trust-management platform.</p>"
+        },
+        {
+          "type": "image",
+          "box": [98, 1074, 570, 786],
+          "crop": [98, 1074, 570, 786],
+          "alt": "A corgi with headphones round its neck resting its paws on a laptop in an office, with a speech bubble.",
+          "caption": "Not only marketing. Not only sales. <em>Distribution.</em>"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [704, 1076, 260, 42],
+          "text": "Community Roles",
+          "font": "serif-bold",
+          "align": "left",
+          "size": 30
+        },
+        {
+          "type": "text",
+          "box": [704, 1156, 636, 664],
+          "font": "serif",
+          "align": "left",
+          "size": 27,
+          "html": "<p><u>AWS</u> is hiring for a Community Manager, UKI North to own the AWS User Groups and Student Builder Group programmes across the UK, Ireland and Northern Europe.</p><p><u>Juicebox (YC S22)</u> is hiring for its first Community &amp; Events Lead to build relationships with recruiters, talent leaders, VCs and founders.</p><p><u>Jack &amp; Jill</u> is hiring for a Founding Community and Events Lead to own its London events strategy end to end and turn every event into social content and pipeline.</p><p><u>Reddit</u> is hiring for a Manager, EMEA Community (contract) to lead a team of Community Specialists and shape how its 100,000+ communities grow and get moderated across EMEA.</p>"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "Some local tech communities we love",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/5165ebb3-fcf2-4a57-87e5-a51017cf3823/london2_page5.jpg",
+      "size": [1405, 1999],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "masthead",
+          "variant": "inside",
+          "box": [270, 136, 866, 118],
+          "titleBox": [270, 136, 866, 118]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [612, 282, 166, 34],
+          "text": "PRESENTS",
+          "font": "display",
+          "align": "center",
+          "size": 26
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [292, 348, 822, 112],
+          "text": "Some local tech communities we love",
+          "font": "display",
+          "align": "center",
+          "size": 48
+        },
+        {
+          "type": "text",
+          "box": [142, 512, 1104, 122],
+          "font": "serif",
+          "align": "left",
+          "size": 29,
+          "html": "<p>Are you a founder, builder, developer or operator looking for your people? London's tech scene is thriving, and here are our November picks for communities worth checking out.</p>"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [140, 708, 316, 46],
+          "text": "Unicorn Mafia",
+          "font": "display",
+          "align": "left",
+          "size": 38
+        },
+        {
+          "type": "text",
+          "box": [140, 762, 480, 202],
+          "font": "serif",
+          "align": "left",
+          "size": 29,
+          "html": "<p>An invite-only community for Europe's best developers, built on the bet that if you put exceptional builders in a room often enough, companies start appearing.</p>"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [740, 708, 292, 46],
+          "text": "Superteam UK",
+          "font": "display",
+          "align": "left",
+          "size": 38
+        },
+        {
+          "type": "text",
+          "box": [740, 762, 490, 162],
+          "font": "serif",
+          "align": "left",
+          "size": 29,
+          "html": "<p>The UK chapter of the global Superteam co-operative, backing founders, developers and creatives building on Solana.</p>"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [140, 1030, 262, 46],
+          "text": "Ramen Club",
+          "font": "display",
+          "align": "left",
+          "size": 38
+        },
+        {
+          "type": "text",
+          "box": [140, 1078, 520, 124],
+          "font": "serif",
+          "align": "left",
+          "size": 29,
+          "html": "<p>A community for bootstrapped founders chasing ramen profitability rather than funding rounds.</p>"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [740, 1030, 404, 46],
+          "text": "Plugged Founders",
+          "font": "display",
+          "align": "left",
+          "size": 38
+        },
+        {
+          "type": "text",
+          "box": [736, 1078, 516, 166],
+          "font": "serif",
+          "align": "left",
+          "size": 29,
+          "html": "<p> A founders' clubhouse in Shoreditch where the membership buys a desk and a lot of reciprocity: hackathons, pitch roasts and big family lunches.</p>"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [140, 1300, 134, 46],
+          "text": "OPUS",
+          "font": "display",
+          "align": "left",
+          "size": 38
+        },
+        {
+          "type": "text",
+          "box": [140, 1350, 500, 166],
+          "font": "serif",
+          "align": "left",
+          "size": 29,
+          "html": "<p>An invite-only members' club for ambitious business builders, running founder dinners and networking evenings.</p>"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [740, 1300, 184, 46],
+          "text": "Outpost",
+          "font": "display",
+          "align": "left",
+          "size": 38
+        },
+        {
+          "type": "text",
+          "box": [740, 1350, 494, 206],
+          "font": "serif",
+          "align": "left",
+          "size": 29,
+          "html": "<p>A community in London where you can meet others who are serious about what they do: hackathons, meetups, dinners, coworking, run clubs, cafes, demo nights...</p>"
+        },
+        {
+          "type": "image",
+          "box": [164, 1608, 1076, 288],
+          "crop": [164, 1608, 1076, 288],
+          "decorative": true,
+          "alt": "Four drawn corgis in a row: one with a unicorn horn on a laptop, one eating ramen, one with a microphone and laptop, one in glasses and a hoodie eating pizza."
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Our Global Offices",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/0d76bf7c-c798-4359-8cf5-7d2c436f2c4b/london2_page6.jpg",
+      "size": [1405, 1999],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "masthead",
+          "variant": "inside",
+          "box": [270, 136, 866, 122],
+          "titleBox": [270, 136, 866, 122]
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [106, 338, 1192, 174],
+          "text": "OUR GLOBAL OFFICES",
+          "font": "poster",
+          "align": "center",
+          "size": 175
+        },
+        {
+          "type": "image",
+          "box": [138, 656, 1128, 492],
+          "crop": [138, 656, 1128, 492],
+          "alt": "Sketched world map with location pins across the United States and one in the United Kingdom."
+        },
+        {
+          "type": "list",
+          "box": [138, 1240, 384, 326],
+          "font": "poster",
+          "align": "left",
+          "size": 30,
+          "items": [
+            {"label": "London, United Kingdom"},
+            {"label": "Boston, Massachusetts"},
+            {"label": "New York, New York"},
+            {"label": "Tampa, Florida"},
+            {"label": "Austin, Texas"},
+            {"label": "Dallas, Texas"}
+          ]
+        },
+        {
+          "type": "image",
+          "box": [380, 1266, 636, 490],
+          "crop": [380, 1266, 636, 490],
+          "decorative": true,
+          "alt": "Drawing of a corgi in a leather flying cap and goggles waving from a small propeller plane, scarf trailing."
+        },
+        {
+          "type": "list",
+          "box": [854, 1240, 416, 374],
+          "font": "poster",
+          "align": "right",
+          "size": 30,
+          "items": [
+            {"label": "Philadelphia, Pennsylvania"},
+            {"label": "Albuquerque, New Mexico"},
+            {"label": "San Francisco, California"},
+            {"label": "Salt Lake City, Utah"},
+            {"label": "Atlanta, Georgia"},
+            {"label": "Phoenix, Arizona"},
+            {"label": "Columbus, Ohio"}
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "Made For You",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/dbe78dc2-043b-477c-94b3-b2239d0b6db6/london2_page7.jpg",
+      "size": [1405, 1999],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "masthead",
+          "variant": "inside",
+          "box": [74, 120, 1252, 180],
+          "titleBox": [325, 162, 790, 105],
+          "rules": [[74, 125, 1252, 2], [74, 294, 1252, 2]]
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [292, 334, 782, 178],
+          "text": "Made For You",
+          "font": "poster",
+          "align": "center",
+          "size": 190
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [354, 536, 694, 56],
+          "text": "Community Corners at Corgi Cafe",
+          "font": "sans",
+          "align": "center",
+          "size": 44
+        },
+        {
+          "type": "rule",
+          "box": [78, 614, 1224, 8],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "image",
+          "box": [82, 674, 570, 420],
+          "crop": [82, 674, 570, 420],
+          "alt": "A person pinning a note to a board labelled 'startup job board' on a cafe wall."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [82, 1120, 286, 42],
+          "text": "Startup Job Board",
+          "font": "poster",
+          "align": "left",
+          "size": 36
+        },
+        {
+          "type": "text",
+          "box": [82, 1176, 562, 40],
+          "font": "sans",
+          "align": "left",
+          "size": 30,
+          "html": "<p>Pin your open roles or find your next one.</p>"
+        },
+        {
+          "type": "image",
+          "box": [738, 674, 568, 420],
+          "crop": [738, 674, 568, 420],
+          "alt": "Two people carrying a large white booth through a shop doorway from the street."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [738, 1120, 406, 42],
+          "text": "The YC Office Hours Booth",
+          "font": "poster",
+          "align": "left",
+          "size": 36
+        },
+        {
+          "type": "text",
+          "box": [738, 1176, 556, 74],
+          "font": "sans",
+          "align": "left",
+          "size": 30,
+          "html": "<p>Pitch your startup to AI avatars of the YC partners.</p>"
+        },
+        {
+          "type": "image",
+          "box": [78, 1298, 568, 420],
+          "crop": [78, 1298, 568, 420],
+          "alt": "A mannequin in an apron covered in startup stickers, with a 'Stickers Stack' poster on the wall behind."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [78, 1740, 290, 42],
+          "text": "The Stickers Stack",
+          "font": "poster",
+          "align": "left",
+          "size": 36
+        },
+        {
+          "type": "text",
+          "box": [78, 1800, 570, 74],
+          "font": "sans",
+          "align": "left",
+          "size": 30,
+          "html": "<p>Bring your startup's stickers and add them to the stack.</p>"
+        },
+        {
+          "type": "image",
+          "box": [740, 1298, 570, 420],
+          "crop": [740, 1298, 570, 420],
+          "alt": "A person seen from behind in a T-shirt printed 'Building at 74', with a corgi at their feet."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [740, 1740, 310, 42],
+          "text": "Corgi Collection 0.1",
+          "font": "poster",
+          "align": "left",
+          "size": 36
+        },
+        {
+          "type": "text",
+          "box": [740, 1800, 488, 74],
+          "font": "sans",
+          "align": "left",
+          "size": 30,
+          "html": "<p>Our first clothing drop, made for the builders at 74.</p>"
+        }
+      ]
+    }
+  ]
+}

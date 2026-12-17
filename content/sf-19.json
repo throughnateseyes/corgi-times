@@ -1,0 +1,2907 @@
+{
+  "id": "sf-19",
+  "edition": "sf",
+  "number": 19,
+  "title": "Demo Day Edition",
+  "date": "2026-12-02",
+  "motto": "Make something people want",
+  "mascot": "Trudy",
+  "address": "9 Claude Lane, San Francisco, CA",
+  "notes": [
+    "File naming: scans are named cover20/issue20_page1..6 on the host, but the masthead prints Issue 19, dated 12/2/2026.",
+    "p1: website line printed without a space before the first bullet: \"CORGI INSURANCE• WWW.CORGI.COM\". Kept.",
+    "p1: a stray period sits alone below the first text column. Kept as its own text block.",
+    "p1: comic title reads \"TRUDY'S & NAPOLEON\" (stray possessive). Kept.",
+    "p3: market map category counts (23+14+15+14+16+16+26+15+18+17+19+15+12+16+8+8) sum to 252, matching the printed total; every listed name was read at 1.6x.",
+    "p3: doubtful readings: \"Ryhla\" (could be \"Ruhla\"; the map font draws y like u), \"0.security\" (zero or capital O unclear), \"Taan.ai\", \"ernd\", \"Sona8\", \"Perit.AI\", \"Dydema\", \"antimattr\" (lowercase as printed), \"horizontal.\" (trailing period as printed).",
+    "p3: the map title and footer credit Gravity as the source; transcribed as printed.",
+    "p6: menu page is visually identical to issue 20 page 6, transcribed the same.",
+    "p7: bus timetable identical to issue 20 page 8. Sift listing is printed fully justified with wide word gaps."
+  ],
+  "pages": [
+    {
+      "n": 1,
+      "name": "Front page",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/e37ab3d7-67c2-4fc2-8501-4c7d06c4d3bc/cover20.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "masthead",
+          "variant": "cover",
+          "box": [
+            94,
+            105,
+            1284,
+            268
+          ],
+          "website": "CORGI INSURANCE• WWW.CORGI.COM • CORGITIMES.SUBSTACK.COM",
+          "motto": "\"MAKE SOMETHING PEOPLE WANT\"",
+          "editionLabel": "PRINT ISSUE 19: DEMO DAY EDITION",
+          "dateline": "9 CLAUDE LANE, SAN FRANCISCO, CA • 12/2/2026",
+          "parts": {
+            "website": [
+              300,
+              106,
+              875,
+              27
+            ],
+            "ruleTop": [
+              97,
+              157,
+              1281,
+              4
+            ],
+            "earLeft": [
+              94,
+              189,
+              216,
+              102
+            ],
+            "logo": [
+              345,
+              177,
+              820,
+              115
+            ],
+            "earRight": [
+              1184,
+              182,
+              194,
+              110
+            ],
+            "ruleBottom": [
+              97,
+              330,
+              1281,
+              4
+            ],
+            "dateline": [
+              438,
+              346,
+              601,
+              25
+            ]
+          }
+        },
+        {
+          "type": "image",
+          "box": [
+            97,
+            403,
+            645,
+            569
+          ],
+          "crop": [
+            97,
+            403,
+            645,
+            569
+          ],
+          "alt": "Four founders wearing event lanyards standing behind a Y Combinator sign outside a building."
+        },
+        {
+          "type": "image",
+          "box": [
+            763,
+            403,
+            615,
+            569
+          ],
+          "crop": [
+            763,
+            403,
+            615,
+            569
+          ],
+          "alt": "Two women wearing event lanyards standing outdoors beside a table, with other attendees in the background."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [
+            110,
+            1010,
+            307,
+            32
+          ],
+          "text": "From the desk of Trudy",
+          "font": "script",
+          "align": "left",
+          "size": 30
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            133,
+            1060,
+            288,
+            239
+          ],
+          "text": "YC Hosts Demo Day With F26 Batch",
+          "font": "display",
+          "align": "center",
+          "size": 52
+        },
+        {
+          "type": "text",
+          "box": [
+            509,
+            1025,
+            277,
+            265
+          ],
+          "font": "sans-italic",
+          "align": "left",
+          "size": 17,
+          "html": "<p>Hello, and welcome back to the Corgi Times.<br>Today is YC Demo Day! In this special edition of the Corgi Times, we're featuring 252 companies from Y Combinator's Fall 2026 (F26) batch. Congratulations to all the founders on reaching this exciting milestone.</p>"
+        },
+        {
+          "type": "text",
+          "box": [
+            512,
+            1318,
+            10,
+            12
+          ],
+          "font": "sans-italic",
+          "align": "left",
+          "size": 17,
+          "html": "<p>.</p>"
+        },
+        {
+          "type": "text",
+          "box": [
+            809,
+            1025,
+            251,
+            265
+          ],
+          "font": "sans-italic",
+          "align": "left",
+          "size": 17,
+          "html": "<p>As a YC S24 company, we know firsthand how much hard work goes into preparing for Demo Day. It's always exciting to welcome a new generation of founders into the YC community and see the different problems they're tackling across industries.</p>"
+        },
+        {
+          "type": "text",
+          "box": [
+            1099,
+            1025,
+            276,
+            265
+          ],
+          "font": "sans-italic",
+          "align": "left",
+          "size": 17,
+          "html": "<p>Corgi is proud to dedicate this edition to celebrating their ideas, ambition, and entrepreneurial spirit.<br>We're excited to meet new faces at our events and cafes, reconnect with familiar ones, and share what we're building with the global startup community.</p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            67,
+            1362,
+            1302,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            221,
+            1383,
+            972,
+            62
+          ],
+          "text": "TRUDY'S & NAPOLEON: THE XMAS TREE INCIDENT",
+          "font": "poster",
+          "align": "center",
+          "size": 62
+        },
+        {
+          "type": "comic",
+          "box": [
+            62,
+            1449,
+            1313,
+            295
+          ],
+          "title": "Trudy's & Napoleon: the Xmas tree incident",
+          "panels": [
+            {
+              "crop": [
+                62,
+                1449,
+                217,
+                295
+              ],
+              "alt": "Two corgis by a decorated Christmas tree; one gives a warning.",
+              "dialogue": [
+                "Don't touch the Christmas tree."
+              ]
+            },
+            {
+              "crop": [
+                286,
+                1449,
+                209,
+                295
+              ],
+              "alt": "The two corgis gaze up at a bone-shaped ornament hanging on the tree.",
+              "dialogue": []
+            },
+            {
+              "crop": [
+                504,
+                1449,
+                212,
+                295
+              ],
+              "alt": "One corgi stands on its hind legs, reaching for the ornament.",
+              "dialogue": [
+                "Tiptoe..."
+              ]
+            },
+            {
+              "crop": [
+                721,
+                1449,
+                210,
+                295
+              ],
+              "alt": "The Christmas tree topples over with ornaments flying.",
+              "dialogue": [
+                "CRASH!"
+              ]
+            },
+            {
+              "crop": [
+                940,
+                1449,
+                209,
+                295
+              ],
+              "alt": "The two corgis look at the fallen tree among scattered ornaments.",
+              "dialogue": []
+            },
+            {
+              "crop": [
+                1157,
+                1449,
+                218,
+                295
+              ],
+              "alt": "One corgi looks unimpressed while the other grins beside the fallen tree.",
+              "dialogue": [
+                "Is this covered by insurance?"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "rule",
+          "box": [
+            67,
+            1761,
+            1302,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "ticker",
+          "box": [
+            71,
+            1793,
+            1298,
+            124
+          ],
+          "items": [
+            "<strong>AMAZON</strong> UNVEILS NEW AI MODEL AND FASTER COMPUTING CHIP",
+            "<strong>ANTHROPIC</strong> DELAYS NEXT AI MODEL TO IMPROVE SAFETY",
+            "<strong>GOOGLE</strong> REVERSES CONTROVERSIAL AI TRAINING DATA POLICY",
+            "<strong>CHARACTER.AI</strong> FACES SCRUTINY OVER $10 MILLION USER DATA SALE"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Corgi on the global stage",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/2792994f-a054-4d9f-85e8-3dc6d2ec174a/issue20_page1.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "rule",
+          "box": [
+            62,
+            42,
+            1316,
+            4
+          ],
+          "style": "dotted",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [
+            433,
+            67,
+            565,
+            65
+          ],
+          "text": "CORGI ON THE GLOBAL STAGE",
+          "font": "poster",
+          "align": "center",
+          "size": 64
+        },
+        {
+          "type": "rule",
+          "box": [
+            62,
+            145,
+            1316,
+            4
+          ],
+          "style": "dotted",
+          "dir": "h"
+        },
+        {
+          "type": "image",
+          "box": [
+            115,
+            186,
+            569,
+            318
+          ],
+          "crop": [
+            115,
+            186,
+            569,
+            318
+          ],
+          "alt": "A woman seated on stage at Slush in Helsinki, lit by stage lights."
+        },
+        {
+          "type": "image",
+          "box": [
+            115,
+            535,
+            569,
+            343
+          ],
+          "crop": [
+            115,
+            535,
+            569,
+            343
+          ],
+          "alt": "Two speakers seated in armchairs on a stage with a lattice backdrop and the Slush logo."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            786,
+            182,
+            543,
+            110
+          ],
+          "text": "BEHIND THE BUILD WITH EMILY YUAN",
+          "font": "serif-bold",
+          "align": "center",
+          "size": 40
+        },
+        {
+          "type": "text",
+          "box": [
+            770,
+            366,
+            600,
+            465
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 27,
+          "html": "<p>Corgi Co-Founder and COO Emily Yuan took the stage at Slush 2026 in Helsinki, Finland, joining a global community of founders, investors, and technology leaders.</p><p>Her session focused on the journey of building and scaling Corgi, navigating a highly regulated industry, and the role technology plays in rethinking traditional insurance.</p><p>From San Francisco to Helsinki, we're excited to share what we're building at Corgi with the global startup community.</p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            62,
+            917,
+            1290,
+            4
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "image",
+          "box": [
+            44,
+            954,
+            203,
+            177
+          ],
+          "crop": [
+            44,
+            954,
+            203,
+            177
+          ],
+          "alt": "Winged corgi illustration flying right.",
+          "decorative": true
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [
+            327,
+            981,
+            185,
+            127
+          ],
+          "text": "GET INSURED WITH US",
+          "font": "poster",
+          "align": "center",
+          "size": 48
+        },
+        {
+          "type": "image",
+          "box": [
+            557,
+            977,
+            270,
+            133
+          ],
+          "crop": [
+            557,
+            977,
+            270,
+            133
+          ],
+          "alt": "Hand-drawn looping arrow pointing right to the QR code.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            884,
+            958,
+            159,
+            161
+          ],
+          "crop": [
+            884,
+            958,
+            159,
+            161
+          ],
+          "alt": "QR code for Corgi insurance."
+        },
+        {
+          "type": "image",
+          "box": [
+            1126,
+            951,
+            203,
+            177
+          ],
+          "crop": [
+            1126,
+            951,
+            203,
+            177
+          ],
+          "alt": "Winged corgi illustration flying left.",
+          "decorative": true
+        },
+        {
+          "type": "rule",
+          "box": [
+            62,
+            1175,
+            1290,
+            4
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            163,
+            1237,
+            435,
+            80
+          ],
+          "text": "YOUR NEXT OPPORTUNITY STARTS AT CORGI",
+          "font": "serif-bold",
+          "align": "center",
+          "size": 32
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "box": [
+            102,
+            1348,
+            495,
+            30
+          ],
+          "text": "Introducing Our Community Job Boards",
+          "font": "serif",
+          "align": "left",
+          "size": 28
+        },
+        {
+          "type": "text",
+          "box": [
+            102,
+            1414,
+            560,
+            410
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 23,
+          "html": "<p>We've added job boards to both of our San Francisco cafes, making it a little easier for our community to find new opportunities and connect with local talent.</p><p>Whether you're a founder looking for your next hire or someone searching for their next role, stop by either of our cafes and leave a note on the board with what you're looking for and how to get in touch.</p><p>Who knows? Your next teammate, hire, or career opportunity might be just a coffee away.</p>"
+        },
+        {
+          "type": "image",
+          "box": [
+            707,
+            1258,
+            622,
+            601
+          ],
+          "crop": [
+            707,
+            1258,
+            622,
+            601
+          ],
+          "alt": "A whiteboard titled \"Startup Job Board\", decorated with illustrated corgis, mounted on a brick wall."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "YC F26 market map",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/8fa0f914-6213-470c-8ed9-22ddc78c9989/issue20_page2.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "box": [
+            262,
+            124,
+            896,
+            124
+          ],
+          "crop": [
+            262,
+            124,
+            896,
+            124
+          ],
+          "alt": "Corgi Times blackletter logo flanked by two corgi silhouettes.",
+          "decorative": true
+        },
+        {
+          "type": "text",
+          "box": [
+            110,
+            330,
+            332,
+            24
+          ],
+          "font": "spur",
+          "align": "left",
+          "size": 20,
+          "html": "<p>Y COMBINATOR FALL 2026</p>"
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [
+            110,
+            371,
+            715,
+            80
+          ],
+          "text": "YC F26 Market Map",
+          "font": "serif-bold",
+          "align": "left",
+          "size": 72
+        },
+        {
+          "type": "text",
+          "box": [
+            110,
+            463,
+            1176,
+            89
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 25,
+          "html": "<p>252 companies. <strong>Agent infrastructure is the biggest software bet</strong>, with 23 teams building sandboxes, VMs and runtimes for agents. <strong>More than 1 in 4 build in the physical world:</strong> robots, factories, energy, defense and chips.</p>"
+        },
+        {
+          "type": "list",
+          "box": [
+            115,
+            597,
+            277,
+            354
+          ],
+          "title": "AGENT INFRASTRUCTURE",
+          "items": [
+            {
+              "label": "Agent 37"
+            },
+            {
+              "label": "Ample"
+            },
+            {
+              "label": "Boat"
+            },
+            {
+              "label": "Boxes.dev"
+            },
+            {
+              "label": "Composal"
+            },
+            {
+              "label": "FlashDrive"
+            },
+            {
+              "label": "herdr"
+            },
+            {
+              "label": "Jinko"
+            },
+            {
+              "label": "Limnion"
+            },
+            {
+              "label": "Maritime"
+            },
+            {
+              "label": "Microsandbox"
+            },
+            {
+              "label": "ObsessionDB"
+            },
+            {
+              "label": "Orgo"
+            },
+            {
+              "label": "Phone Harness"
+            },
+            {
+              "label": "Pomerado"
+            },
+            {
+              "label": "Reason"
+            },
+            {
+              "label": "Roma"
+            },
+            {
+              "label": "Routant"
+            },
+            {
+              "label": "Superserve"
+            },
+            {
+              "label": "Terse"
+            },
+            {
+              "label": "Tilion"
+            },
+            {
+              "label": "Tilo"
+            },
+            {
+              "label": "Topos"
+            }
+          ],
+          "count": 23
+        },
+        {
+          "type": "list",
+          "box": [
+            115,
+            968,
+            277,
+            172
+          ],
+          "title": "DEV TOOLS & CODING AGENTS",
+          "items": [
+            {
+              "label": "Agent Relay"
+            },
+            {
+              "label": "Aucert"
+            },
+            {
+              "label": "ByteAsk"
+            },
+            {
+              "label": "Graphide"
+            },
+            {
+              "label": "Letter"
+            },
+            {
+              "label": "Mirrors"
+            },
+            {
+              "label": "OpenCrawl"
+            },
+            {
+              "label": "Papaya"
+            },
+            {
+              "label": "Plover Labs"
+            },
+            {
+              "label": "Proto"
+            },
+            {
+              "label": "Rystic"
+            },
+            {
+              "label": "Simulithic"
+            },
+            {
+              "label": "Vorflux"
+            },
+            {
+              "label": "Workers IO"
+            }
+          ],
+          "count": 14
+        },
+        {
+          "type": "list",
+          "box": [
+            115,
+            1219,
+            277,
+            242
+          ],
+          "title": "AI INFRA & MODELS",
+          "items": [
+            {
+              "label": "Caveman"
+            },
+            {
+              "label": "Gandr"
+            },
+            {
+              "label": "Hopper"
+            },
+            {
+              "label": "isoquant"
+            },
+            {
+              "label": "Kailash Labs"
+            },
+            {
+              "label": "Latent"
+            },
+            {
+              "label": "Lyon"
+            },
+            {
+              "label": "Munito AI"
+            },
+            {
+              "label": "Nodus"
+            },
+            {
+              "label": "OpenLake"
+            },
+            {
+              "label": "Perceptual"
+            },
+            {
+              "label": "RightNow"
+            },
+            {
+              "label": "RouterPlus"
+            },
+            {
+              "label": "Taan.ai"
+            },
+            {
+              "label": "Velobyte"
+            }
+          ],
+          "count": 15
+        },
+        {
+          "type": "list",
+          "box": [
+            115,
+            1493,
+            277,
+            251
+          ],
+          "title": "RL ENVIRONMENTS & TRAINING DATA",
+          "items": [
+            {
+              "label": "Acyclic Labs"
+            },
+            {
+              "label": "Epsilab"
+            },
+            {
+              "label": "Evident"
+            },
+            {
+              "label": "Hue"
+            },
+            {
+              "label": "Melty"
+            },
+            {
+              "label": "Metalcraft"
+            },
+            {
+              "label": "Mogura AI"
+            },
+            {
+              "label": "ORO AI"
+            },
+            {
+              "label": "Osseus"
+            },
+            {
+              "label": "Perit.AI"
+            },
+            {
+              "label": "Petrichor"
+            },
+            {
+              "label": "Reific"
+            },
+            {
+              "label": "SE3 Labs"
+            },
+            {
+              "label": "Agentic Data"
+            }
+          ],
+          "count": 14
+        },
+        {
+          "type": "list",
+          "box": [
+            415,
+            595,
+            283,
+            257
+          ],
+          "title": "ENTERPRISE AI & OPS",
+          "items": [
+            {
+              "label": "Alkera AI"
+            },
+            {
+              "label": "Axiomat"
+            },
+            {
+              "label": "Biomes"
+            },
+            {
+              "label": "Databuddy"
+            },
+            {
+              "label": "EveryApp"
+            },
+            {
+              "label": "Fleety"
+            },
+            {
+              "label": "OpenScaffold"
+            },
+            {
+              "label": "Peregrine Labs"
+            },
+            {
+              "label": "Plek AI"
+            },
+            {
+              "label": "Rezora IO"
+            },
+            {
+              "label": "River"
+            },
+            {
+              "label": "Shire"
+            },
+            {
+              "label": "Soma"
+            },
+            {
+              "label": "Sona8"
+            },
+            {
+              "label": "Spacesheep"
+            },
+            {
+              "label": "Company Co."
+            }
+          ],
+          "count": 16
+        },
+        {
+          "type": "list",
+          "box": [
+            415,
+            869,
+            283,
+            248
+          ],
+          "title": "SALES, MARKETING & HR",
+          "items": [
+            {
+              "label": "Adside.ai"
+            },
+            {
+              "label": "ChampionEffect"
+            },
+            {
+              "label": "Clean"
+            },
+            {
+              "label": "Frontrunner"
+            },
+            {
+              "label": "GatherHQ"
+            },
+            {
+              "label": "Grep AI"
+            },
+            {
+              "label": "Kiwi"
+            },
+            {
+              "label": "Lantern AI"
+            },
+            {
+              "label": "Native"
+            },
+            {
+              "label": "Ploid"
+            },
+            {
+              "label": "Quivly AI"
+            },
+            {
+              "label": "Rence"
+            },
+            {
+              "label": "Spine"
+            },
+            {
+              "label": "Theo"
+            },
+            {
+              "label": "Voyager"
+            },
+            {
+              "label": "Vyra"
+            }
+          ],
+          "count": 16
+        },
+        {
+          "type": "list",
+          "box": [
+            415,
+            1140,
+            283,
+            383
+          ],
+          "title": "FINTECH & INSURANCE",
+          "items": [
+            {
+              "label": "Ageospatial"
+            },
+            {
+              "label": "AnyAlpha"
+            },
+            {
+              "label": "Avout"
+            },
+            {
+              "label": "Blinka"
+            },
+            {
+              "label": "ClaimKit"
+            },
+            {
+              "label": "Collar"
+            },
+            {
+              "label": "Covera"
+            },
+            {
+              "label": "Decent"
+            },
+            {
+              "label": "Definite"
+            },
+            {
+              "label": "Elimentary"
+            },
+            {
+              "label": "ernd"
+            },
+            {
+              "label": "Fire Wallet"
+            },
+            {
+              "label": "Forward"
+            },
+            {
+              "label": "GodHands"
+            },
+            {
+              "label": "Hesper AI"
+            },
+            {
+              "label": "Hickory"
+            },
+            {
+              "label": "Ignition"
+            },
+            {
+              "label": "Mnemonic"
+            },
+            {
+              "label": "Oasive"
+            },
+            {
+              "label": "Redoubt"
+            },
+            {
+              "label": "Risklytics"
+            },
+            {
+              "label": "Sintropix"
+            },
+            {
+              "label": "Veltha"
+            },
+            {
+              "label": "Versine"
+            },
+            {
+              "label": "Volaren"
+            },
+            {
+              "label": "Vouch"
+            }
+          ],
+          "count": 26
+        },
+        {
+          "type": "list",
+          "box": [
+            415,
+            1546,
+            283,
+            247
+          ],
+          "title": "LEGAL, GOV & BUILT WORLD",
+          "items": [
+            {
+              "label": "Adalat AI"
+            },
+            {
+              "label": "Capveon"
+            },
+            {
+              "label": "Constor"
+            },
+            {
+              "label": "Elithia"
+            },
+            {
+              "label": "Gradon"
+            },
+            {
+              "label": "HABU"
+            },
+            {
+              "label": "Index Law"
+            },
+            {
+              "label": "Neomatter"
+            },
+            {
+              "label": "Obia"
+            },
+            {
+              "label": "Particularity"
+            },
+            {
+              "label": "Praxis"
+            },
+            {
+              "label": "Reconero"
+            },
+            {
+              "label": "Telamont"
+            },
+            {
+              "label": "Tire Swing"
+            },
+            {
+              "label": "Wingman Law"
+            }
+          ],
+          "count": 15
+        },
+        {
+          "type": "list",
+          "box": [
+            719,
+            595,
+            279,
+            283
+          ],
+          "title": "HEALTH & BIO",
+          "items": [
+            {
+              "label": "Altair Health"
+            },
+            {
+              "label": "Archangel"
+            },
+            {
+              "label": "Ascenix"
+            },
+            {
+              "label": "BioDelivera"
+            },
+            {
+              "label": "Canos"
+            },
+            {
+              "label": "Cascadium"
+            },
+            {
+              "label": "Cesara"
+            },
+            {
+              "label": "CONUS"
+            },
+            {
+              "label": "Halmos Labs"
+            },
+            {
+              "label": "Helios"
+            },
+            {
+              "label": "Kairos Health"
+            },
+            {
+              "label": "Lux Foods"
+            },
+            {
+              "label": "Nitroduck"
+            },
+            {
+              "label": "Nxtcure Labs"
+            },
+            {
+              "label": "Ordo Labs"
+            },
+            {
+              "label": "Primordiant"
+            },
+            {
+              "label": "Saccade"
+            },
+            {
+              "label": "Sutrix"
+            }
+          ],
+          "count": 18
+        },
+        {
+          "type": "list",
+          "box": [
+            719,
+            896,
+            279,
+            279
+          ],
+          "title": "CONSUMER & DEVICES",
+          "items": [
+            {
+              "label": "antimattr"
+            },
+            {
+              "label": "Anywhere"
+            },
+            {
+              "label": "Audora"
+            },
+            {
+              "label": "Confetti"
+            },
+            {
+              "label": "Cyclon"
+            },
+            {
+              "label": "Dydema"
+            },
+            {
+              "label": "Light Anchor"
+            },
+            {
+              "label": "Quippy"
+            },
+            {
+              "label": "Raven"
+            },
+            {
+              "label": "Sentient OS"
+            },
+            {
+              "label": "STASIS"
+            },
+            {
+              "label": "Summer Engine"
+            },
+            {
+              "label": "Subvocal"
+            },
+            {
+              "label": "Trepo"
+            },
+            {
+              "label": "Veeza AI"
+            },
+            {
+              "label": "Vexo"
+            },
+            {
+              "label": "Yam"
+            }
+          ],
+          "count": 17
+        },
+        {
+          "type": "list",
+          "box": [
+            719,
+            1196,
+            279,
+            301
+          ],
+          "title": "ROBOTICS & PHYSICAL AI",
+          "items": [
+            {
+              "label": "Asim"
+            },
+            {
+              "label": "Axonnic"
+            },
+            {
+              "label": "Deploy"
+            },
+            {
+              "label": "Dreamscale"
+            },
+            {
+              "label": "Hemlock"
+            },
+            {
+              "label": "Libra Robotics"
+            },
+            {
+              "label": "Mantle"
+            },
+            {
+              "label": "Nines"
+            },
+            {
+              "label": "Nutation"
+            },
+            {
+              "label": "Odin Robotics"
+            },
+            {
+              "label": "Open Actuation"
+            },
+            {
+              "label": "Outworld Labs"
+            },
+            {
+              "label": "Preload"
+            },
+            {
+              "label": "Rhem Labs"
+            },
+            {
+              "label": "Rodeo"
+            },
+            {
+              "label": "Runtime"
+            },
+            {
+              "label": "Shepherd"
+            },
+            {
+              "label": "Silica"
+            },
+            {
+              "label": "Theseus"
+            }
+          ],
+          "count": 19
+        },
+        {
+          "type": "list",
+          "box": [
+            719,
+            1520,
+            279,
+            268
+          ],
+          "title": "MANUFACTURING & SUPPLY CHAIN",
+          "items": [
+            {
+              "label": "Antropi"
+            },
+            {
+              "label": "Applied Kinetics"
+            },
+            {
+              "label": "Asakana"
+            },
+            {
+              "label": "Bayworks"
+            },
+            {
+              "label": "Dualizer"
+            },
+            {
+              "label": "Faraday"
+            },
+            {
+              "label": "horizontal."
+            },
+            {
+              "label": "Hundred"
+            },
+            {
+              "label": "Lark"
+            },
+            {
+              "label": "OpEra"
+            },
+            {
+              "label": "Organizely"
+            },
+            {
+              "label": "Sinter"
+            },
+            {
+              "label": "TrueMile"
+            },
+            {
+              "label": "twentyfour26"
+            },
+            {
+              "label": "Verno"
+            }
+          ],
+          "count": 15
+        },
+        {
+          "type": "list",
+          "box": [
+            1020,
+            595,
+            279,
+            195
+          ],
+          "title": "ENERGY & POWER",
+          "items": [
+            {
+              "label": "Aikido"
+            },
+            {
+              "label": "Ailit"
+            },
+            {
+              "label": "Contour"
+            },
+            {
+              "label": "Evardi"
+            },
+            {
+              "label": "HillStar"
+            },
+            {
+              "label": "Invertix"
+            },
+            {
+              "label": "Kanopy"
+            },
+            {
+              "label": "Liquid Energy"
+            },
+            {
+              "label": "Micora"
+            },
+            {
+              "label": "Ryhla"
+            },
+            {
+              "label": "Talos"
+            },
+            {
+              "label": "Viraj Aero"
+            }
+          ],
+          "count": 12
+        },
+        {
+          "type": "list",
+          "box": [
+            1020,
+            813,
+            279,
+            256
+          ],
+          "title": "DEFENSE & SPACE",
+          "items": [
+            {
+              "label": "Airlock"
+            },
+            {
+              "label": "Aviern"
+            },
+            {
+              "label": "Caladh"
+            },
+            {
+              "label": "Central Blue"
+            },
+            {
+              "label": "ChemPilot.ai"
+            },
+            {
+              "label": "Degla Inc"
+            },
+            {
+              "label": "Foreshadow"
+            },
+            {
+              "label": "Inflection"
+            },
+            {
+              "label": "Kairox"
+            },
+            {
+              "label": "Keres"
+            },
+            {
+              "label": "Orca"
+            },
+            {
+              "label": "Polemos"
+            },
+            {
+              "label": "RATLOG"
+            },
+            {
+              "label": "Streamline"
+            },
+            {
+              "label": "SPM"
+            },
+            {
+              "label": "UXDuck"
+            }
+          ],
+          "count": 16
+        },
+        {
+          "type": "list",
+          "box": [
+            1020,
+            1090,
+            279,
+            142
+          ],
+          "title": "CHIPS & HARDWARE ENG.",
+          "items": [
+            {
+              "label": "Archgen Labs"
+            },
+            {
+              "label": "Ergodex AI"
+            },
+            {
+              "label": "HILstart"
+            },
+            {
+              "label": "HyperBench"
+            },
+            {
+              "label": "Repovive"
+            },
+            {
+              "label": "Resin"
+            },
+            {
+              "label": "Simantic"
+            },
+            {
+              "label": "Vorelios"
+            }
+          ],
+          "count": 8
+        },
+        {
+          "type": "list",
+          "box": [
+            1020,
+            1255,
+            279,
+            150
+          ],
+          "title": "SECURITY",
+          "items": [
+            {
+              "label": "0.security"
+            },
+            {
+              "label": "Armorer Labs"
+            },
+            {
+              "label": "DeepMark"
+            },
+            {
+              "label": "GrayPass"
+            },
+            {
+              "label": "OpenHack"
+            },
+            {
+              "label": "Stacktrace"
+            },
+            {
+              "label": "Synara"
+            },
+            {
+              "label": "Verdun"
+            }
+          ],
+          "count": 8
+        },
+        {
+          "type": "rule",
+          "box": [
+            97,
+            1825,
+            1202,
+            2
+          ],
+          "style": "solid",
+          "dir": "h"
+        },
+        {
+          "type": "text",
+          "box": [
+            97,
+            1843,
+            336,
+            41
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 15,
+          "html": "<p>Source: Gravity's Y Combinator data for the Fall 2026 cohort<br>Date: November 2026</p>"
+        },
+        {
+          "type": "image",
+          "box": [
+            1201,
+            1843,
+            97,
+            41
+          ],
+          "crop": [
+            1201,
+            1843,
+            97,
+            41
+          ],
+          "alt": "Gravity wordmark.",
+          "decorative": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Corgi Community",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/105369b2-d24b-4478-9161-71cc4000c4e5/issue20_page3.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "box": [
+            256,
+            102,
+            901,
+            124
+          ],
+          "crop": [
+            256,
+            102,
+            901,
+            124
+          ],
+          "alt": "Corgi Times blackletter logo flanked by two corgi silhouettes.",
+          "decorative": true
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [
+            141,
+            309,
+            1172,
+            186
+          ],
+          "text": "CORGI COMMUNITY",
+          "font": "poster",
+          "align": "center",
+          "size": 180
+        },
+        {
+          "type": "rule",
+          "box": [
+            110,
+            575,
+            1204,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            512,
+            610,
+            384,
+            48
+          ],
+          "text": "SLUSH WEEK",
+          "font": "display",
+          "align": "center",
+          "size": 44
+        },
+        {
+          "type": "image",
+          "box": [
+            110,
+            707,
+            285,
+            217
+          ],
+          "crop": [
+            110,
+            707,
+            285,
+            217
+          ],
+          "alt": "Photo-booth strip frames of a group posing together."
+        },
+        {
+          "type": "image",
+          "box": [
+            403,
+            707,
+            288,
+            217
+          ],
+          "crop": [
+            403,
+            707,
+            288,
+            217
+          ],
+          "alt": "A venue with a ceiling of hanging lampshade installations above a crowd."
+        },
+        {
+          "type": "image",
+          "box": [
+            716,
+            707,
+            286,
+            205
+          ],
+          "crop": [
+            716,
+            707,
+            286,
+            205
+          ],
+          "alt": "A rainy window view with a \"Helsinki\" sign."
+        },
+        {
+          "type": "image",
+          "box": [
+            1016,
+            703,
+            276,
+            209
+          ],
+          "crop": [
+            1016,
+            703,
+            276,
+            209
+          ],
+          "alt": "A stage area decorated with large hanging clear spheres."
+        },
+        {
+          "type": "image",
+          "box": [
+            102,
+            949,
+            288,
+            196
+          ],
+          "crop": [
+            102,
+            949,
+            288,
+            196
+          ],
+          "alt": "Two women seated on a sofa holding drinks."
+        },
+        {
+          "type": "image",
+          "box": [
+            403,
+            945,
+            288,
+            200
+          ],
+          "crop": [
+            403,
+            945,
+            288,
+            200
+          ],
+          "alt": "A booth with a large Corgi banner and a staffed table."
+        },
+        {
+          "type": "image",
+          "box": [
+            716,
+            937,
+            283,
+            209
+          ],
+          "crop": [
+            716,
+            937,
+            283,
+            209
+          ],
+          "alt": "Two speakers seated on stage with a lattice backdrop and the Slush logo."
+        },
+        {
+          "type": "image",
+          "box": [
+            1016,
+            937,
+            276,
+            209
+          ],
+          "crop": [
+            1016,
+            937,
+            276,
+            209
+          ],
+          "alt": "People talking at an evening event."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            398,
+            1179,
+            659,
+            46
+          ],
+          "text": "CORGI TIMES WORLDWIDE",
+          "font": "serif-bold",
+          "align": "center",
+          "size": 42
+        },
+        {
+          "type": "image",
+          "box": [
+            101,
+            1258,
+            286,
+            235
+          ],
+          "crop": [
+            101,
+            1258,
+            286,
+            235
+          ],
+          "alt": "A man and a woman chatting on a sofa."
+        },
+        {
+          "type": "image",
+          "box": [
+            403,
+            1255,
+            288,
+            230
+          ],
+          "crop": [
+            403,
+            1255,
+            288,
+            230
+          ],
+          "alt": "People seated at a lounge reading the Corgi Times."
+        },
+        {
+          "type": "image",
+          "box": [
+            707,
+            1248,
+            309,
+            237
+          ],
+          "crop": [
+            707,
+            1248,
+            309,
+            237
+          ],
+          "alt": "Copies of the Corgi Times and Corgi merchandise spread on a table."
+        },
+        {
+          "type": "image",
+          "box": [
+            1023,
+            1248,
+            286,
+            237
+          ],
+          "crop": [
+            1023,
+            1248,
+            286,
+            237
+          ],
+          "alt": "A table of snacks and printed papers at an event."
+        },
+        {
+          "type": "image",
+          "box": [
+            101,
+            1511,
+            286,
+            200
+          ],
+          "crop": [
+            101,
+            1511,
+            286,
+            200
+          ],
+          "alt": "Guests mingling in a dim bar."
+        },
+        {
+          "type": "image",
+          "box": [
+            406,
+            1511,
+            288,
+            200
+          ],
+          "crop": [
+            406,
+            1511,
+            288,
+            200
+          ],
+          "alt": "A crowded room of people gathered at tables."
+        },
+        {
+          "type": "image",
+          "box": [
+            707,
+            1511,
+            309,
+            203
+          ],
+          "crop": [
+            707,
+            1511,
+            309,
+            203
+          ],
+          "alt": "A screen showing a map above a car dashboard simulator."
+        },
+        {
+          "type": "image",
+          "box": [
+            1023,
+            1511,
+            286,
+            203
+          ],
+          "crop": [
+            1023,
+            1511,
+            286,
+            203
+          ],
+          "alt": "Three people standing at a booth with a Corgi banner."
+        },
+        {
+          "type": "text",
+          "box": [
+            256,
+            1737,
+            969,
+            30
+          ],
+          "font": "sans-italic",
+          "align": "center",
+          "size": 25,
+          "html": "<p>We've had so many amazing events so far and can't wait to see our community grow!</p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            106,
+            1792,
+            1198,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "text",
+          "box": [
+            504,
+            1829,
+            454,
+            53
+          ],
+          "font": "display",
+          "align": "center",
+          "size": 24,
+          "html": "<p><strong>Want to sponsor the Corgi Times?<br>contact us at erika@corgi.com</strong></p>"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Obvious partnership and London",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/ff6893e5-8e93-4b90-b793-fd1782409f21/issue20_page4.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "box": [
+            304,
+            97,
+            845,
+            115
+          ],
+          "crop": [
+            304,
+            97,
+            845,
+            115
+          ],
+          "alt": "Corgi Times blackletter logo flanked by two corgi silhouettes.",
+          "decorative": true
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [
+            350,
+            283,
+            776,
+            79
+          ],
+          "text": "OBVIOUS x CORGI PARTNERSHIP",
+          "font": "poster",
+          "align": "center",
+          "size": 76
+        },
+        {
+          "type": "text",
+          "box": [
+            88,
+            412,
+            1250,
+            102
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 27,
+          "html": "<p><em>Obvious is introducing software engineering on autopilot, backed by up to $1 million in liability insurance through its partnership with Corgi. Its platform enables teams to design, train, and refine their own autonomous software factories.</em></p>"
+        },
+        {
+          "type": "text",
+          "box": [
+            88,
+            539,
+            1193,
+            60
+          ],
+          "font": "serif",
+          "align": "left",
+          "size": 21,
+          "html": "<p><em>Together, Obvious and Corgi are launching the Obvious Seal, a first-of-its-kind autonomous PR approval backed by liability coverage, even without human review.</em></p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            67,
+            606,
+            1294,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            88,
+            671,
+            596,
+            44
+          ],
+          "text": "GTM & AI Builders Brunch",
+          "font": "display",
+          "align": "left",
+          "size": 40
+        },
+        {
+          "type": "text",
+          "box": [
+            88,
+            742,
+            601,
+            428
+          ],
+          "font": "serif",
+          "align": "justify",
+          "size": 22,
+          "html": "<p>Bringing together builders, operators, and go-to-market professionals, the GTM &amp; AI Builders Brunch created a space for conversations around the evolving role of AI in business and technology.</p><p>The morning focused on practical applications of AI, from improving everyday GTM workflows to building systems that can scale alongside growing teams.<br>Over coffee and brunch, attendees exchanged ideas, shared their experiences, and explored what the next generation of AI-powered businesses might look like heading into 2027.</p><p>Thank you to everyone who joined us. We're looking forward to continuing these conversations and bringing more builders together and hosting more often.</p>"
+        },
+        {
+          "type": "rule",
+          "box": [
+            712,
+            663,
+            4,
+            1202
+          ],
+          "style": "solid",
+          "dir": "v"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            746,
+            666,
+            588,
+            46
+          ],
+          "text": "Corgi London Spotlight",
+          "font": "display",
+          "align": "left",
+          "size": 40
+        },
+        {
+          "type": "text",
+          "box": [
+            742,
+            742,
+            604,
+            455
+          ],
+          "font": "serif",
+          "align": "justify",
+          "size": 22,
+          "html": "<p>A little Corgi across the pond! Our London cafe brings the same great coffee and welcoming atmosphere we love in San Francisco to the heart of London.</p><p>We're all about creating spaces where people can come together, whether it's for a morning coffee, a casual meeting, or an afternoon spent working on something exciting.</p><p>It's been great to see the Corgi community grow beyond San Francisco and connect with more people around the world.</p><p>There's something special about bringing people together over a good cup of coffee, no matter the city.<br>If you're ever in London, stop by, grab a drink, and make yourself at home. We'd love to see you!</p>"
+        },
+        {
+          "type": "image",
+          "box": [
+            74,
+            1316,
+            235,
+            203
+          ],
+          "crop": [
+            74,
+            1316,
+            235,
+            203
+          ],
+          "alt": "Illustrated corgi wearing glasses typing on a laptop.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            382,
+            1302,
+            307,
+            256
+          ],
+          "crop": [
+            382,
+            1302,
+            307,
+            256
+          ],
+          "alt": "Attendees standing and chatting at the brunch."
+        },
+        {
+          "type": "image",
+          "box": [
+            57,
+            1611,
+            311,
+            244
+          ],
+          "crop": [
+            57,
+            1611,
+            311,
+            244
+          ],
+          "alt": "Group photo of brunch attendees in front of a screen reading \"GTM & AI Builders Brunch\"."
+        },
+        {
+          "type": "image",
+          "box": [
+            412,
+            1643,
+            242,
+            212
+          ],
+          "crop": [
+            412,
+            1643,
+            242,
+            212
+          ],
+          "alt": "Illustrated corgi flying with a red cape.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            760,
+            1260,
+            283,
+            263
+          ],
+          "crop": [
+            760,
+            1260,
+            283,
+            263
+          ],
+          "alt": "A copy of the Corgi Times London edition with the headline \"Archie and the Grand Tour of Europe\"."
+        },
+        {
+          "type": "image",
+          "box": [
+            1083,
+            1260,
+            281,
+            260
+          ],
+          "crop": [
+            1083,
+            1260,
+            281,
+            260
+          ],
+          "alt": "Corgi T-shirts hanging on a line beneath greenery."
+        },
+        {
+          "type": "image",
+          "box": [
+            763,
+            1599,
+            288,
+            260
+          ],
+          "crop": [
+            763,
+            1599,
+            288,
+            260
+          ],
+          "alt": "Interior of the London cafe with a display screen."
+        },
+        {
+          "type": "image",
+          "box": [
+            1081,
+            1599,
+            283,
+            260
+          ],
+          "crop": [
+            1081,
+            1599,
+            283,
+            260
+          ],
+          "alt": "Exterior of a London building with tall arched windows."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "Corgi Cafe menu",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/64b1eee1-0ba7-42b2-943c-0c036f40e4cd/issue20_page5.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "insert-card",
+      "blocks": [
+        {
+          "type": "rule",
+          "box": [
+            57,
+            56,
+            1295,
+            4
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [
+            601,
+            71,
+            187,
+            97
+          ],
+          "text": "MENU",
+          "font": "poster",
+          "align": "center",
+          "size": 96
+        },
+        {
+          "type": "rule",
+          "box": [
+            57,
+            180,
+            1295,
+            4
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "image",
+          "box": [
+            44,
+            265,
+            551,
+            530
+          ],
+          "crop": [
+            44,
+            265,
+            551,
+            530
+          ],
+          "alt": "Line drawing of the Corgi Cafe on a street corner, sign reading \"Corgi Cafe, Open 24/7\", with two Grand Opening sandwich boards.",
+          "decorative": true
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            1073,
+            265,
+            258,
+            57
+          ],
+          "text": "COFFEE",
+          "font": "display",
+          "align": "right",
+          "size": 60
+        },
+        {
+          "type": "list",
+          "box": [
+            631,
+            327,
+            703,
+            235
+          ],
+          "items": [
+            {
+              "value": "$6.50 - 7.30",
+              "label": "Mocha"
+            },
+            {
+              "value": "$5.00 - 5.80",
+              "label": "Americano"
+            },
+            {
+              "value": "$6.00 - 6.80",
+              "label": "Latte"
+            },
+            {
+              "value": "$5.50",
+              "label": "Cappuccino"
+            },
+            {
+              "value": "$4.00 - 4.80",
+              "label": "Drip Coffee"
+            },
+            {
+              "value": "$5.00 - 5.75",
+              "label": "Cafe au Lait"
+            },
+            {
+              "value": "$3.25",
+              "label": "Espresso"
+            },
+            {
+              "value": "$5.50 - 6.50",
+              "label": "Cold Brew"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            1081,
+            587,
+            244,
+            58
+          ],
+          "text": "DRINKS",
+          "font": "display",
+          "align": "right",
+          "size": 60
+        },
+        {
+          "type": "list",
+          "box": [
+            622,
+            654,
+            703,
+            120
+          ],
+          "items": [
+            {
+              "value": "$5.00 - 5.30",
+              "label": "Tea"
+            },
+            {
+              "value": "$2.50 - 3.50",
+              "label": "Milk"
+            },
+            {
+              "value": "$5.00 - 5.75",
+              "label": "Hot Chocolate"
+            },
+            {
+              "value": "$5.30 - 6.00",
+              "label": "Chai Latte"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            459,
+            906,
+            239,
+            57
+          ],
+          "text": "SNACKS",
+          "font": "display",
+          "align": "right",
+          "size": 60
+        },
+        {
+          "type": "list",
+          "box": [
+            58,
+            972,
+            644,
+            424
+          ],
+          "items": [
+            {
+              "value": "$5.25",
+              "label": "Chocolate Croissant"
+            },
+            {
+              "value": "$4.50",
+              "label": "Gingersnap Cookie"
+            },
+            {
+              "value": "$5.00",
+              "label": "Butter Croissant"
+            },
+            {
+              "value": "$5.00",
+              "label": "Brownie (GF)"
+            },
+            {
+              "value": "$3.00",
+              "label": "Uncrustables"
+            },
+            {
+              "value": "$3.49",
+              "label": "Bangers Chips"
+            },
+            {
+              "value": "$6.25",
+              "label": "Ube Croissant"
+            },
+            {
+              "value": "$6.25",
+              "label": "Savory Pull Apart"
+            },
+            {
+              "value": "$6.25",
+              "label": "Pistachio Berry Twice Bake"
+            },
+            {
+              "value": "$6.25",
+              "label": "Chocolate Hazelnut Twice Bake"
+            },
+            {
+              "value": "$4.50",
+              "label": "Blueberry Danish"
+            },
+            {
+              "value": "$4.50",
+              "label": "Brown Butter Chip Cookie"
+            },
+            {
+              "value": "$4.99",
+              "label": "Shin Ramyun (Spicy)"
+            },
+            {
+              "value": "$5.99",
+              "label": "Shin Black (Premium)"
+            },
+            {
+              "value": "$3.99",
+              "label": "Chobani Greek Yogurt"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            728,
+            880,
+            632,
+            543
+          ],
+          "crop": [
+            728,
+            880,
+            632,
+            543
+          ],
+          "alt": "Line drawing of the Corgi Cafe storefront with a \"Corgi Cafe Grand Opening!\" banner and outdoor tables.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            71,
+            1516,
+            239,
+            251
+          ],
+          "crop": [
+            71,
+            1516,
+            239,
+            251
+          ],
+          "alt": "Illustrated corgi hugging a croissant.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            398,
+            1520,
+            221,
+            247
+          ],
+          "crop": [
+            398,
+            1520,
+            221,
+            247
+          ],
+          "alt": "Illustrated corgi holding a coffee cup.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            751,
+            1520,
+            239,
+            247
+          ],
+          "crop": [
+            751,
+            1520,
+            239,
+            247
+          ],
+          "alt": "Illustrated corgi holding a chocolate chip cookie.",
+          "decorative": true
+        },
+        {
+          "type": "image",
+          "box": [
+            1087,
+            1520,
+            239,
+            247
+          ],
+          "crop": [
+            1087,
+            1520,
+            239,
+            247
+          ],
+          "alt": "Illustrated corgi holding an iced drink.",
+          "decorative": true
+        },
+        {
+          "type": "text",
+          "box": [
+            433,
+            1829,
+            530,
+            71
+          ],
+          "font": "serif",
+          "align": "center",
+          "size": 21,
+          "html": "<p><em>Write us a Yelp or Google review and get 20% off any item!</em></p><p><em>Want to be on the Corgi Times? Email eggmily@corgi.com</em></p>"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Bus route and careers",
+      "scan": "https://corgitimes.com/__l5e/assets-v1/2fdeef0d-0f0b-450a-9c76-327f4ced02a9/issue20_page6.jpg",
+      "size": [
+        1414,
+        2000
+      ],
+      "sheet": "insert-slip",
+      "blocks": [
+        {
+          "type": "rule",
+          "box": [
+            71,
+            139,
+            1246,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "image",
+          "box": [
+            71,
+            189,
+            601,
+            735
+          ],
+          "crop": [
+            71,
+            189,
+            601,
+            735
+          ],
+          "alt": "Rear of a Corgi-branded shuttle bus at night with lights on and a large corgi illustration on the back."
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "box": [
+            712,
+            177,
+            596,
+            163
+          ],
+          "text": "BUS ROUTE",
+          "font": "poster",
+          "align": "center",
+          "size": 160
+        },
+        {
+          "type": "table",
+          "box": [
+            733,
+            362,
+            553,
+            562
+          ],
+          "caption": "Corgi Shuttle · Mon - Fri · Y Combinator → Corgi Cafe · Frequency: Every hour · Service: 7:30 AM - 12:00 AM · Rest: 1:30 - 3:30 PM",
+          "head": [
+            "Y COMBINATOR",
+            "CORGI CAFE"
+          ],
+          "rows": [
+            [
+              "7:30 AM",
+              "8:00 AM"
+            ],
+            [
+              "8:30 AM",
+              "9:00 AM"
+            ],
+            [
+              "9:30 AM",
+              "10:00 AM"
+            ],
+            [
+              "10:30 AM",
+              "11:00 AM"
+            ],
+            [
+              "11:30 AM",
+              "12:00 PM"
+            ],
+            [
+              "12:30 PM",
+              "1:00 PM"
+            ],
+            [
+              "Rest period: 1:30 PM - 3:30 PM",
+              ""
+            ],
+            [
+              "4:30 PM",
+              "5:00 PM"
+            ],
+            [
+              "5:30 PM",
+              "6:00 PM"
+            ],
+            [
+              "6:30 PM",
+              "7:00 PM"
+            ],
+            [
+              "7:30 PM",
+              "8:00 PM"
+            ],
+            [
+              "8:30 PM",
+              "9:00 PM"
+            ],
+            [
+              "9:30 PM",
+              "10:00 PM"
+            ],
+            [
+              "10:30 PM",
+              "11:00 PM"
+            ],
+            [
+              "11:30 PM",
+              "12:00 AM"
+            ]
+          ]
+        },
+        {
+          "type": "rule",
+          "box": [
+            80,
+            993,
+            1196,
+            6
+          ],
+          "style": "dots-end",
+          "dir": "h"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "box": [
+            65,
+            1048,
+            492,
+            83
+          ],
+          "text": "Career Opportunities",
+          "font": "poster",
+          "align": "left",
+          "size": 80
+        },
+        {
+          "type": "list",
+          "box": [
+            58,
+            1170,
+            274,
+            527
+          ],
+          "title": "Software Engineering Roles",
+          "items": [
+            {
+              "label": "Hyperbolic",
+              "detail": "is hiring for a Member of Technical Staff to build AI inference infrastructure."
+            },
+            {
+              "label": "Mach9",
+              "detail": "is hiring for a Perception Engineer to develop machine perception systems."
+            },
+            {
+              "label": "Clera",
+              "detail": "is hiring for a Founding Harness Engineer to build core AI systems."
+            },
+            {
+              "label": "Mercor",
+              "detail": "is hiring for a Backend Software Engineer to scale infrastructure."
+            },
+            {
+              "label": "Pantograph",
+              "detail": "is hiring for a Robotics Machine Learning Engineer to develop intelligent robotic systems."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "box": [
+            385,
+            1170,
+            273,
+            527
+          ],
+          "title": "GTM Roles",
+          "items": [
+            {
+              "label": "Harvey",
+              "detail": "is hiring for a Global Head of Sales Development to lead sales growth."
+            },
+            {
+              "label": "Sierra",
+              "detail": "is hiring for a Revenue Operations Lead to streamline revenue operations."
+            },
+            {
+              "label": "Sentry",
+              "detail": "is hiring for a Sales Engineer to support technical sales."
+            },
+            {
+              "label": "Cognition",
+              "detail": "is hiring for a Strategic Finance Lead to drive GTM financial strategy."
+            },
+            {
+              "label": "Sift",
+              "detail": "is hiring for an Events Marketing Manager to drive brand engagement through events."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            783,
+            1090,
+            511,
+            689
+          ],
+          "crop": [
+            783,
+            1090,
+            511,
+            689
+          ],
+          "alt": "A desk with a monitor and plants beside window blinds, with an illustrated corgi holding a coffee mug overlaid at top right."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2822 @@
+{
+ "id": "sf-18",
+ "edition": "sf",
+ "number": 18,
+ "title": "Slush Edition",
+ "date": null,
+ "dateApprox": "2026-11",
+ "motto": "“The world you grew up in no longer exists”",
+ "mascot": "Trudy",
+ "address": "9 Claude Lane, San Francisco, CA • Helsinki, Finland",
+ "notes": [
+  "No date is printed on this issue. The events it covers run November 17-19, 2026 (Slush week), so date is null and dateApprox is 2026-11.",
+  "Original typo kept (p5): \"here’s what’s our schedule is while we’re in town.\"",
+  "Original typo kept (p7): \"BRING YOUR COMPLETED GAME TO THE REGISTER FOR 20% YOUR DRINK!\" (missing \"off\").",
+  "Original inconsistency (p2 vs p5): the fireside chat is printed as Thursday November 19 on page 2 but as 18 NOV, 1:00 pm - 3pm on page 5. The poster on page 2 says Day 1 Slush, 1PM, Antler Office.",
+  "Original inconsistency (p2): Emily’s talk is 1:40 - 2:05 PM with a Q&A from 2:30 - 3:00 PM, as printed.",
+  "Original inconsistency (p8): the timetable rest period reads 1:30 PM - 3:30 PM but service resumes at 4:30 PM; header says service 7:30 AM - 12:00 AM.",
+  "p3: the last drink name \"Coretado\" is partly hidden behind its mug photo in the print; name read from the visible part and the mug sleeve.",
+  "p6: the Slush menu list has a \"GOODIE BAG FOOD FOR GRAB\" heading with no items under it, as printed.",
+  "p7: cryptogram is a full substitution given by the hint; solution BIG IDEAS START HERE is certain. Scramble and ladder answers fit every clue (ladder COLD-GOLD-GOAD-LOAD-LEAD).",
+  "p7: sudoku checked by script, exactly one solution. Word search: all 14 words found by script.",
+  "p1 comic dialogue speakers (TSA officer, Corgi) are inferred from the speech-bubble tails."
+ ],
+ "pages": [
+  {
+   "n": 1,
+   "name": "Front page",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/4481c6af-2df5-407b-8dda-926cc5e9057e/cover18.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "masthead",
+     "variant": "cover",
+     "website": "CORGI INSURANCE• WWW.CORGI.COM • CORGITIMES.SUBSTACK.COM",
+     "motto": "“THE WORLD YOU GREW UP IN NO LONGER EXISTS”",
+     "editionLabel": "PRINT ISSUE 18 SLUSH EDITION",
+     "dateline": "9 CLAUDE LANE, SAN FRANCISCO, CA • HELSINKI, FINLAND",
+     "title": "Corgi Times",
+     "ears": {
+      "left": [
+       92,
+       189,
+       217,
+       103
+      ],
+      "right": [
+       1184,
+       182,
+       194,
+       110
+      ]
+     },
+     "box": [
+      71,
+      103,
+      1308,
+      277
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      92,
+      401,
+      1276,
+      574
+     ],
+     "alt": "A corgi sits on a stool under spotlights on a stage with large SLUSH signs",
+     "box": [
+      92,
+      401,
+      1276,
+      574
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "From the desk of Trudy",
+     "font": "script",
+     "align": "left",
+     "size": 30,
+     "box": [
+      110,
+      1007,
+      309,
+      35
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "Corgi Takes on Slush 2026 in Helsinki",
+     "font": "display",
+     "align": "center",
+     "size": 58,
+     "box": [
+      103,
+      1061,
+      332,
+      239
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>Hello, and welcome back to the Corgi Times.</p><p>The Corgi team is packing their bags and heading to Helsinki, Finland, for Slush 2026! We’re joining founders, investors, and builders from around the world for one of the biggest startup and VC gatherings of the year.</p>",
+     "font": "sans-italic",
+     "align": "left",
+     "size": 20,
+     "box": [
+      509,
+      1025,
+      292,
+      297
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>And we’re not just attending! Corgi has a packed lineup of events throughout Slush week.</p><p>From arcade games to happy hours to fireside chats, we are partnering with startups for ways to connect throughout the conference.</p>",
+     "font": "sans-italic",
+     "align": "left",
+     "size": 20,
+     "box": [
+      810,
+      1025,
+      279,
+      297
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>We’re all about bringing ambitious people together and creating spaces for great conversations.</p><p>We’re excited to meet new faces, reconnect with familiar ones, and share what we’re building with the global startup community. We’d love to see you there!</p>",
+     "font": "sans-italic",
+     "align": "left",
+     "size": 20,
+     "box": [
+      1096,
+      1022,
+      283,
+      300
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      71,
+      1361,
+      1299,
+      7
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "TRUDY’S CARRY-ON LUGGAGE ESSENTIALS",
+     "font": "poster",
+     "align": "center",
+     "size": 64,
+     "box": [
+      274,
+      1379,
+      834,
+      71
+     ]
+    },
+    {
+     "type": "comic",
+     "title": "Trudy’s Carry-On Luggage Essentials",
+     "box": [
+      103,
+      1460,
+      1258,
+      283
+     ],
+     "panels": [
+      {
+       "crop": [
+        106,
+        1462,
+        205,
+        279
+       ],
+       "alt": "A corgi waits beside a rolling suitcase near an airport security checkpoint sign",
+       "dialogue": []
+      },
+      {
+       "crop": [
+        318,
+        1462,
+        203,
+        279
+       ],
+       "alt": "A TSA officer leans over a counter toward the corgi",
+       "dialogue": [
+        "TSA officer: Anything to declare?"
+       ]
+      },
+      {
+       "crop": [
+        528,
+        1462,
+        184,
+        279
+       ],
+       "alt": "The corgi looks up at the officer",
+       "dialogue": [
+        "Corgi: Just the essentials."
+       ]
+      },
+      {
+       "crop": [
+        719,
+        1462,
+        207,
+        279
+       ],
+       "alt": "The officer opens the suitcase to find it packed with bags of dog treats",
+       "dialogue": []
+      },
+      {
+       "crop": [
+        933,
+        1462,
+        198,
+        279
+       ],
+       "alt": "The officer looks at the corgi",
+       "dialogue": [
+        "TSA officer: Where are your clothes?"
+       ]
+      },
+      {
+       "crop": [
+        1140,
+        1462,
+        219,
+        279
+       ],
+       "alt": "The corgi smiles with its eyes closed",
+       "dialogue": [
+        "Corgi: Priorities."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      71,
+      1762,
+      1299,
+      7
+     ]
+    },
+    {
+     "type": "ticker",
+     "box": [
+      71,
+      1768,
+      1299,
+      163
+     ],
+     "items": [
+      "<strong>OPENAI</strong> SECURES $11 BILLION AT $1.25 TRILLION VALUATION",
+      "<strong>GOOGLE</strong> UNVEILS NEW AI CHIPS TO BOOST COMPUTING POWER",
+      "<strong>META</strong> EXPANDS AI AGE VERIFICATION TO PROTECT TEEN USERS",
+      "<strong>AI DEBT</strong> CONCERNS GROW AS INVESTORS QUESTION <strong>MARKET RISKS</strong>"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Emily Yuan at Slush",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/9c62cc48-b274-47e1-ba9f-f79f0ceac2dd/issue18_page1.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "rule",
+     "style": "dotted",
+     "dir": "h",
+     "box": [
+      62,
+      42,
+      1290,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "CORGI TAKES OVER HELSINKI",
+     "font": "poster",
+     "align": "center",
+     "size": 57,
+     "box": [
+      433,
+      62,
+      566,
+      71
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dotted",
+     "dir": "h",
+     "box": [
+      62,
+      145,
+      1290,
+      5
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      203,
+      186,
+      376,
+      127
+     ],
+     "alt": "Slush logo",
+     "box": [
+      203,
+      186,
+      376,
+      127
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "EMILY YUAN ON STAGE AT SLUSH",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 37,
+     "box": [
+      799,
+      186,
+      516,
+      106
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      120,
+      371,
+      543,
+      548
+     ],
+     "alt": "Portrait photo of a smiling woman with long dark hair",
+     "box": [
+      120,
+      371,
+      543,
+      548
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>Corgi Co-Founder and COO Emily Yuan will be speaking at Slush 2026, sharing her perspective on building and scaling Corgi, from early days to navigating growth in a regulated industry.</p><p>Her session will explore what it takes to build a long lasting company, how technology is reshaping insurance and lessons for founders working at the intersection of innovation and regulation.</p>",
+     "font": "serif",
+     "align": "left",
+     "size": 24,
+     "box": [
+      771,
+      362,
+      569,
+      339
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><strong>Catch Emily’s talk on Thursday, November 19 from 1:40 - 2:05 PM, followed by a Q&amp;A from 2:30 - 3:00 PM.</strong></p>",
+     "font": "serif-bold",
+     "align": "left",
+     "size": 24,
+     "box": [
+      771,
+      764,
+      566,
+      106
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      62,
+      917,
+      1290,
+      5
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      44,
+      954,
+      203,
+      177
+     ],
+     "alt": "Illustration of a winged corgi flying",
+     "decorative": true,
+     "box": [
+      44,
+      954,
+      203,
+      177
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "GET INSURED WITH US",
+     "font": "poster",
+     "align": "center",
+     "size": 42,
+     "box": [
+      323,
+      981,
+      194,
+      133
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      557,
+      972,
+      274,
+      133
+     ],
+     "alt": "Hand-drawn arrow pointing to the QR code",
+     "decorative": true,
+     "box": [
+      557,
+      972,
+      274,
+      133
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      866,
+      949,
+      198,
+      198
+     ],
+     "alt": "QR code",
+     "box": [
+      866,
+      949,
+      198,
+      198
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1122,
+      954,
+      212,
+      177
+     ],
+     "alt": "Illustration of a winged corgi flying",
+     "decorative": true,
+     "box": [
+      1122,
+      954,
+      212,
+      177
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      62,
+      1174,
+      1290,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "WHAT IT TAKES TO BUILD A UNICORN",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 32,
+     "box": [
+      150,
+      1251,
+      362,
+      97
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "A Fireside Chat With Corgi",
+     "font": "serif",
+     "align": "center",
+     "size": 28,
+     "box": [
+      138,
+      1354,
+      389,
+      35
+     ],
+     "style": "italic"
+    },
+    {
+     "type": "text",
+     "html": "<p>Nico Laqua and Emily Yuan, Corgi’s co-founders, will join a fireside chat with Christine Keung of J2 Ventures in Helsinki. The event takes place on Thursday November 19 at Merimiehenkatu 36 D, 00150 Helsinki, Finland.</p><p>Doors open at 1:00 PM with drinks and mingling, the fireside chat begins at 1:30 PM, audience Q&amp;A starts at 2:15 PM, and drinks and networking will continue from 2:30 - 3:00 PM.</p>",
+     "font": "serif",
+     "align": "left",
+     "size": 21,
+     "box": [
+      103,
+      1435,
+      486,
+      380
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      721,
+      1237,
+      643,
+      642
+     ],
+     "alt": "Event poster reading: Corgi, J2 Ventures, Fireside Chat, Day 1 Slush, Moderated by Christine Keung, GP @J2VC, Co-Founders of Corgi, 1PM, Antler Office. Photos of the moderator and two co-founders.",
+     "box": [
+      721,
+      1237,
+      643,
+      642
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Corgi Cafe drinks",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/cf6f0dd6-5d5f-4120-8ade-0fc0ec413853/issue18_page2.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "masthead",
+     "variant": "inside",
+     "title": "Corgi Times",
+     "box": [
+      262,
+      124,
+      893,
+      120
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "PRESENTS",
+     "font": "spur",
+     "align": "center",
+     "size": 23,
+     "box": [
+      650,
+      265,
+      168,
+      28
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      115,
+      368,
+      141,
+      180
+     ],
+     "alt": "Cup of Pally Pick-Me-Up with a Pally sleeve",
+     "box": [
+      115,
+      368,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      27,
+      551,
+      318,
+      80
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Pally Pick-Me-Up",
+       "value": "$7.50",
+       "by": "Pally",
+       "detail": "Pistachio syrup latte with vanilla cold foam"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      385,
+      368,
+      141,
+      180
+     ],
+     "alt": "Cup of Llama Chai with a LlamaIndex sleeve",
+     "box": [
+      385,
+      368,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      297,
+      551,
+      318,
+      80
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Llama Chai",
+       "value": "$7",
+       "by": "LlamaIndex",
+       "detail": "Iced toasted brown sugar cinnamon chai"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      658,
+      368,
+      141,
+      180
+     ],
+     "alt": "Cup of The Niural AI Payroll Float with a Niural AI sleeve",
+     "box": [
+      658,
+      368,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      569,
+      551,
+      318,
+      80
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "The Niural AI Payroll Float",
+       "value": "$7",
+       "by": "Niural AI",
+       "detail": "Iced espresso, whole milk, French vanilla &amp; cold foam"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      928,
+      368,
+      141,
+      180
+     ],
+     "alt": "Cup of Pendo Vanilla Flow with a Pendo sleeve",
+     "box": [
+      928,
+      368,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      840,
+      551,
+      318,
+      80
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Pendo Vanilla Flow",
+       "value": "$6.50",
+       "by": "Pendo",
+       "detail": "Iced black tea, milk &amp; French vanilla"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1188,
+      364,
+      141,
+      180
+     ],
+     "alt": "Cup of The Zero Click with a ZeroClick sleeve",
+     "box": [
+      1188,
+      364,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      1099,
+      546,
+      304,
+      72
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "The Zero Click",
+       "value": "$6.50",
+       "by": "ZeroClick",
+       "detail": "Double espresso &amp; coconut water"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      115,
+      668,
+      141,
+      180
+     ],
+     "alt": "Cup of The Next Wave with a TensorWave sleeve",
+     "box": [
+      115,
+      668,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      27,
+      852,
+      318,
+      85
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "The Next Wave",
+       "value": "$14",
+       "by": "TensorWave",
+       "detail": "Blue spirulina, banana, coconut, almond butter &amp; protein"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      385,
+      668,
+      141,
+      180
+     ],
+     "alt": "Cup of Refresh Token with a Clerk sleeve",
+     "box": [
+      385,
+      668,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      297,
+      852,
+      318,
+      85
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Refresh Token",
+       "value": "$14",
+       "by": "Clerk",
+       "detail": "Blueberry, blackberry, coconut water &amp; vanilla protein"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      658,
+      668,
+      141,
+      180
+     ],
+     "alt": "Cup of The World’s Spookiest Drink with a Willow sleeve",
+     "box": [
+      658,
+      668,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      569,
+      852,
+      318,
+      103
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "The World’s Spookiest Drink",
+       "value": "$14.50",
+       "by": "Willow",
+       "detail": "Mango, pineapple, berries, coconut water, protein &amp; yogurt swirl"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      928,
+      668,
+      141,
+      180
+     ],
+     "alt": "Cup of Flow State with a Oasis HQ sleeve",
+     "box": [
+      928,
+      668,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      840,
+      852,
+      318,
+      85
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Flow State",
+       "value": "$6.50",
+       "by": "Oasis HQ",
+       "detail": "Tea, lemonade, blue spirulina &amp; blueberry syrup"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1188,
+      663,
+      141,
+      179
+     ],
+     "alt": "Cup of SECUR-I-TEA with a VioletX sleeve",
+     "box": [
+      1188,
+      663,
+      141,
+      179
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      1099,
+      845,
+      304,
+      74
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "SECUR-I-TEA",
+       "value": "$7.50",
+       "by": "VioletX",
+       "detail": "Lavender matcha latte"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      173,
+      1022,
+      141,
+      180
+     ],
+     "alt": "Cup of Arize & Shine with a Arize sleeve",
+     "box": [
+      173,
+      1022,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      85,
+      1207,
+      318,
+      71
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Arize &amp; Shine",
+       "value": "$6.50",
+       "by": "Arize",
+       "detail": "Cold brew with sweetened cold foam"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      504,
+      1022,
+      141,
+      180
+     ],
+     "alt": "Cup of Capy Matcha with a Capy sleeve",
+     "box": [
+      504,
+      1022,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      415,
+      1207,
+      318,
+      71
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Capy Matcha",
+       "value": "$8",
+       "by": "Capy",
+       "detail": "Matcha, banana, dates &amp; milk"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      818,
+      1022,
+      141,
+      180
+     ],
+     "alt": "Cup of the fillmore with a Metaview sleeve",
+     "box": [
+      818,
+      1022,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      730,
+      1207,
+      318,
+      71
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "the fillmore",
+       "value": "$6.50",
+       "by": "Metaview",
+       "detail": "Cold brew with sweetened cold foam"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1096,
+      1022,
+      141,
+      166
+     ],
+     "alt": "Cup of Autumn Spice Latte with a Autumn sleeve",
+     "box": [
+      1096,
+      1022,
+      141,
+      166
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      1007,
+      1202,
+      318,
+      74
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Autumn Spice Latte",
+       "value": "$6.50",
+       "by": "Autumn",
+       "detail": "Espresso, oat milk, pumpkin spice"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      173,
+      1299,
+      141,
+      171
+     ],
+     "alt": "Cup of microfocus with a micro1 sleeve",
+     "box": [
+      173,
+      1299,
+      141,
+      171
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      85,
+      1478,
+      318,
+      72
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "microfocus",
+       "value": "$7",
+       "by": "micro1",
+       "detail": "Espresso, milk, lion’s mane &amp; vanilla drizzle"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      504,
+      1299,
+      141,
+      171
+     ],
+     "alt": "Cup of Brew Daytona with a Daytona sleeve",
+     "box": [
+      504,
+      1299,
+      141,
+      171
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      415,
+      1478,
+      318,
+      72
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Brew Daytona",
+       "value": "$6.50",
+       "by": "Daytona",
+       "detail": "Cold brew &amp; coconut water"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      813,
+      1299,
+      141,
+      168
+     ],
+     "alt": "Cup of Chakra with a HackerRank sleeve",
+     "box": [
+      813,
+      1299,
+      141,
+      168
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      725,
+      1472,
+      318,
+      69
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Chakra",
+       "value": "$7",
+       "by": "HackerRank",
+       "detail": "Cold brew with blue spirulina milk foam"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1061,
+      1308,
+      141,
+      156
+     ],
+     "alt": "Cup of Coretado with a CoreWeave sleeve",
+     "box": [
+      1061,
+      1308,
+      141,
+      156
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      972,
+      1463,
+      318,
+      74
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Coretado",
+       "value": "$5.50",
+       "by": "CoreWeave",
+       "detail": "Espresso, steamed milk"
+      }
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      53,
+      1667,
+      1299,
+      7
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Special thanks to all our Corgi Cafe partners!",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 21,
+     "box": [
+      650,
+      1691,
+      430,
+      28
+     ]
+    },
+    {
+     "type": "list",
+     "title": "CORGI TIMES STAFF:",
+     "font": "serif",
+     "box": [
+      85,
+      1750,
+      256,
+      71
+     ],
+     "items": [
+      {
+       "label": "ERIKA LEE"
+      },
+      {
+       "label": "EMILY WONG"
+      }
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "v",
+     "box": [
+      408,
+      1729,
+      5,
+      159
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      513,
+      1741,
+      866,
+      150
+     ],
+     "alt": "Partner logos: Sent, Arize, Capy, a V-shaped mark, Context.dev, Comp AI, LlamaIndex, Metaview, Willow, ZeroClick, Oasis HQ, HackerRank, Novus, Niural AI, Pendo, Daytona, micro1, VioletX, Clerk, TensorWave, zerohash, Pally, Autumn, CoreWeave",
+     "box": [
+      513,
+      1741,
+      866,
+      150
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Corgi Community",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/f584d7ff-f674-49ea-b626-50c383f4e9a0/issue18_page3.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "masthead",
+     "variant": "inside",
+     "title": "Corgi Times",
+     "box": [
+      256,
+      103,
+      901,
+      120
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "CORGI COMMUNITY",
+     "font": "poster",
+     "align": "center",
+     "size": 177,
+     "box": [
+      141,
+      304,
+      1170,
+      186
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      106,
+      580,
+      1202,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Run Club",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 28,
+     "box": [
+      309,
+      645,
+      171,
+      35
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      110,
+      707,
+      283,
+      217
+     ],
+     "alt": "Runners stretching on a city street",
+     "box": [
+      110,
+      707,
+      283,
+      217
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      403,
+      707,
+      286,
+      217
+     ],
+     "alt": "Runners on a palm-lined sidewalk",
+     "box": [
+      403,
+      707,
+      286,
+      217
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      103,
+      951,
+      286,
+      198
+     ],
+     "alt": "A group gathered in a bright room",
+     "box": [
+      103,
+      951,
+      286,
+      198
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      403,
+      946,
+      286,
+      203
+     ],
+     "alt": "A crowd mingling indoors after a run",
+     "box": [
+      403,
+      946,
+      286,
+      203
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Bracelets and Beads",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 28,
+     "box": [
+      848,
+      645,
+      350,
+      35
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      716,
+      707,
+      286,
+      209
+     ],
+     "alt": "Hands stringing beads at a table",
+     "box": [
+      716,
+      707,
+      286,
+      209
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1016,
+      707,
+      277,
+      209
+     ],
+     "alt": "A group posing in front of a mural",
+     "box": [
+      1016,
+      707,
+      277,
+      209
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      716,
+      937,
+      283,
+      216
+     ],
+     "alt": "Trays of beads and strings on a table",
+     "box": [
+      716,
+      937,
+      283,
+      216
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1016,
+      937,
+      277,
+      209
+     ],
+     "alt": "A corgi paw beside beaded bracelets and keychains",
+     "box": [
+      1016,
+      937,
+      277,
+      209
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Pancake World Record Stacking Event",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 28,
+     "box": [
+      226,
+      1170,
+      385,
+      71
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      101,
+      1255,
+      288,
+      239
+     ],
+     "alt": "A group in costumes posing indoors, one dressed as a stick of butter",
+     "box": [
+      101,
+      1255,
+      288,
+      239
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      403,
+      1251,
+      286,
+      242
+     ],
+     "alt": "People stacking pancakes at a table",
+     "box": [
+      403,
+      1251,
+      286,
+      242
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      101,
+      1511,
+      288,
+      200
+     ],
+     "alt": "A large group seated and standing in a room",
+     "box": [
+      101,
+      1511,
+      288,
+      200
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      410,
+      1511,
+      279,
+      200
+     ],
+     "alt": "People watching as a man gestures in a room",
+     "box": [
+      410,
+      1511,
+      279,
+      200
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": ".tech Domains Halloween Party",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 28,
+     "box": [
+      774,
+      1202,
+      451,
+      32
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      707,
+      1251,
+      309,
+      233
+     ],
+     "alt": "Guests in Halloween costumes posing together",
+     "box": [
+      707,
+      1251,
+      309,
+      233
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1025,
+      1251,
+      283,
+      233
+     ],
+     "alt": "A smiling guest beside a table of cups",
+     "box": [
+      1025,
+      1251,
+      283,
+      233
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      707,
+      1511,
+      309,
+      203
+     ],
+     "alt": "Two guests in costume, one in a hard hat and one holding a SLOW sign",
+     "box": [
+      707,
+      1511,
+      309,
+      203
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1022,
+      1511,
+      288,
+      203
+     ],
+     "alt": "Guests holding a .tech banner",
+     "box": [
+      1022,
+      1511,
+      288,
+      203
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>We’ve had so many amazing events so far and can’t wait to see our community grow!</p>",
+     "font": "sans",
+     "align": "center",
+     "size": 27,
+     "box": [
+      239,
+      1732,
+      946,
+      39
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      106,
+      1794,
+      1202,
+      5
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><strong>Want to sponsor the Corgi Times?<br>contact us at erika@corgi.com</strong></p>",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 23,
+     "box": [
+      500,
+      1829,
+      468,
+      53
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Corgi in Finland",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/37c0778e-7ea3-459a-87ae-262078e25522/issue18_page4.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "masthead",
+     "variant": "inside",
+     "title": "Corgi Times",
+     "box": [
+      300,
+      97,
+      848,
+      115
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "CORGI IN FINLAND",
+     "font": "poster",
+     "align": "center",
+     "size": 71,
+     "box": [
+      498,
+      283,
+      438,
+      80
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><em>We’re heading to Finland for Slush and a week of events, bringing together founders, builders, and investors for drinks, conversations, and a bit of recovery in between.</em></p>",
+     "font": "serif",
+     "align": "left",
+     "size": 26,
+     "box": [
+      88,
+      433,
+      1170,
+      80
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><em>From Slush side events to saunas and breakfasts, here’s what’s our schedule is while we’re in town.</em></p>",
+     "font": "serif",
+     "align": "left",
+     "size": 19,
+     "box": [
+      88,
+      551,
+      954,
+      28
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      71,
+      604,
+      1287,
+      5
+     ]
+    },
+    {
+     "type": "list",
+     "title": null,
+     "font": "sans",
+     "box": [
+      80,
+      668,
+      631,
+      1246
+     ],
+     "items": [
+      {
+       "label": "17 NOV",
+       "detail": "Arcade Games &amp; Drinks for Early Builders",
+       "value": "4:00 pm - 7:00pm"
+      },
+      {
+       "label": "17 NOV",
+       "detail": "Slush Investors Boat Party",
+       "value": "7:00 pm - 10:00pm"
+      },
+      {
+       "label": "18 NOV",
+       "detail": "What It Takes to Build a Unicorn: A Fireside Chat with Corgi",
+       "value": "1:00 pm - 3pm"
+      },
+      {
+       "label": "18 NOV",
+       "detail": "Slush Hour: Open Bar &amp; Bites",
+       "value": "6:00 pm - 8:30pm"
+      },
+      {
+       "label": "18 NOV",
+       "detail": "Founders Wellness Night",
+       "value": "9:00 pm - 11:00 pm"
+      },
+      {
+       "label": "19 NOV",
+       "detail": "Founders Breakfast Recovery Sauna",
+       "value": "8:00 AM - 11:00 AM"
+      }
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "v",
+     "box": [
+      714,
+      665,
+      5,
+      1202
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "A Week of Events:",
+     "font": "display",
+     "align": "left",
+     "size": 53,
+     "box": [
+      746,
+      668,
+      569,
+      60
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>We’re heading to Helsinki, Finland, for Slush, one of the world’s biggest gatherings of startup founders, investors, and tech leaders.</p><p>While Slush officially takes place November 18–19, there’s plenty happening beyond the conference floor. Throughout the week, Corgi is bringing together builders, investors, and friends for a series of events around Helsinki.</p><p>From casual drinks and good food to conversations about what’s next in tech, we’re making the most of our time in Finland. We’re also leaving room for a few recovery sessions between the busy days.</p><p>Whether you’re in town for Slush or simply looking to meet interesting people, we’d love to see you at one of our gatherings.</p><p><strong>Join us: luma.com/usecorgi</strong></p>",
+     "font": "serif",
+     "align": "justify",
+     "size": 19,
+     "box": [
+      744,
+      760,
+      604,
+      530
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      725,
+      1317,
+      663,
+      539
+     ],
+     "alt": "Watercolor illustration of a corgi in a knit hat and scarf trotting past snowy trees",
+     "box": [
+      725,
+      1317,
+      663,
+      539
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Slush Menu and SF Menu",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/2f166c93-a432-4efe-b02f-dccd629105c2/issue18_page5.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "insert-card",
+   "blocks": [
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      110,
+      51,
+      1246,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "SLUSH MENU",
+     "font": "poster",
+     "align": "center",
+     "size": 95,
+     "box": [
+      507,
+      62,
+      398,
+      92
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      110,
+      168,
+      1246,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "DRINKS",
+     "font": "display",
+     "align": "left",
+     "size": 53,
+     "box": [
+      101,
+      198,
+      221,
+      49
+     ]
+    },
+    {
+     "type": "list",
+     "font": "serif",
+     "align": "right",
+     "box": [
+      318,
+      198,
+      224,
+      336
+     ],
+     "items": [
+      {
+       "label": "Americano"
+      },
+      {
+       "label": "Hot Chocolate"
+      },
+      {
+       "label": "Vanilla Latte"
+      },
+      {
+       "label": "Matcha"
+      },
+      {
+       "label": "Black/Green Tea"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      551,
+      209,
+      173,
+      592
+     ],
+     "alt": "Three paper coffee cups with a Corgi logo",
+     "decorative": true,
+     "box": [
+      551,
+      209,
+      173,
+      592
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "GOODIE BAG FOOD FOR GRAB",
+     "font": "display",
+     "align": "left",
+     "size": 53,
+     "box": [
+      103,
+      610,
+      323,
+      198
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      751,
+      194,
+      587,
+      654
+     ],
+     "alt": "Line drawing of a Corgi espresso bar pop-up at a conference in Helsinki, with a corgi asleep in front of the counter",
+     "box": [
+      751,
+      194,
+      587,
+      654
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      74,
+      886,
+      1299,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "SF MENU",
+     "font": "poster",
+     "align": "center",
+     "size": 95,
+     "box": [
+      562,
+      901,
+      283,
+      97
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      71,
+      1015,
+      1299,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "SNACKS",
+     "font": "display",
+     "align": "right",
+     "size": 57,
+     "box": [
+      456,
+      1025,
+      235,
+      57
+     ]
+    },
+    {
+     "type": "list",
+     "title": "SNACKS",
+     "font": "serif",
+     "style": "leader",
+     "box": [
+      53,
+      1087,
+      645,
+      428
+     ],
+     "items": [
+      {
+       "label": "Chocolate Croissant",
+       "value": "$5.25"
+      },
+      {
+       "label": "Gingersnap Cookie",
+       "value": "$4.50"
+      },
+      {
+       "label": "Butter Croissant",
+       "value": "$5.00"
+      },
+      {
+       "label": "Brownie (GF)",
+       "value": "$5.00"
+      },
+      {
+       "label": "Uncrustables",
+       "value": "$3.00"
+      },
+      {
+       "label": "Bangers Chips",
+       "value": "$3.49"
+      },
+      {
+       "label": "Ube Croissant",
+       "value": "$6.25"
+      },
+      {
+       "label": "Savory Pull Apart",
+       "value": "$6.25"
+      },
+      {
+       "label": "Pistachio Berry Twice Bake",
+       "value": "$6.25"
+      },
+      {
+       "label": "Chocolate Hazelnut Twice Bake",
+       "value": "$6.25"
+      },
+      {
+       "label": "Blueberry Danish",
+       "value": "$4.50"
+      },
+      {
+       "label": "Brown Butter Chip Cookie",
+       "value": "$4.50"
+      },
+      {
+       "label": "Shin Ramyun (Spicy)",
+       "value": "$4.99"
+      },
+      {
+       "label": "Shin Black (Premium)",
+       "value": "$5.99"
+      },
+      {
+       "label": "Chobani Greek Yogurt",
+       "value": "$3.99"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "COFFEE",
+     "font": "display",
+     "align": "right",
+     "size": 57,
+     "box": [
+      1128,
+      1025,
+      239,
+      57
+     ]
+    },
+    {
+     "type": "list",
+     "title": "COFFEE",
+     "font": "serif",
+     "style": "leader",
+     "box": [
+      716,
+      1082,
+      654,
+      223
+     ],
+     "items": [
+      {
+       "label": "Mocha",
+       "value": "$6.50 - 7.30"
+      },
+      {
+       "label": "Americano",
+       "value": "$5.00 - 5.80"
+      },
+      {
+       "label": "Latte",
+       "value": "$6.00 - 6.80"
+      },
+      {
+       "label": "Cappuccino",
+       "value": "$5.50"
+      },
+      {
+       "label": "Drip Coffee",
+       "value": "$4.00 - 4.80"
+      },
+      {
+       "label": "Cafe au Lait",
+       "value": "$5.00 - 5.75"
+      },
+      {
+       "label": "Espresso",
+       "value": "$3.25"
+      },
+      {
+       "label": "Cold Brew",
+       "value": "$5.50 - 6.50"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "DRINKS",
+     "font": "display",
+     "align": "right",
+     "size": 57,
+     "box": [
+      1131,
+      1322,
+      230,
+      53
+     ]
+    },
+    {
+     "type": "list",
+     "title": "DRINKS",
+     "font": "serif",
+     "style": "leader",
+     "box": [
+      712,
+      1393,
+      654,
+      110
+     ],
+     "items": [
+      {
+       "label": "Tea",
+       "value": "$5.00 - 5.30"
+      },
+      {
+       "label": "Milk",
+       "value": "$2.50 - 3.50"
+      },
+      {
+       "label": "Hot Chocolate",
+       "value": "$5.00 - 5.75"
+      },
+      {
+       "label": "Chai Latte",
+       "value": "$5.30 - 6.00"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      88,
+      1547,
+      1276,
+      247
+     ],
+     "alt": "Four watercolor corgis standing on hind legs, holding a croissant, a coffee cup, a cookie and an iced drink",
+     "decorative": true,
+     "box": [
+      88,
+      1547,
+      1276,
+      247
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><em>Write us a Yelp or Google review and get 20% off any item!</em></p><p><em>Want to be on the Corgi Times? Email us at erika@corgi.com</em></p>",
+     "font": "serif",
+     "align": "center",
+     "size": 19,
+     "box": [
+      438,
+      1812,
+      566,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "name": "Puzzles",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/19507d63-72c3-43e4-9c9b-955080c825cd/issue18_page6.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "insert-pullout",
+   "blocks": [
+    {
+     "type": "masthead",
+     "variant": "inside",
+     "title": "Corgi Times",
+     "box": [
+      292,
+      124,
+      840,
+      115
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "PRESENTS:",
+     "font": "spur",
+     "align": "center",
+     "size": 19,
+     "box": [
+      645,
+      247,
+      133,
+      23
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "Word Scramble",
+     "font": "poster",
+     "align": "center",
+     "size": 57,
+     "box": [
+      106,
+      332,
+      283,
+      67
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "scramble",
+     "title": "Word Scramble",
+     "intro": "From Helsinki to the heart of Slush, big ideas are brewing. Unscramble these words inspired by the founders, connections, and startup energy taking over Finland.",
+     "box": [
+      74,
+      415,
+      445,
+      292
+     ],
+     "items": [
+      {
+       "hint": "The city where Slush takes over with stages, side events, and startup energy.",
+       "prompt": "KIHLSENI",
+       "answer": "HELSINKI"
+      },
+      {
+       "hint": "The ambitious people Slush is built for.",
+       "prompt": "SODNREUF",
+       "answer": "FOUNDERS"
+      },
+      {
+       "hint": "What fills the calendar from coffee chats to side events.",
+       "prompt": "SINGETME",
+       "answer": "MEETINGS"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "The Corgi “SLUSH WEEK” Cryptogram",
+     "font": "poster",
+     "align": "center",
+     "size": 48,
+     "box": [
+      799,
+      332,
+      562,
+      53
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "cryptogram",
+     "title": "The Corgi “SLUSH WEEK” Cryptogram",
+     "intro": "Big ideas, bold founders, and endless possibilities. Crack the code to reveal a message inspired by the energy of Slush in Helsinki!",
+     "cipher": "OVT VQRNF FGNEG URER",
+     "clues": {
+      "O": "B",
+      "U": "H",
+      "N": "A",
+      "Q": "D",
+      "G": "T",
+      "V": "I",
+      "T": "G",
+      "E": "R",
+      "F": "S",
+      "R": "E"
+     },
+     "difficulty": "Helsinki Level",
+     "solution": "BIG IDEAS START HERE",
+     "box": [
+      615,
+      417,
+      760,
+      219
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "THE \" SLUSH \" WORD LADDER",
+     "font": "poster",
+     "align": "center",
+     "size": 42,
+     "box": [
+      133,
+      778,
+      265,
+      92
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "ladder",
+     "title": "THE \" SLUSH \" WORD LADDER",
+     "intro": "From chilly Helsinki to new opportunities at Slush! Change one letter at a time. Every step must be a valid 4-letter English word.",
+     "box": [
+      74,
+      893,
+      433,
+      300
+     ],
+     "items": [
+      {
+       "prompt": "COLD",
+       "hint": "A winter day in Helsinki",
+       "given": true
+      },
+      {
+       "prompt": "",
+       "hint": "A precious metal",
+       "answer": "GOLD"
+      },
+      {
+       "prompt": "",
+       "hint": "To urge someone into action",
+       "answer": "GOAD"
+      },
+      {
+       "prompt": "",
+       "hint": "To put on a vehicle",
+       "answer": "LOAD"
+      },
+      {
+       "prompt": "LEAD",
+       "hint": "Potential customer/connection",
+       "given": true
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>BRING YOUR COMPLETED GAME TO THE REGISTER FOR 20% YOUR DRINK!</p>",
+     "font": "poster",
+     "align": "center",
+     "size": 21,
+     "box": [
+      495,
+      686,
+      164,
+      498
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "SLUSH MAZE",
+     "font": "poster",
+     "align": "center",
+     "size": 39,
+     "box": [
+      658,
+      716,
+      164,
+      49
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><em>Find the Main Stage!</em></p><p><em>It’s Slush week in Helsinki, and Trudy is on her way to the stage.</em></p><p><em>Help her make her way through the conference!</em></p>",
+     "font": "serif",
+     "align": "center",
+     "size": 18,
+     "box": [
+      668,
+      795,
+      168,
+      375
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "maze",
+     "crop": [
+      841,
+      703,
+      523,
+      521
+     ],
+     "alt": "Square line maze",
+     "box": [
+      841,
+      703,
+      523,
+      521
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "SUDOKU",
+     "font": "poster",
+     "align": "center",
+     "size": 53,
+     "box": [
+      292,
+      1202,
+      136,
+      57
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "sudoku",
+     "box": [
+      57,
+      1281,
+      592,
+      592
+     ],
+     "grid": [
+      "..36....7",
+      ".......15",
+      ".5..7.68.",
+      "..98.....",
+      "1.2..7..8",
+      "...1.2...",
+      ".4.......",
+      "7.....3.9",
+      "8.1..42.."
+     ],
+     "solution": [
+      "913685427",
+      "687423915",
+      "254971683",
+      "479856132",
+      "162347598",
+      "538192764",
+      "345269871",
+      "726518349",
+      "891734256"
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "WORD SEARCH",
+     "font": "poster",
+     "align": "center",
+     "size": 49,
+     "box": [
+      990,
+      1258,
+      216,
+      57
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "wordsearch",
+     "title": "Puzzle List:",
+     "box": [
+      700,
+      1338,
+      679,
+      495
+     ],
+     "grid": [
+      "QEJSGNITEEMEYDT",
+      "IZISSRWZTEJDXOC",
+      "VKKPRRRDLNKTMUG",
+      "RPNOQEOIBZREHAA",
+      "CXMIWZDTVUDASNT",
+      "PKHXSKWNSCGSUUH",
+      "HZPEZLROUECCLAK",
+      "QPIDJREJWOVDSSR",
+      "KRTGZTRHSJFNOCT",
+      "ZMCKSHJFNORDICG",
+      "FBHTVIPCCOFFEEC",
+      "VBADGEYEEBCWRVM",
+      "WQIQZHGSTARTUPS",
+      "VSNSKROWTENIOPV",
+      "UEGATSWZLCKTDPS"
+     ],
+     "words": [
+      "INVESTORS",
+      "STARTUPS",
+      "HELSINKI",
+      "MEETINGS",
+      "FOUNDERS",
+      "NETWORK",
+      "COFFEE",
+      "NORDIC",
+      "STAGE",
+      "PITCH",
+      "BADGE",
+      "SAUNA",
+      "SLUSH",
+      "DEMO"
+     ],
+     "gridBox": [
+      827,
+      1338,
+      551,
+      495
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Bus Route and Careers",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/4f367eec-47d6-4158-86c6-ef9e0951cd46/issue18_page7.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      67,
+      143,
+      1250,
+      5
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      71,
+      189,
+      601,
+      737
+     ],
+     "alt": "A Corgi-branded school bus parked on a city street at night, string lights along its side",
+     "box": [
+      71,
+      189,
+      601,
+      737
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "BUS ROUTE",
+     "font": "poster",
+     "align": "center",
+     "size": 177,
+     "box": [
+      707,
+      177,
+      601,
+      163
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Corgi Shuttle · Mon - Fri · Y Combinator → Corgi Cafe · Frequency: Every hour · Service: 7:30 AM - 12:00 AM · Rest: 1:30 - 3:30 PM",
+     "head": [
+      "Y COMBINATOR",
+      "CORGI CAFE"
+     ],
+     "box": [
+      734,
+      362,
+      555,
+      562
+     ],
+     "rows": [
+      [
+       "7:30 AM",
+       "8:00 AM"
+      ],
+      [
+       "8:30 AM",
+       "9:00 AM"
+      ],
+      [
+       "9:30 AM",
+       "10:00 AM"
+      ],
+      [
+       "10:30 AM",
+       "11:00 AM"
+      ],
+      [
+       "11:30 AM",
+       "12:00 PM"
+      ],
+      [
+       "12:30 PM",
+       "1:00 PM"
+      ],
+      [
+       "Rest period: 1:30 PM - 3:30 PM",
+       ""
+      ],
+      [
+       "4:30 PM",
+       "5:00 PM"
+      ],
+      [
+       "5:30 PM",
+       "6:00 PM"
+      ],
+      [
+       "6:30 PM",
+       "7:00 PM"
+      ],
+      [
+       "7:30 PM",
+       "8:00 PM"
+      ],
+      [
+       "8:30 PM",
+       "9:00 PM"
+      ],
+      [
+       "9:30 PM",
+       "10:00 PM"
+      ],
+      [
+       "10:30 PM",
+       "11:00 PM"
+      ],
+      [
+       "11:30 PM",
+       "12:00 AM"
+      ]
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      80,
+      993,
+      1202,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "Career Opportunities",
+     "font": "poster",
+     "align": "left",
+     "size": 78,
+     "box": [
+      65,
+      1043,
+      495,
+      88
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Software Engineering Roles",
+     "font": "serif",
+     "box": [
+      58,
+      1167,
+      300,
+      530
+     ],
+     "items": [
+      {
+       "label": "Notion",
+       "detail": "is hiring for a Technical Program Manager to coordinate engineering projects."
+      },
+      {
+       "label": "Mandolin",
+       "detail": "is hiring for a Member of Technical Staff to build and improve its core product."
+      },
+      {
+       "label": "Ashby",
+       "detail": "is hiring for a Staff Platform Engineer to scale infrastructure."
+      },
+      {
+       "label": "Sciforium",
+       "detail": "is hiring for a Distributed Training and Inference Engineer to optimize AI model training."
+      },
+      {
+       "label": "Sift",
+       "detail": "is hiring for a Senior Backend Software Engineer to develop infrastructure for agentic AI."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "GTM Roles",
+     "font": "serif",
+     "box": [
+      385,
+      1167,
+      262,
+      525
+     ],
+     "items": [
+      {
+       "label": "Runway",
+       "detail": "is hiring for a Marketing Manager to drive enterprise growth."
+      },
+      {
+       "label": "David AI",
+       "detail": "is hiring for a Head of Marketing to lead brand growth."
+      },
+      {
+       "label": "Clera",
+       "detail": "is hiring for a GTM Associate to drive growth in physical AI."
+      },
+      {
+       "label": "LangChain",
+       "detail": "is hiring for a Global Head of GTM Enablement to lead sales strategy and training."
+      },
+      {
+       "label": "Pylon",
+       "detail": "is hiring for a Sales Development Representative to expand customer acquisition."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      783,
+      1091,
+      513,
+      689
+     ],
+     "alt": "Bright office interior with plants and people working at tables, with an illustrated corgi holding a coffee mug in the corner",
+     "box": [
+      783,
+      1091,
+      513,
+      689
+     ]
+    }
+   ]
+  }
+ ]
+}

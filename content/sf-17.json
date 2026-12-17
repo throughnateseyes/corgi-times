@@ -1,0 +1,2603 @@
+{
+ "id": "sf-17",
+ "edition": "sf",
+ "number": 17,
+ "title": "Pancake Edition",
+ "date": "2026-11-04",
+ "motto": "“Growth solves all issues”",
+ "mascot": "Trudy",
+ "address": "9 Claude Lane, San Francisco, CA",
+ "notes": [
+  "Original typo kept (p7): \"BRING YOUR COMPLETED GAME TO THE REGISTER FOR 20% YOUR DRINK!\" (missing \"off\").",
+  "p6 poem line kept as printed: \"a streamlined quoting an underwriting process\". The em dash in \"do you listen—do you listen to,\" is in the printed poem.",
+  "p6: contact email on the menu reads erika@corgi.insure, while page 4 reads erika@corgi.com, as printed.",
+  "p3 (Corgi Cafe drinks) is the same layout as issue 18 page 3, except the staff list adds ANAMIKA KHALEGHIAN. The last drink name \"Coretado\" is partly hidden behind its mug photo.",
+  "Original inconsistency (p8): timetable rest period reads 1:30 PM - 3:30 PM but service resumes at 4:30 PM.",
+  "p7: word search list prints \"COLLEGE TOUR\" with a space; it is found in the grid as COLLEGETOUR. All 14 words found by script.",
+  "p7: sudoku checked by script, exactly one solution. Cryptogram is a full substitution given by the hint; solution NEXT STOP. YOUR NEXT CHAPTER is certain. Ladder ROAD-READ-REAL-REAM-TEAM fits every clue.",
+  "p1 comic dialogue speakers (Man, Corgi) are inferred from the speech-bubble tails."
+ ],
+ "pages": [
+  {
+   "n": 1,
+   "name": "Front page",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/3f4acea4-3ca5-4af5-a99c-18a54170c28c/cover17.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "masthead",
+     "variant": "cover",
+     "website": "CORGI INSURANCE• WWW.CORGI.COM • CORGITIMES.SUBSTACK.COM",
+     "motto": "“GROWTH SOLVES ALL ISSUES”",
+     "editionLabel": "PRINT ISSUE 17 PANCAKE EDITION",
+     "dateline": "9 CLAUDE LANE, SAN FRANCISCO, CA • 11/04/26",
+     "title": "Corgi Times",
+     "ears": {
+      "left": [
+       92,
+       189,
+       217,
+       103
+      ],
+      "right": [
+       1184,
+       182,
+       194,
+       110
+      ]
+     },
+     "box": [
+      71,
+      103,
+      1308,
+      277
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      106,
+      392,
+      666,
+      553
+     ],
+     "alt": "Six people in food costumes, including whipped cream, a pancake, butter and bacon, posing in a room",
+     "box": [
+      106,
+      392,
+      666,
+      553
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      792,
+      392,
+      553,
+      553
+     ],
+     "alt": "Several people steadying a very tall stack of pancakes beside an official attempt sign for the tallest stack of pancakes",
+     "box": [
+      792,
+      392,
+      553,
+      553
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "From the desk of Trudy",
+     "font": "script",
+     "align": "left",
+     "size": 30,
+     "box": [
+      110,
+      1004,
+      309,
+      39
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "Pancakes, Startups & a Guinness World Record Attempt",
+     "font": "display",
+     "align": "center",
+     "size": 53,
+     "box": [
+      71,
+      1057,
+      392,
+      269
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>Hello, and welcome back to the Corgi Times.</p><p>We hosted Pancake AI’s launch party alongside an official Guinness World Records attempt for the tallest stack of pancakes.</p><p>Our café has seen plenty of ambitious ideas, but this one called for a measuring tape.</p>",
+     "font": "sans-italic",
+     "align": "left",
+     "size": 20,
+     "box": [
+      509,
+      1000,
+      286,
+      327
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>The challenge was to beat 108.3 centimeters, or 42.64 inches, with a Guinness World Records adjudicator on-site to oversee the attempt.</p><p>While we didn’t quite break the record, we brought founders and builders together at 9 Claude Lane for pancakes, drinks, and a launch celebration with some extra height.</p>",
+     "font": "sans-italic",
+     "align": "left",
+     "size": 20,
+     "box": [
+      806,
+      1000,
+      279,
+      313
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>At Corgi, we love giving our community a place to meet, share ideas, and celebrate what they’re building.</p><p>This week, that meant making room for a startup launch and a stack of pancakes with record-breaking ambitions.</p><p>A big thank you to Pancake AI for teaming up with us, and to everyone who joined us at the café.</p>",
+     "font": "sans-italic",
+     "align": "left",
+     "size": 20,
+     "box": [
+      1103,
+      1000,
+      274,
+      339
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      71,
+      1363,
+      1299,
+      7
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "TRUDY HEADS TO A NETWORKING EVENT",
+     "font": "poster",
+     "align": "center",
+     "size": 64,
+     "box": [
+      286,
+      1384,
+      799,
+      71
+     ]
+    },
+    {
+     "type": "comic",
+     "title": "Trudy Heads to a Networking Event",
+     "box": [
+      80,
+      1471,
+      1311,
+      247
+     ],
+     "panels": [
+      {
+       "crop": [
+        85,
+        1472,
+        214,
+        242
+       ],
+       "alt": "A corgi in sunglasses and a black sweater walks past an AI STARTUP MIXER sign",
+       "dialogue": []
+      },
+      {
+       "crop": [
+        304,
+        1472,
+        214,
+        242
+       ],
+       "alt": "A man with a name badge greets the corgi",
+       "dialogue": [
+        "Man: Hey Trudy! What brings you here?"
+       ]
+      },
+      {
+       "crop": [
+        523,
+        1472,
+        212,
+        242
+       ],
+       "alt": "The corgi in sunglasses answers in a crowded room",
+       "dialogue": [
+        "Corgi: Looking to make valuable connections."
+       ]
+      },
+      {
+       "crop": [
+        741,
+        1472,
+        212,
+        242
+       ],
+       "alt": "The man gestures while asking a question",
+       "dialogue": [
+        "Man: Any particular industry?"
+       ]
+      },
+      {
+       "crop": [
+        958,
+        1472,
+        212,
+        242
+       ],
+       "alt": "The corgi, seen from behind, looks at a table of food",
+       "dialogue": []
+      },
+      {
+       "crop": [
+        1175,
+        1472,
+        214,
+        242
+       ],
+       "alt": "The corgi in sunglasses eats a snack",
+       "dialogue": [
+        "Corgi: Food tech."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      71,
+      1762,
+      1299,
+      7
+     ]
+    },
+    {
+     "type": "ticker",
+     "box": [
+      71,
+      1768,
+      1299,
+      159
+     ],
+     "items": [
+      "<strong>ANTHROPIC</strong> FILES FOR IPO",
+      "<strong>NVIDIA</strong> INVESTS $3 BILLION IN <strong>META</strong>",
+      "<strong>OPENAI</strong> RESUMES ADVANCED AI TRAINING",
+      "<strong>PHP SECURITY</strong> FLAWS SPARK GLOBAL PATCH"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Two new hires",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/21a1cd89-6c6b-419d-83ac-9b692885e378/issue17_page1.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "WARM WELCOME TO JOSH AND MORGAN",
+     "font": "poster",
+     "align": "center",
+     "size": 64,
+     "box": [
+      336,
+      150,
+      778,
+      74
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dotted",
+     "dir": "h",
+     "box": [
+      115,
+      249,
+      1225,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "JOSH LARICCIA JOINS AS HEAD OF DISTRIBUTION",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 25,
+     "box": [
+      200,
+      277,
+      415,
+      67
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>Corgi welcomes Josh LaRiccia as our new Head of Distribution, bringing experience building insurance partnerships and expanding access to coverage.</p><p>Josh co-founded First Insurance &amp; Risk Management, where he built the company’s distribution operations and helped onboard 15,000 users and 13,000 agencies to its platform.</p>",
+     "font": "serif",
+     "align": "left",
+     "size": 27,
+     "box": [
+      88,
+      410,
+      619,
+      399
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      18,
+      817,
+      689,
+      521
+     ],
+     "alt": "Portrait photo of a smiling bald man with a goatee in a dark suit",
+     "box": [
+      18,
+      817,
+      689,
+      521
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>At Corgi, Josh will lead our national distribution strategy and build relationships with agents, wholesalers, and retail brokers.</p><p>He’ll also work with our underwriting and product teams to identify underserved markets and develop new insurance programs. We’re excited to have Josh on board as we grow our partnerships across the country!</p>",
+     "font": "serif",
+     "align": "left",
+     "size": 27,
+     "box": [
+      71,
+      1418,
+      636,
+      403
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "MORGAN BEVIN JOINS AS VP, PUBLIC AFFAIRS OFFICER",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 25,
+     "box": [
+      852,
+      277,
+      398,
+      67
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>Corgi welcomes Morgan Bevin as our new VP, Public Affairs Officer. Morgan brings experience in government affairs, financial services, and emerging technology.</p><p>She joins us from Sternhell Group, where she advised clients on government relations, public policy, and regulatory strategy.</p><p>Morgan previously served on the U.S. House Committee on Financial Services, where she helped lead its financial technology agenda.</p>",
+     "font": "serif",
+     "align": "left",
+     "size": 27,
+     "box": [
+      778,
+      410,
+      539,
+      601
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      840,
+      1046,
+      433,
+      513
+     ],
+     "alt": "Portrait photo of a smiling woman with long dark hair in a dark blazer",
+     "box": [
+      840,
+      1046,
+      433,
+      513
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>At Corgi, Morgan will help lead our government affairs efforts as we expand our insurance offerings and infrastructure. We’re thrilled to welcome her to the team!</p>",
+     "font": "serif",
+     "align": "left",
+     "size": 27,
+     "box": [
+      778,
+      1600,
+      566,
+      203
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Corgi Cafe drinks",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/f73a0e2a-6b14-47b7-9ba3-1ae8e26758a9/issue17_page2.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "masthead",
+     "variant": "inside",
+     "title": "Corgi Times",
+     "box": [
+      262,
+      124,
+      893,
+      120
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "PRESENTS",
+     "font": "spur",
+     "align": "center",
+     "size": 23,
+     "box": [
+      650,
+      265,
+      168,
+      28
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      115,
+      368,
+      141,
+      180
+     ],
+     "alt": "Cup of Pally Pick-Me-Up with a Pally sleeve",
+     "box": [
+      115,
+      368,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      27,
+      551,
+      318,
+      80
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Pally Pick-Me-Up",
+       "value": "$7.50",
+       "by": "Pally",
+       "detail": "Pistachio syrup latte with vanilla cold foam"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      385,
+      368,
+      141,
+      180
+     ],
+     "alt": "Cup of Llama Chai with a LlamaIndex sleeve",
+     "box": [
+      385,
+      368,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      297,
+      551,
+      318,
+      80
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Llama Chai",
+       "value": "$7",
+       "by": "LlamaIndex",
+       "detail": "Iced toasted brown sugar cinnamon chai"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      658,
+      368,
+      141,
+      180
+     ],
+     "alt": "Cup of The Niural AI Payroll Float with a Niural AI sleeve",
+     "box": [
+      658,
+      368,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      569,
+      551,
+      318,
+      80
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "The Niural AI Payroll Float",
+       "value": "$7",
+       "by": "Niural AI",
+       "detail": "Iced espresso, whole milk, French vanilla &amp; cold foam"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      928,
+      368,
+      141,
+      180
+     ],
+     "alt": "Cup of Pendo Vanilla Flow with a Pendo sleeve",
+     "box": [
+      928,
+      368,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      840,
+      551,
+      318,
+      80
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Pendo Vanilla Flow",
+       "value": "$6.50",
+       "by": "Pendo",
+       "detail": "Iced black tea, milk &amp; French vanilla"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1188,
+      364,
+      141,
+      180
+     ],
+     "alt": "Cup of The Zero Click with a ZeroClick sleeve",
+     "box": [
+      1188,
+      364,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      1099,
+      546,
+      304,
+      72
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "The Zero Click",
+       "value": "$6.50",
+       "by": "ZeroClick",
+       "detail": "Double espresso &amp; coconut water"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      115,
+      668,
+      141,
+      180
+     ],
+     "alt": "Cup of The Next Wave with a TensorWave sleeve",
+     "box": [
+      115,
+      668,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      27,
+      852,
+      318,
+      85
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "The Next Wave",
+       "value": "$14",
+       "by": "TensorWave",
+       "detail": "Blue spirulina, banana, coconut, almond butter &amp; protein"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      385,
+      668,
+      141,
+      180
+     ],
+     "alt": "Cup of Refresh Token with a Clerk sleeve",
+     "box": [
+      385,
+      668,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      297,
+      852,
+      318,
+      85
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Refresh Token",
+       "value": "$14",
+       "by": "Clerk",
+       "detail": "Blueberry, blackberry, coconut water &amp; vanilla protein"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      658,
+      668,
+      141,
+      180
+     ],
+     "alt": "Cup of The World’s Spookiest Drink with a Willow sleeve",
+     "box": [
+      658,
+      668,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      569,
+      852,
+      318,
+      103
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "The World’s Spookiest Drink",
+       "value": "$14.50",
+       "by": "Willow",
+       "detail": "Mango, pineapple, berries, coconut water, protein &amp; yogurt swirl"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      928,
+      668,
+      141,
+      180
+     ],
+     "alt": "Cup of Flow State with a Oasis HQ sleeve",
+     "box": [
+      928,
+      668,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      840,
+      852,
+      318,
+      85
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Flow State",
+       "value": "$6.50",
+       "by": "Oasis HQ",
+       "detail": "Tea, lemonade, blue spirulina &amp; blueberry syrup"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1188,
+      663,
+      141,
+      179
+     ],
+     "alt": "Cup of SECUR-I-TEA with a VioletX sleeve",
+     "box": [
+      1188,
+      663,
+      141,
+      179
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      1099,
+      845,
+      304,
+      74
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "SECUR-I-TEA",
+       "value": "$7.50",
+       "by": "VioletX",
+       "detail": "Lavender matcha latte"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      173,
+      1022,
+      141,
+      180
+     ],
+     "alt": "Cup of Arize & Shine with a Arize sleeve",
+     "box": [
+      173,
+      1022,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      85,
+      1207,
+      318,
+      71
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Arize &amp; Shine",
+       "value": "$6.50",
+       "by": "Arize",
+       "detail": "Cold brew with sweetened cold foam"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      504,
+      1022,
+      141,
+      180
+     ],
+     "alt": "Cup of Capy Matcha with a Capy sleeve",
+     "box": [
+      504,
+      1022,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      415,
+      1207,
+      318,
+      71
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Capy Matcha",
+       "value": "$8",
+       "by": "Capy",
+       "detail": "Matcha, banana, dates &amp; milk"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      818,
+      1022,
+      141,
+      180
+     ],
+     "alt": "Cup of the fillmore with a Metaview sleeve",
+     "box": [
+      818,
+      1022,
+      141,
+      180
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      730,
+      1207,
+      318,
+      71
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "the fillmore",
+       "value": "$6.50",
+       "by": "Metaview",
+       "detail": "Cold brew with sweetened cold foam"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1096,
+      1022,
+      141,
+      166
+     ],
+     "alt": "Cup of Autumn Spice Latte with a Autumn sleeve",
+     "box": [
+      1096,
+      1022,
+      141,
+      166
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      1007,
+      1202,
+      318,
+      74
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Autumn Spice Latte",
+       "value": "$6.50",
+       "by": "Autumn",
+       "detail": "Espresso, oat milk, pumpkin spice"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      173,
+      1299,
+      141,
+      171
+     ],
+     "alt": "Cup of microfocus with a micro1 sleeve",
+     "box": [
+      173,
+      1299,
+      141,
+      171
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      85,
+      1478,
+      318,
+      72
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "microfocus",
+       "value": "$7",
+       "by": "micro1",
+       "detail": "Espresso, milk, lion’s mane &amp; vanilla drizzle"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      504,
+      1299,
+      141,
+      171
+     ],
+     "alt": "Cup of Brew Daytona with a Daytona sleeve",
+     "box": [
+      504,
+      1299,
+      141,
+      171
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      415,
+      1478,
+      318,
+      72
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Brew Daytona",
+       "value": "$6.50",
+       "by": "Daytona",
+       "detail": "Cold brew &amp; coconut water"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      813,
+      1299,
+      141,
+      168
+     ],
+     "alt": "Cup of Chakra with a HackerRank sleeve",
+     "box": [
+      813,
+      1299,
+      141,
+      168
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      725,
+      1472,
+      318,
+      69
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Chakra",
+       "value": "$7",
+       "by": "HackerRank",
+       "detail": "Cold brew with blue spirulina milk foam"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1061,
+      1308,
+      141,
+      156
+     ],
+     "alt": "Cup of Coretado with a CoreWeave sleeve",
+     "box": [
+      1061,
+      1308,
+      141,
+      156
+     ]
+    },
+    {
+     "type": "list",
+     "box": [
+      972,
+      1463,
+      318,
+      74
+     ],
+     "font": "sans",
+     "items": [
+      {
+       "label": "Coretado",
+       "value": "$5.50",
+       "by": "CoreWeave",
+       "detail": "Espresso, steamed milk"
+      }
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      53,
+      1667,
+      1299,
+      7
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Special thanks to all our Corgi Cafe partners!",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 21,
+     "box": [
+      650,
+      1691,
+      430,
+      28
+     ]
+    },
+    {
+     "type": "list",
+     "title": "CORGI TIMES STAFF:",
+     "font": "serif",
+     "box": [
+      67,
+      1750,
+      292,
+      92
+     ],
+     "items": [
+      {
+       "label": "ERIKA LEE"
+      },
+      {
+       "label": "ANAMIKA KHALEGHIAN"
+      },
+      {
+       "label": "EMILY WONG"
+      }
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "v",
+     "box": [
+      408,
+      1729,
+      5,
+      159
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      513,
+      1741,
+      866,
+      150
+     ],
+     "alt": "Partner logos: Sent, Arize, Capy, a V-shaped mark, Context.dev, Comp AI, LlamaIndex, Metaview, Willow, ZeroClick, Oasis HQ, HackerRank, Novus, Niural AI, Pendo, Daytona, micro1, VioletX, Clerk, TensorWave, zerohash, Pally, Autumn, CoreWeave",
+     "box": [
+      513,
+      1741,
+      866,
+      150
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Corgi Community",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/21265f9d-5c96-44c1-9288-8a9a25bd7888/issue17_page3.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "masthead",
+     "variant": "inside",
+     "title": "Corgi Times",
+     "box": [
+      256,
+      103,
+      901,
+      120
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "CORGI COMMUNITY",
+     "font": "poster",
+     "align": "center",
+     "size": 177,
+     "box": [
+      141,
+      304,
+      1170,
+      186
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      106,
+      580,
+      1202,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Founders Pickleball",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 28,
+     "box": [
+      209,
+      645,
+      410,
+      35
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      110,
+      707,
+      283,
+      217
+     ],
+     "alt": "Players on outdoor pickleball courts under a cloudy sky",
+     "box": [
+      110,
+      707,
+      283,
+      217
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      403,
+      707,
+      286,
+      217
+     ],
+     "alt": "A player bending to hit the ball on a pickleball court",
+     "box": [
+      403,
+      707,
+      286,
+      217
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      103,
+      951,
+      286,
+      198
+     ],
+     "alt": "Players on a fenced court with trees behind",
+     "box": [
+      103,
+      951,
+      286,
+      198
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      403,
+      951,
+      286,
+      198
+     ],
+     "alt": "Doubles players mid-rally on a pickleball court",
+     "box": [
+      403,
+      951,
+      286,
+      198
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "GMI AT SCALE",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 28,
+     "box": [
+      884,
+      645,
+      277,
+      35
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      716,
+      707,
+      286,
+      209
+     ],
+     "alt": "An audience seated in a hall facing a stage",
+     "box": [
+      716,
+      707,
+      286,
+      209
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1016,
+      707,
+      277,
+      209
+     ],
+     "alt": "Three men posing in front of a step-and-repeat banner with balloons",
+     "box": [
+      1016,
+      707,
+      277,
+      209
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      716,
+      937,
+      283,
+      216
+     ],
+     "alt": "An audience watching a presentation on a large screen",
+     "box": [
+      716,
+      937,
+      283,
+      216
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1016,
+      937,
+      277,
+      209
+     ],
+     "alt": "A large jack-o’-lantern figure beside a welcome sign",
+     "box": [
+      1016,
+      937,
+      277,
+      209
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Corgi Yoga",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 28,
+     "box": [
+      274,
+      1202,
+      189,
+      32
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      101,
+      1255,
+      288,
+      239
+     ],
+     "alt": "People lying on mats on a grassy hill with a city skyline behind",
+     "box": [
+      101,
+      1255,
+      288,
+      239
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      403,
+      1251,
+      286,
+      239
+     ],
+     "alt": "A person doing a yoga pose next to a corgi lying on a mat",
+     "box": [
+      403,
+      1251,
+      286,
+      239
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      101,
+      1511,
+      288,
+      200
+     ],
+     "alt": "A group doing yoga on a lawn near buildings",
+     "box": [
+      101,
+      1511,
+      288,
+      200
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      410,
+      1511,
+      279,
+      200
+     ],
+     "alt": "Close-up of a corgi on the grass",
+     "box": [
+      410,
+      1511,
+      279,
+      200
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Lovable x Girls into VC Buildathon",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 28,
+     "box": [
+      772,
+      1202,
+      495,
+      32
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      707,
+      1251,
+      309,
+      233
+     ],
+     "alt": "Four people holding awards, with a corgi in front",
+     "box": [
+      707,
+      1251,
+      309,
+      233
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1025,
+      1251,
+      283,
+      233
+     ],
+     "alt": "Attendees standing in a room as a corgi walks by",
+     "box": [
+      1025,
+      1251,
+      283,
+      233
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      707,
+      1511,
+      309,
+      203
+     ],
+     "alt": "Attendees presenting in a room",
+     "box": [
+      707,
+      1511,
+      309,
+      203
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      1022,
+      1511,
+      288,
+      203
+     ],
+     "alt": "A large group photo indoors",
+     "box": [
+      1022,
+      1511,
+      288,
+      203
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>We’ve had so many amazing events so far and can’t wait to see our community grow!</p>",
+     "font": "sans",
+     "align": "center",
+     "size": 27,
+     "box": [
+      239,
+      1732,
+      946,
+      39
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      106,
+      1794,
+      1202,
+      5
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><strong>Want to sponsor the Corgi Times?<br>contact us at erika@corgi.com</strong></p>",
+     "font": "serif-bold",
+     "align": "center",
+     "size": 23,
+     "box": [
+      500,
+      1829,
+      468,
+      53
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "name": "UPSL partnership",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/b0df5162-b5ae-4977-8148-f5b62d2cf309/issue17_page4.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "masthead",
+     "variant": "inside",
+     "title": "Corgi Times",
+     "box": [
+      300,
+      97,
+      848,
+      115
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "CORGI TAKES THE FIELD",
+     "font": "poster",
+     "align": "center",
+     "size": 71,
+     "box": [
+      430,
+      247,
+      574,
+      80
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><em>We’re joining a new team. Corgi has announced a three-year partnership with the United Premier Soccer League, making Golden by Corgi its official insurance and protection partner.</em></p>",
+     "font": "serif",
+     "align": "left",
+     "size": 26,
+     "box": [
+      88,
+      392,
+      1234,
+      74
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><em>The partnership covers more than 900 member clubs and approximately 37,000 registered players, coaches, and officials across sanctioned UPSL competitions nationwide.</em></p>",
+     "font": "serif",
+     "align": "left",
+     "size": 19,
+     "box": [
+      88,
+      513,
+      1175,
+      57
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      71,
+      590,
+      1287,
+      5
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      106,
+      804,
+      569,
+      262
+     ],
+     "alt": "Corgi logo and the UPSL crest side by side",
+     "box": [
+      106,
+      804,
+      569,
+      262
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "Less paperwork, more soccer",
+     "font": "display",
+     "align": "left",
+     "size": 30,
+     "box": [
+      746,
+      627,
+      513,
+      32
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>For UPSL clubs, the partnership makes the practical details easier. Coverage is automatic, certificates for fields and venues are handled ahead of the season, and there’s one place to report an incident.</p><p>Clubs also receive access to the Golden Standard, a safety and risk management resource hub offering guidance for safer playing environments.</p><p>The goal is straightforward: help club leaders spend less time navigating insurance and more time supporting their teams. Because the work behind the scenes matters just as much as what happens on the pitch.</p><p>Welcome to the Corgi family, UPSL. We’re excited for the seasons ahead.</p>",
+     "font": "serif",
+     "align": "justify",
+     "size": 23,
+     "box": [
+      742,
+      698,
+      580,
+      601
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "A new teammate for UPSL",
+     "font": "display",
+     "align": "left",
+     "size": 30,
+     "box": [
+      88,
+      1285,
+      437,
+      32
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>Running a soccer club takes more than putting a team on the field. Behind every match are people managing venues, organizing schedules, and making sure everyone is ready to play.</p><p>Through Golden by Corgi, UPSL now has one insurance program supporting its league, member clubs, and registered participants. It’s a chance to bring simpler coverage to the people keeping the game moving.</p><p>From local matches to national competition, we’re proud to support this soccer community.</p>",
+     "font": "serif",
+     "align": "justify",
+     "size": 23,
+     "box": [
+      85,
+      1357,
+      597,
+      410
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      760,
+      1304,
+      583,
+      548
+     ],
+     "alt": "Watercolor corgi in a soccer jersey standing on its hind legs beside a soccer ball",
+     "box": [
+      760,
+      1304,
+      583,
+      548
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Poem and menu",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/f1cd81fd-5a29-4e92-966a-67066c30452a/issue17_page5.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "insert-card",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "corgi cafe, oct 26, 2026",
+     "font": "serif",
+     "align": "center",
+     "size": 27,
+     "box": [
+      587,
+      88,
+      277,
+      32
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><em>alex wennerberg</em></p>",
+     "font": "serif",
+     "align": "center",
+     "size": 18,
+     "box": [
+      658,
+      147,
+      136,
+      21
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>caffeine chips<br>claw game<br>orange<br>saw like teeth, like...</p><p>my world, late nights<br>do you listen—do you listen to,<br>(tasteful American peanut pecan<br>a streamlined quoting an underwriting process<br>ISO 27018)<br>to me?</p><p>Trudy says: your next big idea<br>may come from a break<br>(model escape, model collapse)<br>orange like the sun, later</p>",
+     "font": "serif",
+     "align": "left",
+     "size": 27,
+     "box": [
+      138,
+      235,
+      601,
+      530
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      778,
+      216,
+      557,
+      530
+     ],
+     "alt": "Line drawing of a corner café with a hanging CORGI sign, a corgi asleep in the doorway, and a steaming cup of coffee",
+     "box": [
+      778,
+      216,
+      557,
+      530
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>alex wennerberg is a writer and software engineer. find him at alexwennerberg.com.</p>",
+     "font": "serif",
+     "align": "center",
+     "size": 15,
+     "box": [
+      923,
+      751,
+      332,
+      44
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      115,
+      919,
+      1241,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "OUR MENU",
+     "font": "poster",
+     "align": "center",
+     "size": 110,
+     "box": [
+      527,
+      946,
+      421,
+      110
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      115,
+      1091,
+      1241,
+      5
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      120,
+      1140,
+      486,
+      654
+     ],
+     "alt": "Three watercolor corgis standing on hind legs, each holding an iced drink",
+     "decorative": true,
+     "box": [
+      120,
+      1140,
+      486,
+      654
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "COFFEE",
+     "font": "display",
+     "align": "right",
+     "size": 57,
+     "box": [
+      1124,
+      1114,
+      226,
+      57
+     ]
+    },
+    {
+     "type": "list",
+     "title": "COFFEE",
+     "font": "serif",
+     "style": "leader",
+     "box": [
+      728,
+      1170,
+      622,
+      209
+     ],
+     "items": [
+      {
+       "label": "Mocha",
+       "value": "$6.50 - 7.30"
+      },
+      {
+       "label": "Americano",
+       "value": "$5.00 - 5.80"
+      },
+      {
+       "label": "Latte",
+       "value": "$6.00 - 6.80"
+      },
+      {
+       "label": "Cappuccino",
+       "value": "$5.50"
+      },
+      {
+       "label": "Drip Coffee",
+       "value": "$4.00 - 4.80"
+      },
+      {
+       "label": "Cafe au Lait",
+       "value": "$5.00 - 5.75"
+      },
+      {
+       "label": "Espresso",
+       "value": "$3.25"
+      },
+      {
+       "label": "Cold Brew",
+       "value": "$5.50 - 6.50"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "DRINKS",
+     "font": "display",
+     "align": "right",
+     "size": 57,
+     "box": [
+      1131,
+      1402,
+      216,
+      53
+     ]
+    },
+    {
+     "type": "list",
+     "title": "DRINKS",
+     "font": "serif",
+     "style": "leader",
+     "box": [
+      725,
+      1462,
+      622,
+      106
+     ],
+     "items": [
+      {
+       "label": "Tea",
+       "value": "$5.00 - 5.30"
+      },
+      {
+       "label": "Milk",
+       "value": "$2.50 - 3.50"
+      },
+      {
+       "label": "Hot Chocolate",
+       "value": "$5.00 - 5.75"
+      },
+      {
+       "label": "Chai Latte",
+       "value": "$5.30 - 6.00"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "SNACKS",
+     "font": "display",
+     "align": "right",
+     "size": 57,
+     "box": [
+      1119,
+      1596,
+      230,
+      57
+     ]
+    },
+    {
+     "type": "list",
+     "title": "SNACKS",
+     "font": "serif",
+     "style": "leader",
+     "box": [
+      725,
+      1661,
+      624,
+      247
+     ],
+     "items": [
+      {
+       "label": "Chocolate Croissant",
+       "value": "$5.25"
+      },
+      {
+       "label": "Ham &amp; Cheese Croissant",
+       "value": "$7.50"
+      },
+      {
+       "label": "Cookie",
+       "value": "$4.00"
+      },
+      {
+       "label": "Brownie",
+       "value": "$4.00"
+      },
+      {
+       "label": "Uncrustables",
+       "value": "$3.00"
+      },
+      {
+       "label": "Bangers Chips",
+       "value": "$3.49"
+      },
+      {
+       "label": "Morning Bun",
+       "value": "$4.50"
+      },
+      {
+       "label": "Cinnamon Roll",
+       "value": "$4.50"
+      },
+      {
+       "label": "Posana Bar",
+       "value": "$4.00"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><em>Write us a Yelp or Google review and get 20% off any item!</em></p><p><em>Want to be on the Corgi Times? Email us at erika@corgi.insure</em></p>",
+     "font": "serif",
+     "align": "center",
+     "size": 19,
+     "box": [
+      133,
+      1838,
+      548,
+      74
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "name": "Puzzles",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/1947d964-0f1f-4baa-b187-8b8ee615ebe5/issue17_page6.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "insert-pullout",
+   "blocks": [
+    {
+     "type": "masthead",
+     "variant": "inside",
+     "title": "Corgi Times",
+     "box": [
+      292,
+      124,
+      840,
+      115
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "PRESENTS:",
+     "font": "spur",
+     "align": "center",
+     "size": 19,
+     "box": [
+      645,
+      247,
+      133,
+      23
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "Word Scramble",
+     "font": "poster",
+     "align": "center",
+     "size": 57,
+     "box": [
+      106,
+      332,
+      283,
+      67
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "scramble",
+     "title": "Word Scramble",
+     "intro": "New campuses, fresh faces, and big ambitions. Unscramble these words inspired by Corgi’s college recruiting tour.",
+     "box": [
+      74,
+      415,
+      463,
+      309
+     ],
+     "items": [
+      {
+       "hint": "Where students study, connect, and meet the Corgi bus crew.",
+       "prompt": "SUPMAC",
+       "answer": "CAMPUS"
+      },
+      {
+       "hint": "What we’re looking for in the next generation of startup builders.",
+       "prompt": "LATNET",
+       "answer": "TALENT"
+      },
+      {
+       "hint": "Finding the right people to join the team and help build what’s next.",
+       "prompt": "GNITIURCER",
+       "answer": "RECRUITING"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "The Corgi “Next Chapter” Cryptogram",
+     "font": "poster",
+     "align": "center",
+     "size": 48,
+     "box": [
+      799,
+      332,
+      569,
+      53
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "cryptogram",
+     "title": "The Corgi “Next Chapter” Cryptogram",
+     "intro": "Fourteen universities, countless conversations, and new possibilities. Decode this message inspired by Corgi’s recruiting bus tour.",
+     "cipher": "MVCG HGLK. BLFI MVCG XSZKGVI",
+     "clues": {
+      "X": "C",
+      "M": "N",
+      "H": "S",
+      "F": "U",
+      "S": "H",
+      "K": "P",
+      "L": "O",
+      "I": "R",
+      "C": "X",
+      "Z": "A",
+      "V": "E",
+      "G": "T",
+      "B": "Y"
+     },
+     "difficulty": "Cross Country Level",
+     "solution": "NEXT STOP. YOUR NEXT CHAPTER",
+     "box": [
+      574,
+      417,
+      799,
+      274
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "THE \" ROAD TO TEAM \" WORD LADDER",
+     "font": "poster",
+     "align": "center",
+     "size": 42,
+     "box": [
+      120,
+      778,
+      292,
+      92
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "ladder",
+     "title": "THE \" ROAD TO TEAM \" WORD LADDER",
+     "intro": "From the college tour to building our crew! Change one letter at a time. Every step must be a valid 4-letter English word.",
+     "box": [
+      74,
+      884,
+      398,
+      274
+     ],
+     "items": [
+      {
+       "prompt": "ROAD",
+       "hint": "What the bus travels on",
+       "given": true
+      },
+      {
+       "prompt": "",
+       "hint": "Enjoy a book",
+       "answer": "READ"
+      },
+      {
+       "prompt": "",
+       "hint": "Genuine or authentic",
+       "answer": "REAL"
+      },
+      {
+       "prompt": "",
+       "hint": "A stack of paper",
+       "answer": "REAM"
+      },
+      {
+       "prompt": "TEAM",
+       "hint": "The people building Corgi",
+       "given": true
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p>BRING YOUR COMPLETED GAME TO THE REGISTER FOR 20% YOUR DRINK!</p>",
+     "font": "poster",
+     "align": "center",
+     "size": 21,
+     "box": [
+      472,
+      686,
+      164,
+      498
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "CORGI MAZE",
+     "font": "poster",
+     "align": "center",
+     "size": 39,
+     "box": [
+      658,
+      778,
+      163,
+      49
+     ]
+    },
+    {
+     "type": "text",
+     "html": "<p><em>Back to the Bus!</em></p><p><em>The campus tour is over, but Trudy has one more stop.</em></p><p><em>Help her find her way back to the Corgi bus!</em></p>",
+     "font": "serif",
+     "align": "center",
+     "size": 18,
+     "box": [
+      658,
+      875,
+      177,
+      300
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "maze",
+     "crop": [
+      840,
+      719,
+      525,
+      521
+     ],
+     "alt": "Square line maze",
+     "box": [
+      840,
+      719,
+      525,
+      521
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 2,
+     "text": "SUDOKU",
+     "font": "poster",
+     "align": "center",
+     "size": 53,
+     "box": [
+      292,
+      1202,
+      136,
+      57
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "sudoku",
+     "box": [
+      65,
+      1267,
+      592,
+      592
+     ],
+     "grid": [
+      "9.3.6....",
+      "...1...36",
+      ".8.......",
+      ".....96.7",
+      "1..73..8.",
+      "....85..1",
+      "3.5....1.",
+      "7.6...4..",
+      "8..473562"
+     ],
+     "solution": [
+      "913568274",
+      "254197836",
+      "687342159",
+      "538219647",
+      "162734985",
+      "479685321",
+      "345926718",
+      "726851493",
+      "891473562"
+     ]
+    },
+    {
+     "type": "puzzle",
+     "kind": "wordsearch",
+     "title": "Puzzle List:",
+     "box": [
+      672,
+      1304,
+      707,
+      513
+     ],
+     "gridBox": [
+      866,
+      1304,
+      513,
+      507
+     ],
+     "grid": [
+      "ARVBNFDKPIYQWBU",
+      "VPTCUDSUQHGLCLI",
+      "YSSNOITCENNOCVV",
+      "YRFEWRLJNMLKTOC",
+      "LLFRABDDALDRNOA",
+      "UINTNGJMEOFAJSM",
+      "YZSJHNBGKRTUBFP",
+      "VDEJPIEJFKSRMFU",
+      "HEYJTTZSSQYCUPS",
+      "ZFJIOIQARGZTJDG",
+      "KPOUGUNIVERSITY",
+      "ONRVKROWMAETNJW",
+      "RZKBHCOLQRBRSOC",
+      "ZYMLLEPCTNELATC",
+      "ROADTRIPDDPYDCN"
+     ],
+     "words": [
+      "COLLEGE TOUR",
+      "RECRUITING",
+      "UNIVERSITY",
+      "CAMPUS",
+      "TALENT",
+      "CAREERS",
+      "TEAMWORK",
+      "AMBITION",
+      "CONNECTIONS",
+      "STARTUP",
+      "CORGI",
+      "TRUDY",
+      "ROADTRIP",
+      "BUILDERS"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Bus Route and Careers",
+   "scan": "https://corgitimes.com/__l5e/assets-v1/1111a34b-51ec-4292-8091-b4b5cb7dd78f/issue17_page7.jpg",
+   "size": [
+    1414,
+    2000
+   ],
+   "sheet": "full",
+   "blocks": [
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      32,
+      143,
+      1370,
+      5
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      32,
+      194,
+      658,
+      810
+     ],
+     "alt": "A Corgi-branded school bus parked on a pier beside a docked aircraft carrier",
+     "box": [
+      32,
+      194,
+      658,
+      810
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "BUS ROUTE",
+     "font": "poster",
+     "align": "center",
+     "size": 194,
+     "box": [
+      734,
+      182,
+      658,
+      177
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Corgi Shuttle · Mon - Fri · Y Combinator → Corgi Cafe · Frequency: Every hour · Service: 7:30 AM - 12:00 AM · Rest: 1:30 - 3:30 PM",
+     "head": [
+      "Y COMBINATOR",
+      "CORGI CAFE"
+     ],
+     "box": [
+      760,
+      385,
+      606,
+      619
+     ],
+     "rows": [
+      [
+       "7:30 AM",
+       "8:00 AM"
+      ],
+      [
+       "8:30 AM",
+       "9:00 AM"
+      ],
+      [
+       "9:30 AM",
+       "10:00 AM"
+      ],
+      [
+       "10:30 AM",
+       "11:00 AM"
+      ],
+      [
+       "11:30 AM",
+       "12:00 PM"
+      ],
+      [
+       "12:30 PM",
+       "1:00 PM"
+      ],
+      [
+       "Rest period: 1:30 PM - 3:30 PM",
+       ""
+      ],
+      [
+       "4:30 PM",
+       "5:00 PM"
+      ],
+      [
+       "5:30 PM",
+       "6:00 PM"
+      ],
+      [
+       "6:30 PM",
+       "7:00 PM"
+      ],
+      [
+       "7:30 PM",
+       "8:00 PM"
+      ],
+      [
+       "8:30 PM",
+       "9:00 PM"
+      ],
+      [
+       "9:30 PM",
+       "10:00 PM"
+      ],
+      [
+       "10:30 PM",
+       "11:00 PM"
+      ],
+      [
+       "11:30 PM",
+       "12:00 AM"
+      ]
+     ]
+    },
+    {
+     "type": "rule",
+     "style": "dots-end",
+     "dir": "h",
+     "box": [
+      39,
+      1078,
+      1317,
+      5
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "text": "Career Opportunities",
+     "font": "poster",
+     "align": "left",
+     "size": 81,
+     "box": [
+      27,
+      1135,
+      543,
+      92
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Software Engineering Roles",
+     "font": "serif",
+     "box": [
+      21,
+      1269,
+      322,
+      574
+     ],
+     "items": [
+      {
+       "label": "Mercor",
+       "detail": "is hiring for an AI Infrastructure Engineer to build and scale GPU infrastructure."
+      },
+      {
+       "label": "Notion",
+       "detail": "is hiring for a Data Engineer to develop and manage data pipelines."
+      },
+      {
+       "label": "OpenAI",
+       "detail": "is hiring for a Software Engineer to build cloud traffic infrastructure."
+      },
+      {
+       "label": "Perplexity",
+       "detail": "is hiring for a Software Engineer to develop GPU infrastructure for AI inference."
+      },
+      {
+       "label": "Crusoe",
+       "detail": "is hiring for a Senior Production Engineer to improve AI infrastructure reliability."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "GTM Roles",
+     "font": "serif",
+     "box": [
+      378,
+      1269,
+      315,
+      560
+     ],
+     "items": [
+      {
+       "label": "Procore",
+       "detail": "is hiring for an AI Sales Executive to drive enterprise sales and product adoption."
+      },
+      {
+       "label": "OpenAI",
+       "detail": "is hiring for a Sales Manager to lead startup sales and expand AI adoption."
+      },
+      {
+       "label": "Perplexity",
+       "detail": "is hiring for a Sales Onboarding Manager to train and support its growing sales team."
+      },
+      {
+       "label": "MotherDuck",
+       "detail": "is hiring for a Growth Marketer to drive customer acquisition and marketing campaigns."
+      },
+      {
+       "label": "Scale AI",
+       "detail": "is hiring for a Director of Partner Marketing to grow strategic partnerships and enterprise sales."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "crop": [
+      813,
+      1181,
+      562,
+      756
+     ],
+     "alt": "Blurred conference room with a table and chairs, with an illustrated corgi holding a coffee mug in the corner",
+     "box": [
+      813,
+      1181,
+      562,
+      756
+     ]
+    }
+   ]
+  }
+ ]
+}
