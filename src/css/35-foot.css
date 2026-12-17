@@ -15,6 +15,7 @@
 .ft-art { overflow: hidden; margin-top: 4px; }
 .ft-art svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .ft-legal { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 18px; font-size: 15px; }
+.ft-legal p { margin: 0 auto 0 0; }
 .motion-btn { background: none; border: 1.5px solid currentColor; min-height: 40px; padding: 6px 14px; font: 600 14px/1.2 var(--f-ui); color: inherit; cursor: pointer; }
 .motion-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
@@ -42,5 +43,7 @@
   .foot .ft-name { font-size: 60px; }
   .foot li a { min-height: 44px; }
   .ft-art { margin-top: 14px; }
+  .ft-legal { flex-wrap: wrap; }
+  .ft-legal p { flex: 1 0 100%; }
   .motion-btn { min-height: 44px; }
 }

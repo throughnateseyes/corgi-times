@@ -622,7 +622,7 @@ function footer(order) {
     <div class="ft-copy"><h2>Pick up a physical copy</h2><address><b>San Francisco</b><br>9 Claude Lane</address><address><b>London</b><br>74 Great Eastern Street, Shoreditch, EC2A 3JL</address></div>
   </div>
   <div class="ft-art"><svg viewBox="0 50 1440 420" role="img" aria-label="A corgi carries the paper along a road of newsprint, between a San Francisco cable car and a London bus full of corgis">${fs.readFileSync(path.join(SRC, 'art', 'footer-scene.svg.txt'), 'utf8')}${ride('sf', 318, 1.75, -.2)}${ride('london', 892, 1.7, -.45)}${courier}</g></g></svg></div>
-  <div class="ft-wrap ft-legal"><a href="#top">Back to top</a><button type="button" class="motion-btn">Pause background</button></div>
+  <div class="ft-wrap ft-legal"><p>${esc(cfg.credit || '')}</p><a href="#top">Back to top</a><button type="button" class="motion-btn">Pause background</button></div>
 </footer>`;
 }
 
