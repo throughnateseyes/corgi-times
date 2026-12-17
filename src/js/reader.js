@@ -1,7 +1,7 @@
-// The reader: a loose newspaper. Open spread, wave turn, zoom into a story, loose inserts, text only.
+// The reader: a loose newspaper. Open spread, wave turn, zoom into a story, text only.
 // The front page opens the paper (stand.js); this page starts from exactly where that motion ends.
 import * as tex from './texture.js';
-import { sheetIn } from './sheet.js';
+import { sheetIn, STRIPS } from './sheet.js';
 import { fitAll, applyFits, unfit } from './fit.js';
 import { initPuzzles, syncValues } from './puzzles.js';
 
@@ -12,12 +12,11 @@ if (article) boot();
 function boot() {
   const body = document.body;
   const A = 0.7071;                // sheet aspect: every page is the same physical size
-  const N = 18;                    // strips in the turning sheet
+  const N = STRIPS;                    // strips in the turning sheet
   const LAG = 0.26;                // how far the fold edge trails the free edge
   // dev: ?motion=reduce forces the reduced-motion path for testing
   const reduce = /[?&]motion=reduce/.test(location.search) ? { matches: true } : matchMedia('(prefers-reduced-motion: reduce)');
   const small = matchMedia('(max-width: 760px)');
-  const INS = { 'insert-card': 0.88, 'insert-slip': 0.8, 'insert-pullout': 0.94 };
   const edName = article.dataset.edname, number = article.dataset.number, issueId = article.dataset.issue;
 
   // ------------------------------------------------------------ pages and spreads
@@ -39,7 +38,6 @@ function boot() {
   for (let i = 1; i < seq.length; i += 2) spreadsDouble.push({ l: seq[i], r: seq[i + 1] || null });
   const spreadsSingle = pages.map((p) => ({ l: null, r: p }));
   const nOf = (p) => (p && p.dataset.n ? +p.dataset.n : null);
-  const isInsert = (p) => !!p && /^insert-/.test(p.dataset.sheet || '');
 
   // ------------------------------------------------------------ DOM scaffold
   const wrap = $('.issue-wrap');
@@ -52,12 +50,11 @@ function boot() {
       <div class="leaf leaf-r"><div class="paper"></div></div>
       <div class="valley" aria-hidden="true"></div>
       <div class="cast r" aria-hidden="true"></div><div class="cast l" aria-hidden="true"></div>
-      <div class="ins-wrap l"></div><div class="ins-wrap r"></div>
       <div class="turner" aria-hidden="true" inert></div>
       <button class="grab grab-l" type="button" aria-label="Previous pages"></button>
       <button class="grab grab-r" type="button" aria-label="Next pages"></button>
     </div></div>
-    <p class="turn-live" aria-live="polite"></p>`;
+    <p class="turn-live vh" aria-live="polite"></p>`;
   wrap.append(desk);
   // Pages that are not on show wait here, laid out but unseen. Their fonts load and their type is
   // sized before they are ever turned to, so nothing on a page changes while or after it turns.
@@ -71,7 +68,6 @@ function boot() {
   const zoomer = $('.zoomer', desk), book = $('.book', desk), turner = $('.turner', desk);
   const leaf = { l: $('.leaf-l', desk), r: $('.leaf-r', desk) };
   const paperOf = { l: $('.leaf-l .paper', desk), r: $('.leaf-r .paper', desk) };
-  const insWrap = { l: $('.ins-wrap.l', desk), r: $('.ins-wrap.r', desk) };
   const edges = { l: $('.edges-l', desk), r: $('.edges-r', desk) };
   const cast = { r: $('.cast.r', desk), l: $('.cast.l', desk) };
   const grab = { l: $('.grab-l', desk), r: $('.grab-r', desk) };
@@ -92,6 +88,7 @@ function boot() {
     const g = sheetIn(r.width, r.height, mode === 'single');
     pw = g.pw; ph = g.ph;
     for (const el of [book, bench]) { el.style.setProperty('--pw', pw + 'px'); el.style.setProperty('--ph', ph + 'px'); }
+    document.documentElement.style.setProperty('--st', g.top + 'px');   // the margin controls line up with the sheet's edges
     book.style.width = g.bw + 'px';
     book.style.height = ph + 'px';
     book.style.left = g.left + 'px';
@@ -109,7 +106,7 @@ function boot() {
 
   // ------------------------------------------------------------ texture helpers
   // each sheet has its own creases: five variants, the same one on both halves of a spread
-  const skins = (side = 'ins', v = 0) => `<div class="sheet-skin relief" style="background-image:${side === 'ins' ? 'var(--relief-ins)' : `var(--relief-${side}-${v % 5}, var(--relief-${side}-0, var(--relief-${side})))`}"></div><div class="sheet-skin grain"></div>`;
+  const skins = (side, v = 0) => `<div class="sheet-skin relief" style="background-image:var(--relief-${side}-${v % 5}, var(--relief-${side}-0))"></div><div class="sheet-skin grain"></div>`;
 
   // ------------------------------------------------------------ edges: thickness moves right to left as you read
   function paintEdges(kl, kr = kl) {
@@ -136,89 +133,17 @@ function boot() {
   function placePage(side, page, v = k) {
     const lf = leaf[side], pp = paperOf[side];
     pp.textContent = '';
-    insWrap[side].textContent = '';
     lf.classList.toggle('has-page', !!page);
     lf.classList.toggle('empty', !page);
     if (!page) return;
-    if (isInsert(page)) {
-      // base: plain paper under the loose insert
-      pp.innerHTML = skins(side, v);
-      placeInsert(side, page);
-      return;
-    }
     pp.append(page);
     pp.insertAdjacentHTML('beforeend', skins(side, v));
   }
   function releasePage(page) { if (page) bench.append(page); }
-  function placeInsert(side, page) {
-    const f = INS[page.dataset.sheet] || 0.9;
-    const el = document.createElement('div');
-    el.className = 'insert';
-    const iw = Math.round(pw * f), ih = Math.round(ph * f);
-    el.style.width = iw + 'px'; el.style.height = ih + 'px';
-    const n = nOf(page) || 1;
-    const rot = ((((n * 37) % 11) - 5) * 0.16).toFixed(2);
-    const toward = (pw - iw) * 0.22;
-    const x = side === 'r' ? (pw - iw) / 2 - toward : 80 + (pw - iw) / 2 + toward;
-    const y = 60 + (ph - ih) / 2 + ((n * 13) % 7) - 3;
-    el._rest = { x, y, rot };
-    el._tuck = { x: side === 'r' ? x - iw * 0.92 : x + iw * 0.92, y: y + 6, rot: 0 };
-    el._drag = { dx: 0, dy: 0 };
-    const pp = document.createElement('div');
-    pp.className = 'paper';
-    pp.style.cssText = 'position:absolute;inset:0;';
-    pp.append(page);
-    pp.insertAdjacentHTML('beforeend', skins());
-    el.append(pp);
-    insWrap[side].append(el);
-    setInsert(el, 'tuck', false);
-    enableInsertDrag(el, side);
-    return el;
-  }
-  function setInsert(el, where, animate = true) {
-    const p = where === 'rest' ? el._rest : el._tuck;
-    const d = where === 'rest' ? el._drag : { dx: 0, dy: 0 };
-    el.style.transition = animate ? '' : 'none';
-    el.style.transform = `translate3d(${(p.x + d.dx).toFixed(1)}px,${(p.y + d.dy).toFixed(1)}px,0) rotate(${p.rot}deg)`;
-    el.style.opacity = where === 'rest' ? '1' : '0';
-    if (!animate) el.getBoundingClientRect();
-  }
-  function slipOut(delay = 60) {
-    const els = desk.querySelectorAll('.insert');
-    if (!els.length) return;
-    if (reduce.matches) { els.forEach((e) => setInsert(e, 'rest', false)); return; }
-    setTimeout(() => els.forEach((e, i) => setTimeout(() => setInsert(e, 'rest', true), i * 90)), delay);
-  }
-  function tuckIn() {
-    const els = [...desk.querySelectorAll('.insert')];
-    els.forEach((e) => setInsert(e, 'tuck', !reduce.matches));
-    return els.length && !reduce.matches ? 240 : 0;
-  }
-  function enableInsertDrag(el, side) {
-    let st = null;
-    el.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 || e.target.closest('input,button,canvas,table.ws,.pz-tools,a')) return;
-      if (Z.s > 1 || pts.size) return;
-      st = { x: e.clientX, y: e.clientY, dx: el._drag.dx, dy: el._drag.dy, moved: false, id: e.pointerId };
-      e.stopPropagation();
-    });
-    el.addEventListener('pointermove', (e) => {
-      if (!st) return;
-      const dx = e.clientX - st.x, dy = e.clientY - st.y;
-      if (!st.moved && Math.hypot(dx, dy) < 6) return;
-      if (!st.moved) { st.moved = true; el.classList.add('dragging'); el.setPointerCapture(st.id); }
-      const lim = pw * 0.7;
-      el._drag.dx = Math.max(-lim, Math.min(lim, st.dx + dx));
-      el._drag.dy = Math.max(-ph * 0.25, Math.min(ph * 0.25, st.dy + dy));
-      setInsert(el, 'rest', false);
-    });
-    const up = () => { if (!st) return; if (st.moved) { el.classList.remove('dragging'); el._justDragged = true; setTimeout(() => (el._justDragged = false), 50); } st = null; };
-    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-  }
 
   function visiblePages() { const s = spreads[k]; return [s.l, s.r].filter(Boolean); }
 
-  function render(animateInserts = true) {
+  function render() {
     const s = spreads[k];
     for (const p of [...desk.querySelectorAll('.pg')]) if (!p.closest('.turner')) releasePage(p);
     placePage('l', mode === 'single' ? null : s.l);
@@ -231,16 +156,14 @@ function boot() {
     grab.r.hidden = k >= spreads.length - 1;
     const nums = [s.l, s.r].map(nOf).filter(Boolean);
     const blankBack = s.l && s.l.classList.contains('pg-blank');
-    let pagesTxt = nums.length === 2 ? `pages ${nums[0]} and ${nums[1]} of ${total}` : nums.length ? `page ${nums[0]} of ${total}` : `back page, ${total} pages`;
-    if (blankBack) pagesTxt = `back of page ${total}, unprinted`;
-    if (foLine) foLine.innerHTML = `<b>No. ${number}</b> <span class="fo-ed">${edName}</span> <span class="fo-page">${pagesTxt[0].toUpperCase() + pagesTxt.slice(1)}</span>`;
+    if (foLine) foLine.innerHTML = `<b>No. ${number}</b> <span class="fo-ed">${edName}</span> <span class="fo-page">${pageCount(spreads[k])} of ${total}</span>`;
     grab.r.setAttribute('aria-label', k < spreads.length - 1 ? `Turn to ${pageLabel(spreads[k + 1])}` : 'Last page');
     grab.l.setAttribute('aria-label', k > 0 ? `Back to ${pageLabel(spreads[k - 1])}` : 'Front page');
     const first = nums[0] || total;
     if (location.hash !== `#p${first}`) history.replaceState(null, '', `#p${first}`);
     for (const p of visiblePages()) { fitAll(p); initPuzzles(p); makeStoriesFocusable(p); }
-    if (animateInserts) slipOut(); else desk.querySelectorAll('.insert').forEach((e) => setInsert(e, 'rest', false));
   }
+  const pageCount = (s) => { const n = [s.l, s.r].map(nOf).filter(Boolean); return n.length === 2 ? `Pages ${n[0]}\u2013${n[1]}` : `Page ${n[0] || total}`; };
   const pageLabel = (s) => { const n = [s.l, s.r].map(nOf).filter(Boolean); return n.length === 2 ? `pages ${n[0]} and ${n[1]}` : n.length ? `page ${n[0]}` : 'the back page'; };
 
   // ------------------------------------------------------------ the wave turn (state D)
@@ -278,7 +201,7 @@ function boot() {
   function makeFace(page, side, offset, sw, v) {
     const f = document.createElement('div');
     f.className = `face ${side}`;
-    if (page && !isInsert(page) && !page.classList.contains('pg-blank')) {
+    if (page && !page.classList.contains('pg-blank')) {
       const c = cloneSlice(page, offset, offset + sw);
       c.style.left = -offset + 'px';
       f.append(c);
@@ -362,8 +285,6 @@ function boot() {
     if (to < 0 || to >= spreads.length) return null;
     busy = true;
     const from = spreads[k], next = spreads[to];
-    tuckIn();
-    desk.querySelectorAll('.insert').forEach((e) => (e.style.transition = 'none', e.style.opacity = '0'));
     for (const lfk of ['l', 'r']) leaf[lfk].classList.remove('hint', 'press');
     let front, back;
     // keep what stays visible, swap in what will be revealed under the moving sheet
@@ -376,7 +297,6 @@ function boot() {
     // the stack the sheet leaves changes at once, the one it lands on changes when it lands:
     // turning back to the front page leaves nothing on the left
     if (dir > 0) paintEdges(k, to); else paintEdges(to, k);
-    desk.querySelectorAll('.insert').forEach((e) => setInsert(e, 'tuck', false));
     book.classList.remove('single');
     const sheet = { dir, to, strips, g, off0: offsetFor(from), off1: offsetFor(next), t: dir > 0 ? 0 : 1 };
     pose(sheet, sheet.t);
@@ -388,7 +308,7 @@ function boot() {
     cast.r.style.opacity = cast.l.style.opacity = '0';
     if (complete) k = sheet.to;
     busy = false;
-    render(true);
+    render();
     if (complete) live.textContent = `Now showing ${pageLabel(spreads[k])}.`;
     runPending();
   }
@@ -431,7 +351,7 @@ function boot() {
   async function turn(dir) {
     if (Z.s > 1) { resetZoom(); setTimeout(() => turn(dir), reduce.matches ? 0 : 340); return; }
     if (busy) { pending = Math.max(0, Math.min(spreads.length - 1, (pending ?? k) + dir)); return; }
-    if (document.hidden) { const t = k + dir; if (t >= 0 && t < spreads.length) { k = t; render(false); } return; }
+    if (document.hidden) { const t = k + dir; if (t >= 0 && t < spreads.length) { k = t; render(); } return; }
     if (mode === 'single') return slide(dir);
     if (reduce.matches) return fadeTo(k + dir);
     const sheet = beginTurn(dir);
@@ -445,7 +365,7 @@ function boot() {
     busy = true;
     settled(book.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' })).then(() => {
       book.getAnimations().forEach((x) => x.cancel());
-      k = to; busy = false; render(false);
+      k = to; busy = false; render();
       settled(book.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160 }));
       runPending();
       live.textContent = `Now showing ${pageLabel(spreads[k])}.`;
@@ -457,7 +377,7 @@ function boot() {
     busy = true;
     const out = leaf.r.animate([{ transform: 'translateX(0)', opacity: 1 }, { transform: `translateX(${-dir * 40}%) rotate(${-dir * 1.5}deg)`, opacity: 0 }], { duration: reduce.matches ? 1 : 220, easing: 'ease-in' });
     await settled(out);
-    k = to; busy = false; render(true);
+    k = to; busy = false; render();
     runPending();
     leaf.r.animate([{ transform: `translateX(${dir * 30}%) rotate(${dir * 1.2}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: reduce.matches ? 1 : 300, easing: 'cubic-bezier(.2,.7,.2,1)' });
     live.textContent = `Now showing ${pageLabel(spreads[k])}.`;
@@ -467,7 +387,7 @@ function boot() {
     if (to === k) return;
     if (Z.s > 1) resetZoom(false);
     if (busy) { pending = to; return; }
-    if (document.hidden) { k = to; render(false); return; }
+    if (document.hidden) { k = to; render(); return; }
     if (Math.abs(to - k) === 1) return turn(to - k);
     fadeTo(to);
   }
@@ -611,7 +531,6 @@ function boot() {
   desk.addEventListener('click', (e) => {
     if (busy || desk._swiped || desk._panned || e.target.closest(NOZOOM)) return;
     if (e.detail && desk.contains(document.activeElement)) document.activeElement.blur();   // a mouse click leaves no focus ring behind
-    const ins = e.target.closest('.insert'); if (ins && ins._justDragged) return;
     if (Z.s > 1) { resetZoom(); return; }
     const pg = e.target.closest('.pg'); if (!pg) return;
     const p = deskPoint(e), st = e.target.closest('[data-story]');
@@ -743,7 +662,7 @@ function boot() {
     spreads = m === 'single' ? spreadsSingle : spreadsDouble;
     k = Math.max(0, spreads.findIndex((s) => nOf(s.l) === cur || nOf(s.r) === cur));
     layout();
-    render(false);
+    render();
     readyType();
     scrollTo(0, 0);
   }
@@ -786,7 +705,7 @@ function boot() {
       if (onResize.small !== small.matches) { if (view !== 'text') view = small.matches ? 'read' : 'pages'; onResize.small = small.matches; }
       const want = modeFor();
       if (want !== mode) setMode(want);
-      else if (mode !== 'flow' && !busy) { layout(); render(false); }
+      else if (mode !== 'flow' && !busy) { layout(); render(); }
     }, 120);
   };
   onResize.small = small.matches;

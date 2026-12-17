@@ -152,9 +152,6 @@ Style is `solid`, `dotted` or `dots-end`. Direction `h` or `v`.
 timetable is a `table` with `head` and `rows`. Compare menus and bus times with the last issue
 line by line: prices change quietly. Never copy one across without checking.
 
-**Loose sheets.** On the page set `sheet`: menu `insert-card`, bus route `insert-slip`, puzzles
-`insert-pullout`. Everything else stays `full`.
-
 **Puzzles.** Keep each puzzle's printed headline as its own `heading` block, just before it. Replace
 the rest of the puzzle's small text blocks (instructions, clues, grid, word list) with one `puzzle`
 block whose `box` covers them. The fields are in `SPEC.md` under "Block types", and

@@ -80,7 +80,6 @@ body.flow .issue-meta { display: none; }
   body.flow .issue { margin: 0 0 40px; box-shadow: none; }
   body.flow .issue > .pg { margin: 0 20px; }
   .single-mode .leaf-r, .single-mode .edges-r { left: 0; }
-  .single-mode .ins-wrap.r { left: 0; }
   .single-mode .grab-r { left: calc(var(--pw) - 40px); }
   .single-mode .grab-l { left: 0; }
 }
@@ -202,7 +201,11 @@ body.flow .issue-meta, body.flow .md-link { display: none; }
   body.textonly .toc h2 { font-size: 15px; padding-top: 10px; }
   body.textonly .toc ol { columns: 2; column-gap: 36px; }
   body.textonly .toc li { break-inside: avoid; }
-  body.textonly .onward { max-width: 852px; }
+  body.textonly .onward { max-width: 852px; margin-bottom: 40px; }
+  body.textonly .notes { max-width: 852px; padding: 0; margin: 0 auto 96px; }
+  /* a page's first headline starts level with its page number */
+  body.textonly .issue > .pg:not(:first-of-type) .pg-in > .st-open:not(.st-open ~ .st-open) { margin-top: -4px !important; }
+  body.textonly .issue > .pg:last-of-type { padding-bottom: 24px; }
   /* lists of names sit two across */
   body.textonly .pg-in:has(.l-map) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
   body.textonly .pg-in:has(.l-map) > * { grid-column: 1 / -1; min-width: 0; }
@@ -221,7 +224,6 @@ body.flow .pg .l-map .l-title { font-size: 15px; font-weight: 600; }
 }
 body.textonly .bare { display: none !important; }
 body.textonly .b-heading + .b-comic .c-title { display: none; }
-body.textonly .issue > .pg:is([data-sheet^="insert"]) { width: auto; max-width: none; }
 @media (max-width: 760px) { body.flow:not(.textonly) .toc { display: none; } body.flow:not(.textonly) .toc + .pg { border-top: 0; } }
 body.textonly .issue > .pg > .pg-in { width: 100%; }
 body.flow .pg .b-table { width: 100% !important; }

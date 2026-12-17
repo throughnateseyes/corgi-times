@@ -1726,7 +1726,7 @@
     1414,
     2000
    ],
-   "sheet": "insert-card",
+   "sheet": "full",
    "blocks": [
     {
      "type": "heading",
@@ -2041,7 +2041,7 @@
     1414,
     2000
    ],
-   "sheet": "insert-pullout",
+   "sheet": "full",
    "blocks": [
     {
      "type": "masthead",

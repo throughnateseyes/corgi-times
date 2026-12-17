@@ -69,10 +69,5 @@ export function findWord(grid, word) {
   return null;
 }
 
-/** Bus route pages behave as loose slips in every issue (build rule, content untouched). */
-export function sheetFor(page) {
-  const name = String(page.name || '');
-  const heads = (page.blocks || []).filter((b) => b && b.type === 'heading').map((b) => b.text || '').join(' ');
-  if (/bus route/i.test(name) || /bus route/i.test(heads)) return 'insert-slip';
-  return page.sheet || 'full';
-}
+/** Every page is printed on the newspaper itself. */
+export const sheetFor = (page) => page.sheet || 'full';

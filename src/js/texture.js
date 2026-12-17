@@ -319,7 +319,7 @@ export function skin(pw, ph, insW, insH, first = 0) {
   if (!run || run.key !== key) {
     const old = run;
     run = { key, pw, ph, insW: insW || pw * 0.9, insH: insH || ph * 0.9, queue: [], done: new Set(), waiters: new Map(), data: {}, timings: [] };
-    run.queue.push(first, 'ins');
+    run.queue.push(first);
     for (let n = 0; n < VARIANTS; n++) if (n !== first) run.queue.push(n);
     if (old) for (const list of old.waiters.values()) list.forEach((f) => f()); // superseded: let old callers go
     pump(run);
