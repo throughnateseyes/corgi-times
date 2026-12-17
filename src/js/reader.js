@@ -499,7 +499,7 @@ function boot() {
     desk.style.setProperty('--z', Z.s);
     desk.classList.toggle('zoomed', Z.s > 1);
     body.classList.toggle('closeup', Z.s > 1);
-    if (zoomBtn) { zoomBtn.textContent = Z.s > 1 ? 'Zoom out' : 'Zoom in'; zoomBtn.setAttribute('aria-pressed', String(Z.s > 1)); }
+    if (zoomBtn) { zoomBtn.dataset.tip = Z.s > 1 ? 'Zoom out' : 'Zoom in'; zoomBtn.setAttribute('aria-label', zoomBtn.dataset.tip); zoomBtn.classList.toggle('on', Z.s > 1); }
   }
   function resetZoom(animate = true) { if (Z.s === 1 && animate) return; Z.s = 1; applyZoom(animate); }
   /** scale so that a desk point (default: the middle) stays put */
@@ -604,10 +604,39 @@ function boot() {
     }
   }
 
+  // ------------------------------------------------------------ pointing at another paper shows its front page
+  const peeks = new Map();
+  let peekOn = null;
+  function showPeek(link) {
+    const id = link.dataset.issue;
+    let el = peeks.get(id);
+    if (!el) {
+      const t = $(`template[data-peek="${id}"]`);
+      if (!t) return;
+      el = document.createElement('div');
+      el.className = 'peek'; el.setAttribute('aria-hidden', 'true'); el.inert = true;
+      el.append(t.content.cloneNode(true));
+      body.append(el); peeks.set(id, el);
+      document.fonts.ready.then(() => fitAll(el));
+      el.getBoundingClientRect();              // settle closed first, so the first one opens like the rest
+    }
+    if (peekOn && peekOn !== el) peekOn.classList.remove('open');
+    peekOn = el; el.classList.add('open');
+  }
+  function hidePeek() { peekOn?.classList.remove('open'); peekOn = null; }
+  for (const link of document.querySelectorAll('.fo-sibs .fo-link')) {
+    link.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch' && !small.matches) showPeek(link); });
+    link.addEventListener('pointerleave', hidePeek);
+    link.addEventListener('focus', () => { if (!small.matches && link.matches(':focus-visible')) showPeek(link); });
+    link.addEventListener('blur', hidePeek);
+  }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hidePeek(); });
+  addEventListener('pagehide', hidePeek);
+
   // ------------------------------------------------------------ sound (off by default)
   let audio = null, soundOn = false;
   try { soundOn = localStorage.getItem('corgi-times:sound') === 'on'; } catch {}
-  const setSoundBtn = () => { soundBtn.setAttribute('aria-pressed', String(soundOn)); soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off'; };
+  const setSoundBtn = () => { soundBtn.setAttribute('aria-pressed', String(soundOn)); soundBtn.classList.toggle('on', soundOn); soundBtn.dataset.tip = soundOn ? 'Turn sound off' : 'Turn sound on'; };
   if (soundBtn) {
     setSoundBtn();
     soundBtn.addEventListener('click', () => { soundOn = !soundOn; try { localStorage.setItem('corgi-times:sound', soundOn ? 'on' : 'off'); } catch {} setSoundBtn(); if (soundOn) rustle(1, 0.5); });

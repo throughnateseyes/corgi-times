@@ -492,6 +492,14 @@ function jsonLd(issue, arts) {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
+// Line icons for the reader, drawn on one 20 unit grid. Both states ship; CSS shows the right one.
+const icon = (cls, d) => `<svg class="${cls}" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="${d}"/></svg>`;
+const LENS = 'M13.2 13.2L17.5 17.5M14.5 8.5a6 6 0 1 1-12 0a6 6 0 0 1 12 0zM6 8.5h5', HORN = 'M2.5 7.5v5H5.5L10 16.5v-13L5.5 7.5z';
+const ICONS = { in: icon('i-off', LENS + 'M8.5 6v5'), out: icon('i-on', LENS), quiet: icon('i-off', HORN + 'M13.5 8l4 4M17.5 8l-4 4'), loud: icon('i-on', HORN + 'M13 7.5a3.6 3.6 0 0 1 0 5M15.4 5a7.2 7.2 0 0 1 0 10') };
+
+/** A small folded copy of another paper, kept inert until its link is pointed at. */
+const peek = (i, rel) => i ? `<template data-peek="${i.id}"><span class="peek-fold" style="${paperStyle(i.edition)}">${renderPage(i, i.pages[0], { idPrefix: `pk-${i.id}-`, rel }).replace(/loading="lazy"/g, 'loading="eager"')}</span><span class="peek-t"><b>No. ${i.number}</b> ${esc(i.title || '')}</span><span class="peek-d">${esc(dateLabel(i))}</span></template>` : '';
+
 function readerPage(issue, sib) {
   const rel = '../../';
   const pagesHtml = issue.pages.map((p) => renderPage(issue, p, { rel })).join('\n');
@@ -510,12 +518,15 @@ function readerPage(issue, sib) {
   <a class="fo-home" href="${rel}index.html?city=${issue.edition}">${mark('fo-mark')}<span class="fo-sub">All issues</span></a>
   <div class="fo-tools">
     <div class="fo-views" role="group" aria-label="View"><button type="button" class="fo-btn" data-view="read" aria-pressed="false">Read</button><button type="button" class="fo-btn" data-view="pages" aria-pressed="true">Pages</button><button type="button" class="fo-btn" data-view="text" aria-pressed="false">Text only</button></div>
-    <button type="button" class="fo-btn fo-zoom" aria-pressed="false">Zoom in</button>
-    <button type="button" class="fo-btn fo-sound" aria-pressed="false" title="Paper sound">Sound off</button>
+    <div class="fo-icons">
+      <button type="button" class="fo-btn fo-icon fo-zoom" aria-label="Zoom in" data-tip="Zoom in">${ICONS.in}${ICONS.out}</button>
+      <button type="button" class="fo-btn fo-icon fo-sound" aria-label="Paper sound" aria-pressed="false" data-tip="Turn sound on">${ICONS.quiet}${ICONS.loud}</button>
+    </div>
   </div>
   <nav class="folio" aria-label="Issues">
     <p class="fo-line"><b>No. ${issue.number}</b> <span class="fo-ed">${esc(issue.edName)}</span> <span class="fo-page">${issue.pages.length} pages</span></p>
     <p class="fo-sibs">${nav(sib.newer, 'prev', 'Newer')}${nav(sib.older, 'next', 'Older')}</p>
+    ${peek(sib.newer, rel)}${peek(sib.older, rel)}
   </nav>
 </header>
 <main id="issue" class="issue-wrap" tabindex="-1">

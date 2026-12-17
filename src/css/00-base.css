@@ -70,13 +70,44 @@ button { font: inherit; color: inherit; }
 .fo-ed, .fo-page { color: #4a4a46; font-weight: 400; }
 .fo-link { white-space: nowrap; display: inline-block; padding: 3px 0; }
 .fo-link .fo-dir { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.fo-prev::before { content: "\2190"; margin-right: 6px; }
-.fo-next::after { content: "\2192"; margin-left: 6px; }
+.fo-prev::before { content: "\2190\a0"; }
+.fo-next::after { content: "\a0\2192"; }
 .fo-sibs { display: flex; gap: 14px; }
 .fo-btn { background: none; border: 0; border-radius: 0; padding: 4px 0; min-height: 30px; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
 .fo-btn[hidden] { display: none; }
 .folio-bar a:hover, .fo-btn:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .fo-views { display: flex; gap: 18px; }
+.fo-icons { display: flex; }
+.fo-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 42px; min-height: 40px; padding: 0; }
+.fo-icon svg { display: block; transition: transform .18s var(--ease-paper); }
+.fo-icon:hover svg { transform: scale(1.12); }
+.fo-icon .i-on, .fo-icon.on .i-off { display: none; }
+.fo-icon.on .i-on { display: block; }
+/* an icon says its name when pointed at or tabbed to */
+.fo-icon::after {
+  content: attr(data-tip); position: absolute; right: 0; top: calc(100% + 4px); padding: 6px 10px; pointer-events: none;
+  background: var(--ink); color: var(--paper); font: 500 13px/1.3 var(--f-ui); white-space: nowrap;
+  opacity: 0; visibility: hidden; transform: translateY(-3px); transition: opacity .12s, transform .18s var(--ease-paper), visibility 0s .12s;
+}
+.fo-icon:focus-visible::after { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (hover: hover) { .fo-icon:hover::after { opacity: 1; visibility: visible; transform: none; transition-delay: .25s, .25s, .25s; } }
+
+/* pointing at another paper's number: its front page, folded, above the number */
+.peek {
+  position: fixed; z-index: 45; right: var(--edge); bottom: calc(max(var(--edge), var(--st, 0px)) + 56px); width: 248px; padding: 12px 12px 13px;
+  background: var(--paper); border: 1.5px solid var(--ink); color: var(--ink); font: 400 14px/1.4 var(--f-ui); pointer-events: none;
+  transform-origin: 100% 100%; transform: translateY(8px) scale(.96); opacity: 0; visibility: hidden;
+  transition: transform .16s var(--ease-paper), opacity .12s, visibility 0s .16s;
+}
+.peek.open { transform: none; opacity: 1; visibility: visible; transition: transform .28s cubic-bezier(.2, 1.2, .4, 1), opacity .12s, visibility 0s; }
+.peek > span { display: block; }
+.peek-fold { position: relative; overflow: hidden; aspect-ratio: 1.4142; container-type: inline-size; background: var(--paper); box-shadow: 0 0 0 .5px rgba(0, 0, 0, .22), 0 1px 3px rgba(0, 0, 0, .12); }
+.peek-fold > .pg { position: absolute; left: 0; top: 0; width: 100cqw; height: calc(100cqw * 1.4142); }
+.peek-t { margin-top: 11px; }
+.peek-t b { font-weight: 600; margin-right: 4px; }
+.peek-d { color: #5c5c57; }
+.closeup .peek { display: none; }
+@media (prefers-reduced-motion: reduce) { .peek, .peek.open, .fo-icon svg, .fo-icon::after { transform: none !important; transition-duration: .01s; } }
 html:not(.js) .fo-tools { display: none; }
 
 /* big screens */
@@ -94,7 +125,9 @@ html:not(.js) .fo-tools { display: none; }
   .js .fo-tools { right: var(--edge); bottom: 6px; display: flex; flex-direction: row-reverse; align-items: center; gap: 18px; }
   .flow .folio-bar { display: block; position: fixed; z-index: 39; left: 0; right: 0; bottom: 0; height: 48px; padding: 0; background: var(--desk); }
   .closeup :is(.fo-home, .fo-line, .fo-sibs) { opacity: 0; pointer-events: none; }
-  .closeup .fo-tools .fo-zoom { background: var(--paper); border: 1.5px solid var(--ink); padding: 7px 11px; min-height: 36px; font-weight: 600; }
+  .closeup .fo-tools .fo-zoom { background: var(--paper); border: 1.5px solid var(--ink); }
+  .flow .fo-icons { display: none; }   /* nothing to zoom or turn in the text view */
+  .fo-icon::after { top: auto; bottom: calc(100% + 4px); }
   .closeup .fo-tools :is(.fo-views, .fo-sound) { display: none; }
 }
 /* wide windows: beside the paper. Matches beside() in sheet.js. */
@@ -103,7 +136,7 @@ html:not(.js) .fo-tools { display: none; }
   .js .fo-home { left: var(--edge); top: max(var(--edge), var(--st, 0px)); bottom: auto; flex-direction: column; align-items: flex-start; gap: 8px; }
   .fo-mark { width: 38px; height: 40px; }
   .js .fo-tools { right: var(--edge); top: max(var(--edge), var(--st, 0px)); bottom: auto; flex-direction: column; align-items: flex-end; gap: 8px; }
-  .fo-views { margin-bottom: 4px; }
+  .fo-icon::after { top: calc(100% + 4px); bottom: auto; }
   .js .fo-line { left: var(--edge); bottom: max(var(--edge), var(--st, 0px)); transform: none; line-height: 1.5; }
   .fo-line :is(b, .fo-ed, .fo-page) { display: block; margin: 0; }
   .js .fo-sibs { right: var(--edge); bottom: max(var(--edge), var(--st, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: 0; line-height: 1.5; }
