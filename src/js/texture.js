@@ -25,7 +25,7 @@ function rng(seed) { let t = seed >>> 0; return function () { t += 0x6d2b79f5; l
 function smooth(a, b, x) { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
 
 /** Grain tile, S px (drawn at 2x: CSS shows it at S/2). Fine tooth, faint formation cloud, a few hair fibres. Dark only. */
-function grainDraw(g, S) {
+function* grainDraw(g, S) {
   const img = g.createImageData(S, S), d = img.data;
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
     const i = (y * S + x) * 4;
@@ -33,6 +33,7 @@ function grainDraw(g, S) {
     const cloud = 0.6 * vnoise(x / 32, y / 32, 3, S / 32) + 0.4 * vnoise(x / 128, y / 128, 5, S / 128);
     const a = Math.max(0, tooth - 0.56) * 34 + Math.max(0, cloud - 0.5) * 12;
     d[i] = 66; d[i + 1] = 58; d[i + 2] = 44; d[i + 3] = Math.min(18, a);
+    if (x === S - 1 && (y & 15) === 15) yield;
   }
   g.putImageData(img, 0, 0);
   const r = rng(42);
@@ -194,7 +195,7 @@ function* reliefGen(W, H, side, n, out) {
 
 /** One job: draw into a 2D context of the right size. Generator so the main-thread path can slice it. */
 function* jobGen(job, g) {
-  if (job.kind === 'grain') { grainDraw(g, job.W); return; }
+  if (job.kind === 'grain') { yield* grainDraw(g, job.W); return; }
   const img = g.createImageData(job.W, job.H);
   yield* reliefGen(job.W, job.H, job.side, job.n, img.data);
   g.putImageData(img, 0, 0);
@@ -259,7 +260,8 @@ async function runHere(job, urgent) {
     if (r.done) break;
   }
   const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
-  const data = job.keep ? await new Promise((res) => c.toBlob((b) => res(b ? toDataURL(b) : null), 'image/webp', 0.92)) : null;
+  // a second (WebP) encode can run on the main thread here, so reuse the PNG for the cache
+  const data = job.keep && blob ? await toDataURL(blob) : null;
   return { blob, data };
 }
 function runJob(job, urgent) {
@@ -287,9 +289,11 @@ function setVar(name, url, isObject = true) {
 }
 
 /** Internal size: about device resolution, capped so a sheet stays cheap. */
+// Without a worker the PNG encode lands on the main thread, so that path stays at CSS resolution.
 function dims(w, h) {
-  const dpr = Math.min(2, Math.max(1, (typeof devicePixelRatio === 'number' && devicePixelRatio) || 1));
-  const H = Math.max(64, Math.round(Math.min(h * dpr, 1400)));
+  const offThread = !workerDead && typeof OffscreenCanvas !== 'undefined' && typeof Worker !== 'undefined';
+  const dpr = offThread ? Math.min(2, Math.max(1, (typeof devicePixelRatio === 'number' && devicePixelRatio) || 1)) : 1;
+  const H = Math.max(64, Math.round(Math.min(h * dpr, offThread ? 1400 : 1000)));
   return { W: Math.max(48, Math.round((w * H) / h)), H };
 }
 const keyOf = (pw, ph) => { const d = dims(pw, ph); return `${Math.round(pw)}x${Math.round(ph)}@${d.H}`; };
@@ -315,8 +319,8 @@ export function skin(pw, ph, insW, insH, first = 0) {
   if (!run || run.key !== key) {
     const old = run;
     run = { key, pw, ph, insW: insW || pw * 0.9, insH: insH || ph * 0.9, queue: [], done: new Set(), waiters: new Map(), data: {}, timings: [] };
-    for (let n = 0; n < VARIANTS; n++) run.queue.push(n);
-    run.queue.splice(1, 0, 'ins');
+    run.queue.push(first, 'ins');
+    for (let n = 0; n < VARIANTS; n++) if (n !== first) run.queue.push(n);
     if (old) for (const list of old.waiters.values()) list.forEach((f) => f()); // superseded: let old callers go
     pump(run);
   }
@@ -344,7 +348,7 @@ async function pump(r) {
         if (run !== r) return;
         setVar('--relief-ins', URL.createObjectURL(blob));
       } else {
-        const d = dims(r.pw, r.ph), keep = item === 0;
+        const d = dims(r.pw, r.ph), keep = item === 0;   // sheet 0 is the one cached for the next page
         const [L, R] = await Promise.all(['l', 'r'].map((side) => runJob({ kind: 'relief', side, n: item, W: d.W, H: d.H, keep }, urgent)));
         if (run !== r) return;
         setVar(`--relief-l-${item}`, URL.createObjectURL(L.blob));
